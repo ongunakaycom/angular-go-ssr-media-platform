@@ -69,7 +69,7 @@ npm install
 firebase login
 firebase use --add   # select your Firebase project
 npm run build:ssr
-npm run serve:ssr:GoogleFlix
+npm run serve:ssr
 # App runs at: http://localhost:4000
 ```
 
@@ -99,7 +99,7 @@ go run ./cmd/server
 | Workflow | Trigger | Scope |
 |----------|---------|-------|
 | `ci.yml` | push/PR to `main` | Frontend test/build + backend test/build (path-filtered) |
-| `security.yml` | push/PR + weekly | Trivy FS scan, Gitleaks secrets, `npm audit --audit-level=high`, go vet/staticcheck |
+| `security.yml` | push/PR + weekly | Trivy FS scan (CRITICAL), Gitleaks secrets, `npm audit --audit-level=critical`, go vet |
 | `firebase-hosting-merge.yml` | push to `main` | Frontend deploys to Firebase Hosting live channel |
 | `firebase-hosting-pull-request.yml` | pull_request | Frontend deploys to Firebase preview channel |
 
@@ -107,15 +107,15 @@ go run ./cmd/server
 
 All security checks use free, open-source tools — no GitHub CodeQL, no AI analysis, no paid tokens:
 
-- **Trivy** — filesystem vulnerability scan (CRITICAL/HIGH)
+- **Trivy** — filesystem vulnerability scan (CRITICAL, unfixed only)
 - **Gitleaks** — secret detection across full git history
-- **npm audit** — frontend dependency audit (`--audit-level=high`)
-- **go vet + staticcheck** — Go static analysis
+- **npm audit** — frontend dependency audit (`--audit-level=critical`, report-only)
+- **go vet** — Go static analysis
 
 ### Branch Protection
 
 `main` is protected with required status checks:
-- `Trivy Filesystem Vulnerability Scan`
+- `Trivy Critical Vulnerability Scan`
 - `Gitleaks Secret Detection`
 
 Force-pushes and deletions are blocked.
@@ -124,7 +124,7 @@ Force-pushes and deletions are blocked.
 
 | Secret | Used By |
 |--------|---------|
-| `FIREBASE_SERVICE_ACCOUNT_GPT_500EF` | Firebase Hosting deploy |
+| `FIREBASE_SERVICE_ACCOUNT_<PROJECT_ID>` | Firebase Hosting deploy |
 | `GITHUB_TOKEN` | GitHub Actions (auto-provided) |
 
 ## Architectural Trade-offs

@@ -3,7 +3,7 @@
   "version": 1,
   "newProjectRoot": "projects",
   "projects": {
-    "GoogleFlix": {
+    "angular-go-ssr-platform": {
       "projectType": "application",
       "schematics": {},
       "root": "",
@@ -13,7 +13,7 @@
         "build": {
           "builder": "@angular-devkit/build-angular:application",
           "options": {
-            "outputPath": "dist/google-flix",
+            "outputPath": "dist/angular-go-ssr-platform",
             "index": "src/index.html",
             "browser": "src/main.ts",
             "polyfills": [
@@ -63,10 +63,10 @@
           "builder": "@angular-devkit/build-angular:dev-server",
           "configurations": {
             "production": {
-              "buildTarget": "GoogleFlix:build:production"
+              "buildTarget": "angular-go-ssr-platform:build:production"
             },
             "development": {
-              "buildTarget": "GoogleFlix:build:development"
+              "buildTarget": "angular-go-ssr-platform:build:development"
             }
           },
           "defaultConfiguration": "development"
@@ -74,7 +74,7 @@
         "extract-i18n": {
           "builder": "@angular-devkit/build-angular:extract-i18n",
           "options": {
-            "buildTarget": "GoogleFlix:build"
+            "buildTarget": "angular-go-ssr-platform:build"
           }
         },
         "test": {

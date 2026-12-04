@@ -1,6 +1,6 @@
 {
   "hosting": {
-    "public": "dist/google-flix/browser",
+    "public": "dist/angular-go-ssr-platform/browser",
     "ignore": [
       "firebase.json",
       "**/.*",

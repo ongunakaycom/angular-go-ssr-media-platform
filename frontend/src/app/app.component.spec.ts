@@ -14,16 +14,16 @@ describe('AppComponent', () => {
     expect(app).toBeTruthy();
   });
 
-  it(`should have the 'GoogleFlix' title`, () => {
+  it(`should have the 'Angular Go SSR Platform' title`, () => {
     const fixture = TestBed.createComponent(AppComponent);
     const app = fixture.componentInstance;
-    expect(app.title).toEqual('GoogleFlix');
+    expect(app.title).toEqual('Angular Go SSR Platform');
   });
 
   it('should render title', () => {
     const fixture = TestBed.createComponent(AppComponent);
     fixture.detectChanges();
     const compiled = fixture.nativeElement as HTMLElement;
-    expect(compiled.querySelector('h1')?.textContent).toContain('Hello, GoogleFlix');
+    expect(compiled.querySelector('h1')?.textContent).toContain('Hello, Angular Go SSR Platform');
   });
 });

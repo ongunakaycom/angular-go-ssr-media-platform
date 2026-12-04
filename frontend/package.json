@@ -1,5 +1,5 @@
 {
-  "name": "google-flix",
+  "name": "angular-go-ssr-platform",
   "version": "0.0.0",
   "scripts": {
     "ng": "ng",
@@ -7,7 +7,7 @@
     "build": "ng build",
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
-    "serve:ssr:GoogleFlix": "node dist/google-flix/server/server.mjs"
+    "serve:ssr:AngularSSR": "node dist/angular-go-ssr-platform/server/server.mjs"
   },
   "private": true,
   "dependencies": {

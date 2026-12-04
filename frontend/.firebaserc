@@ -1,5 +1,14 @@
 {
   "projects": {
     "default": "gpt-500ef"
+  },
+  "targets": {
+    "gpt-500ef": {
+      "hosting": {
+        "angular-go-ssr-platform": [
+          "angular-go-ssr-platform"
+        ]
+      }
+    }
   }
 }
