@@ -55,3 +55,7 @@ GoogleFlix/.env
 /GoogleFlix/environments
 *.env
 *.secret.ts
+# Firebase service account keys - never commit
+*adminsdk*.json
+firebase-service-account*.json
+serviceAccount*.json
