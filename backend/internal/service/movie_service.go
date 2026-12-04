@@ -71,7 +71,7 @@ func (s *MovieService) Search(query string) []*model.Movie {
 	defer s.mu.RUnlock()
 
 	q := lower(query)
-	var results []*model.Movie
+	results := make([]*model.Movie, 0)
 	for _, m := range s.movies {
 		if contains(lower(m.Title), q) || contains(lower(m.Genre), q) {
 			results = append(results, m)

@@ -34,14 +34,14 @@ export class HomeComponent implements OnInit {
   constructor(private movieService: MovieService, private router: Router) {}
 
   ngOnInit() {
-    this.fetchMovies('avengers');
+    this.fetchMovies();
   }
 
-  fetchMovies(query: string) {
+  fetchMovies() {
     this.isLoading = true;
     this.errorMessage = '';
 
-    this.movieService.searchMovies(query).subscribe({
+    this.movieService.listMovies().subscribe({
       next: (movies: Movie[]) => {
         const results = movies || [];
         this.sections[0].items = this.getSixMovies(results);
