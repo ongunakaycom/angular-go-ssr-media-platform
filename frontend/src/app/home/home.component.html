@@ -1,10 +1,9 @@
-<mat-toolbar color="primary" class="nav-bar">
-  <span>The Open Movie Database</span>
+<mat-toolbar class="nav-bar">
+  <span class="brand">Media<span class="brand-accent">Flix</span></span>
   <span class="spacer"></span>
-  <button mat-button>Home</button>
-  <button mat-button>TV Shows</button>
-  <button mat-button>Movies</button>
-  <button mat-button>My List</button>
+  <button mat-button routerLink="">Home</button>
+  <button mat-button routerLink="/movies">Movies</button>
+  <button mat-button routerLink="/login">Login</button>
 </mat-toolbar>
 
 <div *ngIf="isLoading" class="spinner-container">
@@ -15,16 +14,21 @@
   {{ errorMessage }}
 </div>
 
-<div *ngIf="!isLoading && !errorMessage">
+<div *ngIf="!isLoading && !errorMessage" class="content-wrapper">
   <div class="content-section" *ngFor="let section of sections">
-    <h2>{{ section.title }}</h2>
+    <h2 class="section-title">{{ section.title }}</h2>
     <div class="content-row">
       <div class="content-item" *ngFor="let item of section.items">
-        <mat-card>
-          <img mat-card-image [src]="item.Poster || 'https://placehold.co/150x150'" alt="{{ item.Title }}">
+        <mat-card class="movie-card">
+          <img mat-card-image [src]="getPosterUrl(item)" [alt]="item.title">
           <mat-card-content>
-            <p>{{ item.Plot }}</p>
+            <h3 class="movie-title">{{ item.title }}</h3>
+            <p class="movie-description">{{ item.description }}</p>
+            <span class="movie-meta">{{ item.genre }} • {{ item.release_year }}</span>
           </mat-card-content>
+          <mat-card-actions>
+            <button mat-button (click)="onWatch(item)">Watch</button>
+          </mat-card-actions>
         </mat-card>
       </div>
     </div>

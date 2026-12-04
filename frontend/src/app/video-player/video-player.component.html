@@ -1,1 +1,32 @@
-<p>video-player works!</p>
+<div class="player-container" *ngIf="!isLoading && !error">
+  <button mat-button (click)="goBack()" class="back-btn">
+    <mat-icon>arrow_back</mat-icon> Geri
+  </button>
+
+  <div *ngIf="movie" class="player-content">
+    <div class="video-wrapper">
+      <div class="video-placeholder">
+        <mat-icon>play_circle</mat-icon>
+        <div>Video Oynatıcı</div>
+      </div>
+    </div>
+
+    <mat-card class="info-card">
+      <mat-card-content>
+        <h1>{{ movie.title }}</h1>
+        <p>{{ movie.description }}</p>
+        <div class="meta">
+          <span>{{ movie.genre }}</span>
+          <span>•</span>
+          <span>{{ movie.release_year }}</span>
+        </div>
+      </mat-card-content>
+    </mat-card>
+  </div>
+</div>
+
+<div *ngIf="isLoading" class="loading">
+  <mat-spinner diameter="40"></mat-spinner>
+</div>
+
+<div *ngIf="error" class="error">{{ error }}</div>

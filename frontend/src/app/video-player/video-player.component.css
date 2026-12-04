@@ -1,0 +1,74 @@
+.player-container {
+  min-height: calc(100vh - 64px);
+  background: var(--bg);
+  padding: 32px 24px;
+}
+
+.back-btn {
+  color: var(--primary);
+  margin-bottom: 24px;
+}
+
+.video-wrapper {
+  width: 100%;
+  max-width: 800px;
+  margin: 0 auto 32px auto;
+  background: #000;
+  border-radius: 16px;
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.video-placeholder {
+  text-align: center;
+  color: var(--text-muted);
+}
+
+.video-placeholder mat-icon {
+  font-size: 64px;
+  width: 64px;
+  height: 64px;
+  color: var(--primary);
+}
+
+.info-card {
+  max-width: 600px;
+  margin: 0 auto;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+}
+
+.info-card h1 {
+  color: var(--text);
+  font-size: 2rem;
+  margin-bottom: 16px;
+}
+
+.info-card p {
+  color: var(--text-muted);
+  line-height: 1.6;
+}
+
+.meta {
+  color: var(--primary);
+  font-weight: 600;
+  font-size: 0.875rem;
+  margin-top: 16px;
+}
+
+.loading {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: calc(100vh - 64px);
+}
+
+.error {
+  text-align: center;
+  color: var(--danger);
+  margin-top: 24px;
+}

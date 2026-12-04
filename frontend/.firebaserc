@@ -1,9 +1,9 @@
 {
   "projects": {
-    "default": "gpt-500ef"
+    "default": "angular-go-ssr-media"
   },
   "targets": {
-    "gpt-500ef": {
+    "angular-go-ssr-media": {
       "hosting": {
         "angular-go-ssr-platform": [
           "angular-go-ssr-platform"

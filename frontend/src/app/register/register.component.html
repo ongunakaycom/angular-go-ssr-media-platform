@@ -1,1 +1,49 @@
-<p>register works!</p>
+<div class="register-container">
+  <mat-card class="register-card">
+    <h2>Hesap Oluştur</h2>
+    <form [formGroup]="registerForm" (ngSubmit)="onSubmit()">
+      <mat-form-field appearance="outline">
+        <mat-label>İsim Soyisim</mat-label>
+        <input matInput formControlName="name" type="text" placeholder="Ahmet Yılmaz">
+        @if (registerForm.get('name')?.hasError('required')) {
+          <mat-error>İsim zorunludur.</mat-error>
+        }
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>E-posta</mat-label>
+        <input matInput formControlName="email" type="email" placeholder="email@example.com">
+        @if (registerForm.get('email')?.hasError('email')) {
+          <mat-error>Geçerli bir e-posta girin.</mat-error>
+        }
+        @if (registerForm.get('email')?.hasError('required')) {
+          <mat-error>E-posta zorunludur.</mat-error>
+        }
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Şifre</mat-label>
+        <input matInput formControlName="password" type="password" placeholder="••••••••">
+        @if (registerForm.get('password')?.hasError('required')) {
+          <mat-error>Şifre zorunludur.</mat-error>
+        }
+        @if (registerForm.get('password')?.hasError('minlength')) {
+          <mat-error>Şifre en az 6 karakter olmalıdır.</mat-error>
+        }
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Şifre Tekrar</mat-label>
+        <input matInput formControlName="confirmPassword" type="password" placeholder="••••••••">
+        @if (registerForm.hasError('mismatch') && registerForm.get('confirmPassword')?.touched) {
+          <mat-error>Şifreler eşleşmiyor.</mat-error>
+        }
+      </mat-form-field>
+
+      <button mat-raised-button color="primary" type="submit" [disabled]="registerForm.invalid" class="register-btn">
+        Kayıt Ol
+      </button>
+    </form>
+    <p class="switch-text">Zaten hesabın var mı? <a routerLink="/login">Giriş yap</a></p>
+  </mat-card>
+</div>
