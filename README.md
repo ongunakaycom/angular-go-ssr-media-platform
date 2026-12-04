@@ -9,12 +9,13 @@ angular-go-ssr-media-platform/
 ├── backend/                 # Go (Golang) REST API — deployed on Vercel
 │   ├── cmd/server/          # Application entry point
 │   ├── internal/
-│   │   ├── handler/         # HTTP handlers (Gin)
+│   │   ├── handler/         # HTTP handlers (Gin) + httptest unit tests
 │   │   ├── model/           # Domain models
 │   │   └── service/         # Business logic
 │   ├── api/openapi.yaml     # OpenAPI 3.0 contract
 │   ├── Dockerfile           # Multi-stage container build
-│   └── go.mod / go.sum
+│   ├── go.mod / go.sum
+│   └── README.md
 ├── frontend/                # Angular Universal (SSR) — deployed on Firebase Hosting
 │   ├── src/                 # Angular application
 │   ├── server.ts            # Express SSR entry point
@@ -22,11 +23,16 @@ angular-go-ssr-media-platform/
 │   ├── firebase.json        # Firebase Hosting config
 │   ├── package.json
 │   └── ...
+├── docker-compose.yml       # Local dev: backend + frontend with one command
+├── Makefile                 # make dev / test / lint / docker-build / docker-up
+├── CODEOWNERS               # Monorepo path-based code ownership
 ├── .github/
-│   ├── dependabot.yml       # npm (frontend), gomod (backend), github-actions
+│   ├── dependabot.yml       # npm (/frontend), gomod (/backend), github-actions (/)
+│   ├── CODEOWNERS
+│   ├── PULL_REQUEST_TEMPLATE.md
 │   └── workflows/
-│       ├── ci.yml           # Root CI: frontend test/build + backend test/build
-│       ├── security.yml     # CodeQL SAST, Gitleaks, npm audit
+│       ├── ci.yml           # Root CI: path-filtered frontend + backend builds
+│       ├── security.yml     # Trivy SAST, Gitleaks, npm audit, go vet/staticcheck
 │       ├── firebase-hosting-merge.yml   # frontend → Firebase (main → live)
 │       └── firebase-hosting-pull-request.yml  # frontend → Firebase preview
 ├── README.md
@@ -41,17 +47,21 @@ angular-go-ssr-media-platform/
 | Backend | Go (Golang) REST API (Gin) | Vercel | `/backend` |
 | Auth & Data | Firebase Auth + Firestore | Firebase | — |
 | CI/CD | GitHub Actions | Split pipelines | `.github/workflows/` |
+| Local Dev | Docker Compose | `docker compose up` | Root |
 
 ## Getting Started
 
-### Prerequisites
+### Option 1: Docker Compose (recommended)
 
-- Node.js 18+
-- Go 1.21+
-- Firebase CLI
-- Angular CLI
+```bash
+docker compose up --build
+# Backend API: http://localhost:8080
+# Frontend SSR: http://localhost:4000
+```
 
-### Frontend (Angular SSR)
+### Option 2: Manual
+
+**Frontend (Angular SSR):**
 
 ```bash
 cd frontend
@@ -59,11 +69,11 @@ npm install
 firebase login
 firebase use --add   # select your Firebase project
 npm run build:ssr
-npm run serve:ssr
+npm run serve:ssr:GoogleFlix
 # App runs at: http://localhost:4000
 ```
 
-### Backend (Go API)
+**Backend (Go API):**
 
 ```bash
 cd backend
@@ -73,19 +83,39 @@ go run ./cmd/server
 # OpenAPI spec: backend/api/openapi.yaml
 ```
 
+## Makefile Targets
+
+| Target | Description |
+|--------|-------------|
+| `make dev` | Start both stacks locally with docker compose |
+| `make test` | Run frontend + backend test suites |
+| `make lint` | Run ESLint (frontend) + go vet/staticcheck (backend) |
+| `make docker-build` | Build all container images |
+| `make docker-up` | Start containers (detached) |
+| `make docker-down` | Stop and remove containers |
+
 ## CI/CD Pipelines
 
 | Workflow | Trigger | Scope |
 |----------|---------|-------|
 | `ci.yml` | push/PR to `main` | Frontend test/build + backend test/build (path-filtered) |
-| `security.yml` | push/PR + weekly | CodeQL SAST (TS/JS), Gitleaks secrets, `npm audit --audit-level=high` |
+| `security.yml` | push/PR + weekly | Trivy FS scan, Gitleaks secrets, `npm audit --audit-level=high`, go vet/staticcheck |
 | `firebase-hosting-merge.yml` | push to `main` | Frontend deploys to Firebase Hosting live channel |
 | `firebase-hosting-pull-request.yml` | pull_request | Frontend deploys to Firebase preview channel |
+
+### Security Scanning (no paid AI services)
+
+All security checks use free, open-source tools — no GitHub CodeQL, no AI analysis, no paid tokens:
+
+- **Trivy** — filesystem vulnerability scan (CRITICAL/HIGH)
+- **Gitleaks** — secret detection across full git history
+- **npm audit** — frontend dependency audit (`--audit-level=high`)
+- **go vet + staticcheck** — Go static analysis
 
 ### Branch Protection
 
 `main` is protected with required status checks:
-- `CodeQL SAST (TypeScript/JS)`
+- `Trivy Filesystem Vulnerability Scan`
 - `Gitleaks Secret Detection`
 
 Force-pushes and deletions are blocked.
@@ -106,6 +136,7 @@ Force-pushes and deletions are blocked.
 | Split deployment (Firebase + Vercel) | Frontend and backend teams ship independently | Two deployment surfaces to operate and monitor |
 | Firestore NoSQL | Flexible schema for media catalog; real-time listeners | Eventual consistency; no complex joins |
 | Stateless Go API | Horizontal scalability on serverless edge | Session state externalized to Firebase Auth |
+| Open-source security scanning | No paid AI/CodeQL dependencies | Requires maintaining Trivy/Gitleaks config |
 
 ## License
 
