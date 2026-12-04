@@ -1,0 +1,10 @@
+{
+  "build": {
+    "baseDirectory": "backend"
+  },
+  "framework": null,
+  "regions": ["iad1"],
+  "env": {
+    "GO_VERSION": "1.21"
+  }
+}
