@@ -1,144 +1,171 @@
-# StreamNest - Fullstack Angular Firebase SSR App with Golang Backend
+# Angular Go SSR Media Platform
 
-**StreamNest** is a fullstack web application combining Angular Universal for SSR, Firebase for authentication and hosting, and a powerful backend built in **Go (Golang)**. This architecture delivers a scalable, SEO-friendly streaming platform with modern DevOps CI/CD practices.
+A decoupled, full-stack media discovery platform combining Angular Universal (SSR) on Firebase Hosting with a stateless Go (Golang) REST API on Vercel. Engineered for SEO, low-latency delivery, and automated split-deployment CI/CD.
 
----
+## Executive Summary
 
-## 🚀 Project Overview
+- **Frontend:** Angular 17 + Angular Universal (SSR), served via Firebase Hosting
+- **Backend:** Stateless Go (Golang) REST API, deployed independently on Vercel
+- **Authentication & Database:** Firebase Auth + Firestore
+- **CI/CD:** GitHub Actions — separate pipelines for PR previews and main-branch production deploys
+- **Deployment model:** Split deployment — frontend and backend ship independently
 
-- **Frontend:** Angular 17 with Angular Universal (SSR)
-- **Backend:** **Golang REST API** deployed via Vercel
-- **Authentication & Hosting:** Firebase (Auth, Hosting, Firestore)
-- **Styling & UI:** Angular Material & Custom CSS
-- **Deployment:** Firebase Hosting (Frontend) + Vercel (Backend)
-- **CI/CD:** GitHub Actions for continuous integration and deployment
+## Architecture
 
----
+```mermaid
+flowchart TD
+    subgraph Client["Client Layer"]
+        Browser["Browser / Mobile"]
+    end
 
-## 🛠️ Key Features
+    subgraph Edge["Edge — Firebase Hosting (Frontend)"]
+        CDN["Global CDN / SSR edge cache"]
+        Functions["Cloud Functions (SSR render)"]
+    end
 
-- Server-side rendering (SSR) for SEO optimization and fast performance
-- Firebase Authentication (Email/Password and optional social providers)
-- Firestore NoSQL database integration
-- **Golang API** for movie search and streaming endpoints
-- Responsive UI built with Angular Material
-- Modern DevOps CI/CD pipeline via GitHub Actions
-- Split deployment: Angular SSR served on Firebase, backend API on Vercel
+    subgraph API["API — Vercel (Backend)"]
+        GoAPI["Go REST API (stateless)"]
+    end
 
----
+    subgraph Data["Data & Auth — Firebase"]
+        Auth["Firebase Authentication"]
+        DB["Firestore (NoSQL)"]
+    end
 
-## ⚙️ DevOps & CI/CD Setup
+    Browser -->|HTTPS| CDN
+    CDN -->|SSR request| Functions
+    Functions -->|API call| GoAPI
+    GoAPI -->|read/write| DB
+    Functions -->|auth check| Auth
+    GoAPI -->|auth verify| Auth
+```
 
-### 1. GitHub Actions Workflows
+### Deployment boundary
 
-- **firebase-hosting-pull-request.yml**  
-  Runs build and test steps on pull requests.
+| Layer | Location | Target |
+|---|---|---|
+| Frontend (Angular SSR) | `GoogleFlix/` | Firebase Hosting + Cloud Functions, project `gpt-500ef` |
+| Backend (Go API) | stateless, versioned independently | Vercel |
 
-- **firebase-hosting-merge.yml**  
-  Deploys Angular SSR app to Firebase Hosting on merge to `main`.
+## CI/CD Pipelines
 
-### 2. Build & Test Automation
+Two GitHub Actions workflows live in `GoogleFlix/.github/workflows/`:
 
-- SSR-enabled Angular Universal build
-- Karma + Jasmine unit testing
-- Linting via ESLint
-- Optional: Backend tests via `go test`
+| Workflow | Trigger | Purpose |
+|---|---|---|
+| `firebase-hosting-pull-request.yml` | `pull_request` | Builds + deploys a preview channel on every PR |
+| `firebase-hosting-merge.yml` | `push` to `main` | Builds + deploys to the live `channelId: live` |
 
-### 3. Deployment
+Both run `npm ci` → `npm run build`, then deploy via `FirebaseExtended/action-hosting-deploy@v0` using `FIREBASE_SERVICE_ACCOUNT_GPT_500EF`.
 
-- **Frontend (Angular + SSR):** Firebase Hosting + Cloud Functions
-- **Backend (Go):** Hosted separately via [Vercel](https://vercel.com/) or other Go hosting providers
+### Secrets required
 
----
+- `FIREBASE_SERVICE_ACCOUNT_GPT_500EF` — Firebase service account key for the `gpt-500ef` project
+- `GITHUB_TOKEN` — provided automatically by GitHub Actions
 
-## 🔧 Getting Started
+## Getting Started
 
 ### Prerequisites
 
 - Node.js 18+
 - Angular CLI
 - Firebase CLI
-- Golang 1.21+
-- Firebase project setup
+- Go 1.21+
 
-### Setup
+### Install & run locally
 
 ```bash
-git clone https://github.com/ongunakaycom/streamnest-fullstack-angular-firebase-ssr-app.git
-cd streamnest-fullstack-angular-firebase-ssr-app/GoogleFlix
+# Clone
+git clone https://github.com/ongunakaycom/angular-go-ssr-media-platform.git
+cd angular-go-ssr-media-platform/GoogleFlix
 
+# Install dependencies
 npm install
+
+# Firebase setup
 firebase login
-firebase use --add  # select your Firebase project
+firebase use --add   # select your Firebase project
 
+# Build & serve Angular Universal SSR
 npm run build:ssr
-npm run serve:ssr:GoogleFlix
-# App runs locally at: http://localhost:4000
-````
+npm run serve:ssr
 
----
+# App runs at: http://localhost:4000
+```
 
-## ⚡ Deployment
+### Deployment
 
-### Frontend (Firebase)
+**Frontend (Firebase Hosting):**
 
 ```bash
 firebase deploy --only hosting,functions
 ```
 
-### Backend (Golang)
-
-Deploy via [Vercel](https://vercel.com/) or your preferred Go host.
-
-> Example backend endpoint:
-> `https://google-flix-backend.vercel.app/api/movies?query=inception`
-
----
-
-## 🧪 Testing
+**Backend (Go API on Vercel):**
 
 ```bash
-# Run Angular unit tests
+vercel deploy   # from the Go backend directory
+```
+
+## Testing
+
+```bash
+# Angular unit tests (Karma + Jasmine)
 npm test
 
-# (Optional) Run Golang backend tests
+# Go backend tests (if backend present)
 go test ./...
 ```
 
----
+## Architectural Trade-offs
 
-## 📁 Project Structure Highlights
+| Decision | Rationale | Trade-off |
+|---|---|---|
+| Angular Universal SSR | SEO-critical media pages need server-rendered HTML | Increased build complexity and cold-start latency on Cloud Functions |
+| Split deployment (Firebase + Vercel) | Frontend and backend teams can ship independently | Two deployment surfaces to operate and monitor |
+| Firestore NoSQL | Flexible schema for media catalog; real-time listeners | Eventual consistency; no complex joins |
+| Stateless Go API | Horizontal scalability on serverless edge | Must externalize session state to Firebase Auth |
+
+## Project Structure
 
 ```
-/
-├── src/app/             # Angular application
-├── src/main.server.ts   # Angular SSR entry point
-├── server.ts            # Express SSR + routing
-├── firebase.json        # Firebase config
-├── angular.json         # Angular CLI config
-├── vercel.json          # (Optional) Backend deployment config
-├── go-backend/          # (Optional) Golang backend source
+angular-go-ssr-media-platform/
+├── README.md
+├── LICENSE
+└── GoogleFlix/                 # Angular Universal SSR frontend
+    ├── .github/
+    │   └── workflows/
+    │       ├── firebase-hosting-merge.yml      # main → live
+    │       └── firebase-hosting-pull-request.yml # PR → preview
+    ├── .firebaserc
+    ├── firebase.json           # Firebase Hosting + Functions config
+    ├── angular.json            # Angular CLI configuration
+    ├── package.json
+    ├── server.ts               # Express SSR entry point
+    ├── tsconfig.json
+    ├── src/
+    │   ├── main.ts             # Browser bootstrap
+    │   ├── main.server.ts      # SSR bootstrap
+    │   ├── index.html
+    │   ├── app/
+    │   │   ├── app.component.ts
+    │   │   ├── app.config.ts
+    │   │   ├── app.config.server.ts
+    │   │   ├── app.routes.ts
+    │   │   ├── home/
+    │   │   ├── login/
+    │   │   ├── register/
+    │   │   ├── video-player/
+    │   │   ├── movie.service.ts
+    │   │   └── models/movie.model.ts
+    │   └── assets/
+    └── src/environments/environment.prod.ts
 ```
 
----
+## License
 
-## 🤝 Contributing
-
-Pull requests and issues are welcome! Let's build a better web together.
+MIT License — see [LICENSE](./LICENSE).
 
 ---
 
-## About Me
-
-I'm Ongun Akay, a Senior Full-Stack Developer with expertise across various technologies.
-
-- 👀 I specialize in full-stack development with extensive experience in frontend and backend technologies.
-- 🌱 Currently, I'm sharpening my skills in advanced concepts of web development.
-- 💞️ I’m always open to exciting collaborations and projects that challenge my abilities.
-- 📫 You can reach me at [info@ongunakay.com](mailto:info@ongunakay.com).
-
----
-
-## 📄 License
-
-This project is licensed under the [MIT License](./LICENSE) - see the LICENSE file for details.
+Built by Ongun Akay — Senior Cloud, DevSecOps & AI Systems Engineer. [info@ongunakay.com](mailto:info@ongunakay.com)
