@@ -2,8 +2,8 @@
 FROM golang:1.21-alpine AS builder
 WORKDIR /app
 RUN apk add --no-cache ca-certificates tzdata
-COPY go.mod go.sum ./
-RUN go mod download
+COPY go.mod ./
+RUN go mod tidy
 COPY . .
 # Static binary: no CGO, Linux target, stripped for minimal size
 RUN CGO_ENABLED=0 GOOS=linux go build -ldflags="-w -s" -o /server ./cmd/server
