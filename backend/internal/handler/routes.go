@@ -1,13 +1,14 @@
 package handler
 
 import (
+	"angular-go-ssr-media-platform/backend/internal/middleware"
 	"angular-go-ssr-media-platform/backend/internal/service"
 
 	"github.com/gin-gonic/gin"
 )
 
 type Handler struct {
-	Movie *MovieHandler
+	Movie  *MovieHandler
 	Health *HealthHandler
 }
 
@@ -18,10 +19,25 @@ func NewHandler(movieSvc *service.MovieService) *Handler {
 	}
 }
 
+// SetupRoutes configures the Gin router with all middleware and routes.
+// Middleware order matters: RequestID -> Logging -> CORS -> RateLimit -> routes.
 func SetupRoutes(h *Handler) *gin.Engine {
 	router := gin.New()
-	router.Use(gin.Logger())
+
+	// Recovery prevents panics from crashing the server.
 	router.Use(gin.Recovery())
+
+	// 1. Request correlation ID (X-Request-ID) — propagated and echoed back.
+	router.Use(middleware.RequestID())
+
+	// 2. Structured JSON request logging (method, path, status, latency_ms, request_id, remote_ip).
+	router.Use(middleware.Logging())
+
+	// 3. CORS allowlisting via ALLOWED_ORIGINS env var.
+	router.Use(middleware.CORS())
+
+	// 4. Token-bucket IP rate limiting (default: 10 req/s, burst 20).
+	router.Use(middleware.RateLimit())
 
 	v1 := router.Group("/api/v1")
 	{
