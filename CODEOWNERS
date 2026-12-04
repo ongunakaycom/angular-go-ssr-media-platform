@@ -1,0 +1,13 @@
+# Code ownership for monorepo path routing
+
+# Root config
+/.github/ @ongunakaycom
+/Makefile @ongunakaycom
+/docker-compose.yml @ongunakaycom
+/README.md @ongunakaycom
+
+# Frontend
+/frontend/ @ongunakaycom
+
+# Backend
+/backend/ @ongunakaycom
