@@ -9,18 +9,17 @@ import { MovieService } from '../movie.service';
 import { Movie } from '../models/movie.model';
 
 @Component({
-  selector: 'app-home',
-  standalone: true,
-  imports: [
-    MatToolbarModule,
-    MatButtonModule,
-    MatCardModule,
-    CommonModule,
-    MatProgressSpinnerModule
-  ],
-  templateUrl: './home.component.html',
-  styleUrls: ['./home.component.css'],
-  providers: [MovieService]
+    selector: 'app-home',
+    imports: [
+        MatToolbarModule,
+        MatButtonModule,
+        MatCardModule,
+        CommonModule,
+        MatProgressSpinnerModule
+    ],
+    templateUrl: './home.component.html',
+    styleUrls: ['./home.component.css'],
+    providers: [MovieService]
 })
 export class HomeComponent implements OnInit {
   sections: { title: string; items: Movie[] }[] = [

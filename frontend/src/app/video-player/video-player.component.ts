@@ -9,17 +9,16 @@ import { MovieService } from '../movie.service';
 import { Movie } from '../models/movie.model';
 
 @Component({
-  selector: 'app-video-player',
-  standalone: true,
-  imports: [
-    CommonModule,
-    MatCardModule,
-    MatButtonModule,
-    MatIconModule,
-    MatProgressSpinnerModule
-  ],
-  templateUrl: './video-player.component.html',
-  styleUrl: './video-player.component.css'
+    selector: 'app-video-player',
+    imports: [
+        CommonModule,
+        MatCardModule,
+        MatButtonModule,
+        MatIconModule,
+        MatProgressSpinnerModule
+    ],
+    templateUrl: './video-player.component.html',
+    styleUrl: './video-player.component.css'
 })
 export class VideoPlayerComponent implements OnInit {
   movie: Movie | null = null;
