@@ -3,7 +3,6 @@ package middleware
 import (
 	"crypto/rand"
 	"encoding/hex"
-	"strings"
 
 	"github.com/gin-gonic/gin"
 )
@@ -50,8 +49,8 @@ func isValidHex(s string) bool {
 	if len(s) == 0 || len(s)%2 != 0 {
 		return false
 	}
-	for _, c := range s {
-		if !isHexChar(c) {
+	for i := 0; i < len(s); i++ {
+		if !isHexChar(s[i]) {
 			return false
 		}
 	}

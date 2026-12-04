@@ -5,7 +5,6 @@ import (
 	"net"
 	"net/http"
 	"os"
-	"strconv"
 	"strings"
 	"time"
 
@@ -54,7 +53,3 @@ func clientIP(r *http.Request) string {
 	}
 	return ip
 }
-
-// Ensure slog is used (avoid unused import warnings in older Go).
-var _ = strconv.Itoa
-var _ = slog.Level{}
