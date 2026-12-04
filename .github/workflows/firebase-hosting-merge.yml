@@ -28,6 +28,7 @@ jobs:
         uses: FirebaseExtended/action-hosting-deploy@v0
         with:
           repoToken: ${{ secrets.GITHUB_TOKEN }}
-          firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_GPT_500EF }}
+          firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_ANGULAR_GO_SSR_MEDIA }}
           channelId: live
-          projectId: gpt-500ef
+          projectId: angular-go-ssr-media
+          entryPoint: frontend
