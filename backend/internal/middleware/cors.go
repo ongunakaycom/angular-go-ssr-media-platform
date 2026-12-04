@@ -45,6 +45,7 @@ func loadAllowedOrigins() []string {
 			"http://localhost:4000",
 			"http://localhost:3000",
 			"https://angular-go-ssr-media-platform.example.com",
+			"https://angular-go-ssr-media.web.app",
 		}
 	}
 	origins := strings.Split(env, ",")
