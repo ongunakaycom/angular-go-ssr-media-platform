@@ -30,7 +30,7 @@ func main() {
 		// Timeouts protect against slowloris and hanging connections.
 		ReadTimeout:  10 * time.Second,
 		WriteTimeout: 10 * time.Second,
-		IdleTimeout:  120 * time.Second
+		IdleTimeout:  120 * time.Second,
 	}
 
 	// Graceful shutdown: trap SIGINT/SIGTERM, drain connections, 10s timeout.
