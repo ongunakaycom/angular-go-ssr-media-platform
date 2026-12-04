@@ -1,13 +1,4 @@
 :host {
-  --bg: #0f172a;
-  --card: #1e293b;
-  --card-hover: #334155;
-  --primary: #6366f1;
-  --primary-hover: #4f46e5;
-  --accent: #f472b6;
-  --text: #f8fafc;
-  --text-muted: #94a3b8;
-  --border: #334155;
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
 }
 
@@ -15,21 +6,22 @@
   position: sticky;
   top: 0;
   z-index: 1000;
-  background: rgba(15, 23, 42, 0.8);
-  backdrop-filter: blur(10px);
+  background: rgba(10, 9, 16, 0.78);
+  backdrop-filter: blur(14px);
   border-bottom: 1px solid var(--border);
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 0 24px;
-  height: 64px;
+  padding: 0 32px;
+  height: 68px;
 }
 
 .brand {
-  font-size: 1.5rem;
+  font-family: var(--font-display);
+  font-size: 1.6rem;
   font-weight: 700;
   color: var(--text);
-  letter-spacing: -0.5px;
+  letter-spacing: 0.02em;
 }
 
 .brand-accent {
@@ -43,13 +35,14 @@
 .nav-bar button {
   color: var(--text-muted);
   font-weight: 500;
+  letter-spacing: 0.03em;
   border-radius: 8px;
-  transition: all 0.2s;
+  transition: color 0.2s, background 0.2s;
 }
 
 .nav-bar button:hover {
   color: var(--primary);
-  background: rgba(99, 102, 241, 0.1);
+  background: var(--primary-soft);
 }
 
 .spinner-container {
@@ -67,31 +60,38 @@
 }
 
 .content-wrapper {
-  max-width: 1200px;
+  max-width: 1320px;
   margin: 0 auto;
-  padding: 32px 24px;
-  background: var(--bg);
-  min-height: calc(100vh - 64px);
+  padding: 48px 32px;
+  min-height: calc(100vh - 68px);
 }
 
 .content-section {
-  margin-bottom: 48px;
+  margin-bottom: 64px;
 }
 
 .section-title {
   color: var(--text);
-  font-size: 1.5rem;
-  font-weight: 700;
-  margin-bottom: 20px;
+  font-family: var(--font-display);
+  font-size: 1.75rem;
+  font-weight: 600;
+  margin-bottom: 24px;
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 16px;
+}
+
+.section-title::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(226, 194, 133, 0.45), transparent);
 }
 
 .content-row {
   display: flex;
   flex-wrap: wrap;
-  gap: 20px;
+  gap: 24px;
   overflow-x: auto;
   padding-bottom: 16px;
   scrollbar-width: none;
@@ -103,32 +103,38 @@
 
 .content-item {
   flex: 0 0 auto;
-  width: 200px;
+  width: 210px;
   text-align: left;
 }
 
 .movie-card {
   background: var(--card);
   border: 1px solid var(--border);
-  border-radius: 16px;
+  border-radius: 12px;
   overflow: hidden;
-  transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s, border-color 0.35s;
   display: flex;
   flex-direction: column;
   height: 100%;
 }
 
 .movie-card:hover {
-  transform: translateY(-4px);
-  border-color: var(--primary);
-  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.4);
+  transform: translateY(-6px);
+  border-color: rgba(226, 194, 133, 0.5);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(226, 194, 133, 0.12);
 }
 
 .movie-card img {
   width: 100%;
-  height: 300px;
+  height: 315px;
   object-fit: cover;
-  background: #334155;
+  background: var(--card-hover);
+  filter: saturate(0.92);
+  transition: filter 0.35s;
+}
+
+.movie-card:hover img {
+  filter: saturate(1.05);
 }
 
 .movie-card-content {
@@ -137,7 +143,8 @@
 
 .movie-title {
   color: var(--text);
-  font-size: 1.125rem;
+  font-family: var(--font-display);
+  font-size: 1.1rem;
   font-weight: 600;
   margin: 0 0 8px 0;
   line-height: 1.3;
@@ -145,9 +152,9 @@
 
 .movie-description {
   color: var(--text-muted);
-  font-size: 0.875rem;
+  font-size: 0.85rem;
   margin: 0 0 12px 0;
-  line-height: 1.4;
+  line-height: 1.5;
   display: -webkit-box;
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
@@ -156,10 +163,10 @@
 
 .movie-meta {
   color: var(--primary);
-  font-size: 0.75rem;
+  font-size: 0.72rem;
   font-weight: 600;
   text-transform: uppercase;
-  letter-spacing: 0.5px;
+  letter-spacing: 0.12em;
 }
 
 mat-card-actions {
@@ -169,18 +176,30 @@ mat-card-actions {
 mat-card-actions button {
   color: var(--primary);
   font-weight: 600;
-  font-size: 0.875rem;
+  font-size: 0.85rem;
+  letter-spacing: 0.04em;
+  border: 1px solid rgba(226, 194, 133, 0.35);
+  border-radius: 8px;
+  transition: background 0.25s, color 0.25s;
+}
+
+mat-card-actions button:hover {
+  background: var(--primary);
+  color: #0a0910;
 }
 
 @media (max-width: 768px) {
   .content-wrapper {
-    padding: 24px 16px;
+    padding: 32px 16px;
   }
   .content-item {
-    width: 160px;
+    width: 164px;
   }
   .movie-card img {
-    height: 240px;
+    height: 246px;
+  }
+  .section-title {
+    font-size: 1.4rem;
   }
 }
 
@@ -189,6 +208,6 @@ mat-card-actions button {
     padding: 0 16px;
   }
   .brand {
-    font-size: 1.25rem;
+    font-size: 1.3rem;
   }
 }

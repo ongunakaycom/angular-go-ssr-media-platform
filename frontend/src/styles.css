@@ -1,21 +1,49 @@
-/* You can add global styles to this file, and also import other style files */
+/* MediaFlix — premium cinema theme: obsidian + champagne gold */
+
 html, body { height: 100%; }
-body { margin: 0; font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif; }
+body {
+  margin: 0;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+  background:
+    radial-gradient(1200px 500px at 50% -100px, rgba(226, 194, 133, 0.07), transparent 70%),
+    #0a0910;
+  background-attachment: fixed;
+  color: #f4efe6;
+}
 
 :root {
-  --bg: #0f172a;
-  --card: #1e293b;
-  --card-hover: #334155;
-  --primary: #6366f1;
-  --primary-hover: #4f46e5;
-  --accent: #f472b6;
-  --text: #f8fafc;
-  --text-muted: #94a3b8;
-  --border: #334155;
-  --danger: #ef4444;
-  --success: #22c55e;
+  --bg: #0a0910;
+  --bg-elevated: #141220;
+  --card: #141220;
+  --card-hover: #1d1a2e;
+  --primary: #e2c285;
+  --primary-hover: #f2d9a6;
+  --primary-soft: rgba(226, 194, 133, 0.12);
+  --accent: #e0867a;
+  --text: #f4efe6;
+  --text-muted: #a39db5;
+  --border: #2a2538;
+  --border-strong: #3d3654;
+  --danger: #e5484d;
+  --success: #46c8a2;
+  --font-display: 'Playfair Display', Georgia, serif;
+}
+
+h1, h2, h3, .font-display {
+  font-family: var(--font-display);
+  letter-spacing: 0.01em;
 }
 
 a { text-decoration: none; color: inherit; }
 
 * { box-sizing: border-box; }
+
+::selection {
+  background: rgba(226, 194, 133, 0.25);
+  color: #f4efe6;
+}
+
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: #0a0910; }
+::-webkit-scrollbar-thumb { background: #2a2538; border-radius: 5px; }
+::-webkit-scrollbar-thumb:hover { background: #3d3654; }
