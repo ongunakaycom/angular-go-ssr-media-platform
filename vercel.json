@@ -1,6 +1,6 @@
 {
-  "build": {},
-  "baseDirectory": "backend",
+  "buildCommand": null,
+  "outputDirectory": null,
   "framework": null,
   "regions": ["iad1"],
   "env": {
