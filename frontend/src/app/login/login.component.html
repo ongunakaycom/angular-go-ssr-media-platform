@@ -1,33 +1,33 @@
 <div class="login-container">
   <mat-card class="login-card">
-    <h2>Giriş Yap</h2>
+    <h2>Login</h2>
     <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
       <mat-form-field appearance="outline">
-        <mat-label>E-posta</mat-label>
+        <mat-label>Email</mat-label>
         <input matInput formControlName="email" type="email" placeholder="email@example.com">
         @if (loginForm.get('email')?.hasError('email')) {
-          <mat-error>Geçerli bir e-posta girin.</mat-error>
+          <mat-error>Please enter a valid email.</mat-error>
         }
         @if (loginForm.get('email')?.hasError('required')) {
-          <mat-error>E-posta zorunludur.</mat-error>
+          <mat-error>Email is required.</mat-error>
         }
       </mat-form-field>
 
       <mat-form-field appearance="outline">
-        <mat-label>Şifre</mat-label>
+        <mat-label>Password</mat-label>
         <input matInput formControlName="password" type="password" placeholder="••••••••">
         @if (loginForm.get('password')?.hasError('required')) {
-          <mat-error>Şifre zorunludur.</mat-error>
+          <mat-error>Password is required.</mat-error>
         }
         @if (loginForm.get('password')?.hasError('minlength')) {
-          <mat-error>Şifre en az 6 karakter olmalıdır.</mat-error>
+          <mat-error>Password must be at least 6 characters.</mat-error>
         }
       </mat-form-field>
 
       <button mat-raised-button color="primary" type="submit" [disabled]="loginForm.invalid" class="login-btn">
-        Giriş Yap
+        Login
       </button>
     </form>
-    <p class="switch-text">Hesabın yok mu? <a routerLink="/register">Kayıt ol</a></p>
+    <p class="switch-text">Don't have an account? <a routerLink="/register">Register</a></p>
   </mat-card>
 </div>

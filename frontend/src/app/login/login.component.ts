@@ -32,7 +32,7 @@ export class LoginComponent {
   onSubmit() {
     if (this.loginForm.valid) {
       console.log('Login attempt:', this.loginForm.value);
-      // TODO: Backend auth endpointine bağla
+      // TODO: Connect to backend auth endpoint
     }
   }
 }

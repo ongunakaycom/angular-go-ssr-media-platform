@@ -1,12 +1,12 @@
 <div class="register-container">
   <mat-card class="register-card">
-    <h2>Hesap Oluştur</h2>
+    <h2>Create Account</h2>
     <form [formGroup]="registerForm" (ngSubmit)="onSubmit()">
       <mat-form-field appearance="outline">
-        <mat-label>İsim Soyisim</mat-label>
-        <input matInput formControlName="name" type="text" placeholder="Ahmet Yılmaz">
+        <mat-label>Full Name</mat-label>
+        <input matInput formControlName="name" type="text" placeholder="John Doe">
         @if (registerForm.get('name')?.hasError('required')) {
-          <mat-error>İsim zorunludur.</mat-error>
+          <mat-error>Name is required.</mat-error>
         }
       </mat-form-field>
 
@@ -14,36 +14,36 @@
         <mat-label>E-posta</mat-label>
         <input matInput formControlName="email" type="email" placeholder="email@example.com">
         @if (registerForm.get('email')?.hasError('email')) {
-          <mat-error>Geçerli bir e-posta girin.</mat-error>
+          <mat-error>Please enter a valid email.</mat-error>
         }
         @if (registerForm.get('email')?.hasError('required')) {
-          <mat-error>E-posta zorunludur.</mat-error>
+          <mat-error>Email is required.</mat-error>
         }
       </mat-form-field>
 
       <mat-form-field appearance="outline">
-        <mat-label>Şifre</mat-label>
+        <mat-label>Password</mat-label>
         <input matInput formControlName="password" type="password" placeholder="••••••••">
         @if (registerForm.get('password')?.hasError('required')) {
-          <mat-error>Şifre zorunludur.</mat-error>
+          <mat-error>Password is required.</mat-error>
         }
         @if (registerForm.get('password')?.hasError('minlength')) {
-          <mat-error>Şifre en az 6 karakter olmalıdır.</mat-error>
+          <mat-error>Password must be at least 6 characters.</mat-error>
         }
       </mat-form-field>
 
       <mat-form-field appearance="outline">
-        <mat-label>Şifre Tekrar</mat-label>
+        <mat-label>Confirm Password</mat-label>
         <input matInput formControlName="confirmPassword" type="password" placeholder="••••••••">
         @if (registerForm.hasError('mismatch') && registerForm.get('confirmPassword')?.touched) {
-          <mat-error>Şifreler eşleşmiyor.</mat-error>
+          <mat-error>Passwords do not match.</mat-error>
         }
       </mat-form-field>
 
       <button mat-raised-button color="primary" type="submit" [disabled]="registerForm.invalid" class="register-btn">
-        Kayıt Ol
+        Register
       </button>
     </form>
-    <p class="switch-text">Zaten hesabın var mı? <a routerLink="/login">Giriş yap</a></p>
+    <p class="switch-text">Already have an account? <a routerLink="/login">Login</a></p>
   </mat-card>
 </div>

@@ -40,7 +40,7 @@ export class RegisterComponent {
   onSubmit() {
     if (this.registerForm.valid) {
       console.log('Register attempt:', this.registerForm.value);
-      // TODO: Backend auth endpointine bağla
+      // TODO: Connect to backend auth endpoint
     }
   }
 }

@@ -46,7 +46,7 @@ export class VideoPlayerComponent implements OnInit {
         this.isLoading = false;
       },
       error: () => {
-        this.error = 'Film bulunamadı.';
+        this.error = 'Movie not found.';
         this.isLoading = false;
       }
     });

@@ -17,20 +17,24 @@
 <div *ngIf="!isLoading && !errorMessage" class="content-wrapper">
   <div class="content-section" *ngFor="let section of sections">
     <h2 class="section-title">{{ section.title }}</h2>
-    <div class="content-row">
-      <div class="content-item" *ngFor="let item of section.items">
-        <mat-card class="movie-card">
-          <img mat-card-image [src]="getPosterUrl(item)" [alt]="item.title">
-          <mat-card-content>
-            <h3 class="movie-title">{{ item.title }}</h3>
-            <p class="movie-description">{{ item.description }}</p>
-            <span class="movie-meta">{{ item.genre }} • {{ item.release_year }}</span>
-          </mat-card-content>
-          <mat-card-actions>
-            <button mat-button (click)="onWatch(item)">Watch</button>
-          </mat-card-actions>
-        </mat-card>
+    <div class="catalog-grid" *ngIf="section.items.length > 0; else emptyState">
+      <div class="movie-card" *ngFor="let item of section.items" [attr.aria-label]="item.title">
+        <div class="movie-poster-frame">
+          <img *ngIf="getPosterUrl(item)" [src]="getPosterUrl(item)" [alt]="item.title + ' poster'">
+          <div *ngIf="!getPosterUrl(item)" class="poster-fallback"></div>
+        </div>
+        <h3 class="movie-title">{{ item.title }}</h3>
+        <p class="movie-description">{{ item.description }}</p>
+        <div class="movie-meta-row">
+          <span class="movie-meta">{{ item.genre }} • {{ item.release_year }}</span>
+          <button class="watch-btn" (click)="onWatch(item)">Watch</button>
+        </div>
       </div>
     </div>
+    <ng-template #emptyState>
+      <div class="catalog-empty">
+        <p>No titles available.</p>
+      </div>
+    </ng-template>
   </div>
 </div>

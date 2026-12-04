@@ -23,7 +23,7 @@ import { Movie } from '../models/movie.model';
 })
 export class HomeComponent implements OnInit {
   sections: { title: string; items: Movie[] }[] = [
-    { title: 'Öne Çıkanlar', items: [] },
+    { title: 'Featured', items: [] },
     { title: 'Trending', items: [] }
   ];
 
@@ -49,7 +49,7 @@ export class HomeComponent implements OnInit {
       },
       error: (error) => {
         console.error('Error fetching movies:', error);
-        this.errorMessage = 'Filmler yüklenemedi. Lütfen tekrar deneyin.';
+        this.errorMessage = 'Failed to load movies. Please try again.';
         this.isLoading = false;
       }
     });
@@ -64,6 +64,6 @@ export class HomeComponent implements OnInit {
   }
 
   getPosterUrl(movie: Movie): string {
-    return movie.poster_url || 'https://placehold.co/300x450?text=No+Poster';
+    return movie.poster_url || '';
   }
 }
