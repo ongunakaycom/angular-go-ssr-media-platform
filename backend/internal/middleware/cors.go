@@ -40,12 +40,13 @@ func CORS() gin.HandlerFunc {
 func loadAllowedOrigins() []string {
 	env := os.Getenv("ALLOWED_ORIGINS")
 	if env == "" {
-		// Enterprise defaults: localhost for dev + Firebase Hosting domain placeholder
+		// Defaults: localhost for dev + Vercel frontend domains (preview + production)
 		return []string{
+			"http://localhost:4200",
 			"http://localhost:4000",
 			"http://localhost:3000",
-			"https://angular-go-ssr-media-platform.example.com",
-			"https://angular-go-ssr-media.web.app",
+			"https://angular-go-ssr-media-platform.vercel.app",
+			"https://angular-go-ssr-media-platform-git-main-ongun-akays-projects.vercel.app",
 		}
 	}
 	origins := strings.Split(env, ",")

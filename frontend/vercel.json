@@ -1,0 +1,13 @@
+{
+  "version": 2,
+  "framework": null,
+  "buildCommand": "npm ci && npm run build",
+  "outputDirectory": "dist/angular-go-ssr-platform/browser",
+  "routes": [
+    { "src": "/api/(.*)", "dest": "https://backend-p1v62vebe-ongun-akays-projects.vercel.app/api/v1/$1" },
+    { "src": "/(.*)", "dest": "/index.html" }
+  ],
+  "env": {
+    "API_URL": "https://backend-p1v62vebe-ongun-akays-projects.vercel.app/api/v1"
+  }
+}
