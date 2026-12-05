@@ -39,7 +39,7 @@ A modern, full-stack media discovery platform combining **Angular Universal (SSR
 angular-go-ssr-media-platform/
 ├── backend/                          # Go (Golang) REST API — deployed on Vercel
 │   ├── cmd/server/                   # Application entry point
-│   ├── internal/
+│   ├── pkg/
 │   │   ├── handler/                  # HTTP handlers (Gin) + tests
 │   │   ├── model/                    # Domain models (Movie, etc.)
 │   │   ├── middleware/               # CORS, rate limiting, error handling
