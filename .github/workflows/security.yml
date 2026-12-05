@@ -12,25 +12,21 @@ permissions:
   contents: read
 
 jobs:
-  secret-scan:
-    name: Gitleaks Secret Detection
+  security:
+    name: Security Checks
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-      - uses: gitleaks/gitleaks-action@v2
+
+      - name: Gitleaks secret detection
+        uses: gitleaks/gitleaks-action@v2
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
-  vuln-scan:
-    name: Trivy Critical Vulnerability Scan
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    steps:
-      - uses: actions/checkout@v4
-      - name: Run Trivy filesystem scan
+      - name: Trivy critical vulnerability scan
         uses: aquasecurity/trivy-action@v0.36.0
         with:
           scan-type: "fs"
@@ -38,40 +34,3 @@ jobs:
           severity: "CRITICAL"
           exit-code: "1"
           ignore-unfixed: "true"
-
-  go-static-check:
-    name: Go Vet
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    defaults:
-      run:
-        working-directory: backend
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-go@v5
-        with:
-          go-version: "1.21"
-          cache: true
-      - name: Download dependencies
-        run: |
-          go mod tidy
-          go mod download
-      - name: Go vet
-        run: go vet ./...
-
-  npm-audit-report:
-    name: NPM Critical Audit
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    defaults:
-      run:
-        working-directory: frontend
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: "20"
-          cache: "npm"
-          cache-dependency-path: frontend/package-lock.json
-      - name: Audit frontend dependencies
-        run: npm install && npm audit --audit-level=critical || true

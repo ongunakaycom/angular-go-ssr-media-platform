@@ -1,9 +1,7 @@
 {
-  "buildCommand": null,
-  "outputDirectory": null,
-  "framework": null,
-  "regions": ["iad1"],
-  "env": {
-    "GO_VERSION": "1.21"
+  "git": {
+    "deploymentEnabled": {
+      "main": false
+    }
   }
 }

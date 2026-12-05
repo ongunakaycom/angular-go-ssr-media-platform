@@ -223,15 +223,14 @@ GitHub Actions handles build, test, security scanning, and deployment:
 | Workflow | Trigger | Scope |
 |----------|---------|-------|
 | `ci.yml` | push / PR to `main` | Frontend test + build, backend test + build (path-filtered) |
-| `security.yml` | push / PR + weekly | Trivy FS scan, Gitleaks secrets, npm audit, go vet/staticcheck |
+| `security.yml` | push / PR + weekly | Single **Security Checks** job: Gitleaks secret detection + Trivy critical vulnerability scan (go vet and builds run in CI) |
 | `firebase-hosting-merge.yml` | push to `main` | Frontend deploys to Firebase Hosting live channel |
 | `firebase-hosting-pull-request.yml` | pull_request | Frontend deploys to Firebase preview channel |
 
 ### Branch Protection
 
 `main` is protected with required status checks:
-- Trivy Critical Vulnerability Scan
-- Gitleaks Secret Detection
+- Security Checks (Gitleaks + Trivy)
 
 Force-pushes and deletions are blocked.
 
@@ -253,12 +252,11 @@ Or via GitHub web UI: **Settings → Secrets and variables → Actions → New r
 
 ## Security
 
-All security checks use free, open-source tools — no paid AI services or CodeQL:
+All security checks use free, open-source tools in a single grouped workflow:
 
-- **Trivy** — Filesystem vulnerability scan (CRITICAL, unfixed only)
 - **Gitleaks** — Secret detection across full git history
-- **npm audit** — Frontend dependency audit (`--audit-level=critical`)
-- **go vet / staticcheck** — Go static analysis
+- **Trivy** — Filesystem vulnerability scan (CRITICAL, unfixed only)
+- **go vet** — Go static analysis (runs in the CI workflow)
 
 ## Architectural Decisions
 
