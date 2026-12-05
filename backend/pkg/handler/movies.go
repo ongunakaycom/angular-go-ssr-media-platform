@@ -42,6 +42,17 @@ func (h *MovieHandler) SearchMovies(c *gin.Context) {
 	c.JSON(http.StatusOK, results)
 }
 
+// GetTrailer returns the YouTube trailer key for a movie.
+func (h *MovieHandler) GetTrailer(c *gin.Context) {
+	id := c.Param("id")
+	t, err := h.svc.Trailer(id)
+	if err != nil {
+		c.JSON(http.StatusNotFound, gin.H{"error": "trailer not found"})
+		return
+	}
+	c.JSON(http.StatusOK, t)
+}
+
 func PaginationParams(c *gin.Context) (int, int) {
 	page, _ := strconv.Atoi(c.DefaultQuery("page", "1"))
 	limit, _ := strconv.Atoi(c.DefaultQuery("limit", "20"))

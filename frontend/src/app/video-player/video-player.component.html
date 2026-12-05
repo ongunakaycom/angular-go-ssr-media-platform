@@ -5,9 +5,21 @@
 
   <div *ngIf="movie" class="player-content">
     <div class="video-wrapper">
-      <div class="video-placeholder">
+      <iframe
+        *ngIf="trailerUrl"
+        [src]="trailerUrl"
+        class="trailer-frame"
+        title="Movie trailer"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+        allowfullscreen>
+      </iframe>
+      <div class="video-placeholder" *ngIf="!trailerUrl && !trailerUnavailable">
         <mat-icon>play_circle</mat-icon>
         <div>Video Player</div>
+      </div>
+      <div class="video-placeholder" *ngIf="trailerUnavailable">
+        <mat-icon>movie</mat-icon>
+        <div>Trailer not available</div>
       </div>
     </div>
 

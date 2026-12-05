@@ -14,6 +14,13 @@ type Movie struct {
 	UpdatedAt   time.Time `json:"updated_at"`
 }
 
+// TrailerResponse identifies the playable trailer of a movie on YouTube.
+type TrailerResponse struct {
+	YouTubeKey string `json:"youtube_key"`
+	Site       string `json:"site"`
+	Name       string `json:"name"`
+}
+
 // HealthResponse represents a health check response.
 type HealthResponse struct {
 	Status  string `json:"status"`

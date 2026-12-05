@@ -9,16 +9,23 @@ import (
 
 var ErrNotFound = errors.New("movie not found")
 
+// MovieService serves movies from TMDB when TMDB_API_KEY is set, and falls
+// back to the in-memory seed catalog when TMDB is unavailable or unset.
 type MovieService struct {
 	mu     sync.RWMutex
 	movies map[string]*model.Movie
+	tmdb   *tmdbClient
 }
 
 func NewMovieService() *MovieService {
 	svc := &MovieService{
 		movies: make(map[string]*model.Movie),
 	}
-	svc.seed()
+	if c := newTMDBClient(); c.apiKey != "" {
+		svc.tmdb = c
+	} else {
+		svc.seed()
+	}
 	return svc
 }
 
@@ -43,6 +50,11 @@ func (s *MovieService) seed() {
 }
 
 func (s *MovieService) List() []*model.Movie {
+	if s.tmdb != nil {
+		if movies, err := s.tmdb.popular(); err == nil {
+			return movies
+		}
+	}
 	s.mu.RLock()
 	defer s.mu.RUnlock()
 
@@ -54,6 +66,11 @@ func (s *MovieService) List() []*model.Movie {
 }
 
 func (s *MovieService) Get(id string) (*model.Movie, error) {
+	if s.tmdb != nil {
+		if m, err := s.tmdb.movie(id); err == nil {
+			return m, nil
+		}
+	}
 	s.mu.RLock()
 	defer s.mu.RUnlock()
 
@@ -65,6 +82,11 @@ func (s *MovieService) Get(id string) (*model.Movie, error) {
 }
 
 func (s *MovieService) Search(query string) []*model.Movie {
+	if s.tmdb != nil {
+		if results, err := s.tmdb.search(query); err == nil {
+			return results
+		}
+	}
 	s.mu.RLock()
 	defer s.mu.RUnlock()
 
@@ -76,6 +98,14 @@ func (s *MovieService) Search(query string) []*model.Movie {
 		}
 	}
 	return results
+}
+
+// Trailer returns the YouTube trailer key for a movie (TMDB mode only).
+func (s *MovieService) Trailer(id string) (*model.TrailerResponse, error) {
+	if s.tmdb == nil {
+		return nil, ErrNotFound
+	}
+	return s.tmdb.trailer(id)
 }
 
 func lower(s string) string {

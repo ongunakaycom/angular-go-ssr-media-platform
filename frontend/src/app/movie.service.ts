@@ -4,6 +4,12 @@ import { catchError, Observable, throwError } from 'rxjs';
 import { environment } from '../environments/environment';
 import { Movie } from './models/movie.model';
 
+export interface Trailer {
+  youtube_key: string;
+  site: string;
+  name: string;
+}
+
 @Injectable({
   providedIn: 'root',
 })
@@ -36,6 +42,15 @@ export class MovieService {
       catchError((error) => {
         console.error('Error searching movies:', error);
         return throwError(() => new Error('Search failed.'));
+      })
+    );
+  }
+
+  getTrailer(id: string): Observable<Trailer> {
+    return this.http.get<Trailer>(`${this.baseUrl}/${id}/trailer`).pipe(
+      catchError((error) => {
+        console.error('Error fetching trailer:', error);
+        return throwError(() => new Error('Trailer not available.'));
       })
     );
   }

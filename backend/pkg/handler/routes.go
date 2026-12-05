@@ -44,6 +44,7 @@ func SetupRoutes(h *Handler) *gin.Engine {
 		v1.GET("/health", h.Health.Health)
 		v1.GET("/movies", h.Movie.ListMovies)
 		v1.GET("/movies/:id", h.Movie.GetMovie)
+		v1.GET("/movies/:id/trailer", h.Movie.GetTrailer)
 		v1.GET("/movies/search", h.Movie.SearchMovies)
 	}
 

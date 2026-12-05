@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
+import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 import { MatCardModule } from '@angular/material/card';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
@@ -22,13 +23,16 @@ import { Movie } from '../models/movie.model';
 })
 export class VideoPlayerComponent implements OnInit {
   movie: Movie | null = null;
+  trailerUrl: SafeResourceUrl | null = null;
+  trailerUnavailable = false;
   isLoading = false;
   error = '';
 
   constructor(
     private route: ActivatedRoute,
     private router: Router,
-    private movieService: MovieService
+    private movieService: MovieService,
+    private sanitizer: DomSanitizer
   ) {}
 
   ngOnInit() {
@@ -44,10 +48,24 @@ export class VideoPlayerComponent implements OnInit {
       next: (movie) => {
         this.movie = movie;
         this.isLoading = false;
+        this.loadTrailer(id);
       },
       error: () => {
         this.error = 'Movie not found.';
         this.isLoading = false;
+      }
+    });
+  }
+
+  loadTrailer(id: string) {
+    this.movieService.getTrailer(id).subscribe({
+      next: (trailer) => {
+        this.trailerUrl = this.sanitizer.bypassSecurityTrustResourceUrl(
+          `https://www.youtube.com/embed/${trailer.youtube_key}?autoplay=1&rel=0`
+        );
+      },
+      error: () => {
+        this.trailerUnavailable = true;
       }
     });
   }
