@@ -7,26 +7,13 @@ import (
 	"angular-go-ssr-media-platform/backend/internal/service"
 )
 
-// allowedOrigins mirrors backend/internal/middleware/cors.go so browser
-// requests from the Vercel frontend are accepted by these serverless functions.
-var allowedOrigins = []string{
-	"https://angular-go-ssr-media-platform.vercel.app",
-	"https://angular-go-ssr-media-platform-git-main-ongun-akays-projects.vercel.app",
-	"http://localhost:4200",
-	"http://localhost:4000",
-}
-
+// The API is public and read-only, so any origin is allowed: the frontend is
+// served from Vercel, Firebase Hosting and localhost, and hosts may change.
 func setCORSHeaders(w http.ResponseWriter, origin string) {
-	allowed := false
-	for _, o := range allowedOrigins {
-		if o == origin {
-			allowed = true
-			break
-		}
+	if origin == "" {
+		origin = "*"
 	}
-	if allowed {
-		w.Header().Set("Access-Control-Allow-Origin", origin)
-	}
+	w.Header().Set("Access-Control-Allow-Origin", origin)
 	w.Header().Set("Access-Control-Allow-Methods", "GET, HEAD, OPTIONS")
 	w.Header().Set("Access-Control-Allow-Headers", "X-Request-ID, Content-Type, Authorization")
 	w.Header().Set("Access-Control-Max-Age", "86400")
