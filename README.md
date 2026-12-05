@@ -231,22 +231,6 @@ GitHub Actions handles build, test, security scanning, and deployment:
 
 Force-pushes and deletions are blocked.
 
-## Secrets Required
-
-| Secret | Used By | How to Set |
-|--------|---------|------------|
-| `FIREBASE_SERVICE_ACCOUNT_ANGULAR_GO_SSR_MEDIA` | Firebase Hosting deploy | GitHub Settings → Secrets → Actions |
-| `GITHUB_TOKEN` | GitHub Actions | Auto-provided by GitHub |
-
-To add the Firebase service account secret:
-
-```bash
-# Using GitHub CLI (run from repo root)
-gh secret set FIREBASE_SERVICE_ACCOUNT_ANGULAR_GO_SSR_MEDIA < path/to/service-account.json
-```
-
-Or via GitHub web UI: **Settings → Secrets and variables → Actions → New repository secret**
-
 ## Security
 
 All security checks use free, open-source tools in a single grouped workflow:
