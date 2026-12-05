@@ -31,8 +31,8 @@ func (s *MovieService) seed() {
 		posterURL   string
 		year        int
 	}{
-		{"m1", "Inception", "A thief who steals corporate secrets through dream-sharing technology.", "Sci-Fi", "https://image.tmdb.org/t/p/w500/qmDpIHvmpJCLWdgh9Co9eL5dV0D.jpg", 2010},
-		{"m2", "The Matrix", "A computer hacker learns from mysterious rebels about the true nature of his reality.", "Sci-Fi", "https://image.tmdb.org/t/p/w500/f89U3ADr1oiB1s9GkdPOEpXJ5HN.jpg", 1999},
+		{"m1", "Inception", "A thief who steals corporate secrets through dream-sharing technology.", "Sci-Fi", "https://image.tmdb.org/t/p/w500/8ZTVqvKDQ8emSGUEMjsS4yHAwrp.jpg", 2010},
+		{"m2", "The Matrix", "A computer hacker learns from mysterious rebels about the true nature of his reality.", "Sci-Fi", "https://image.tmdb.org/t/p/w500/tlm8UkiQsitc8rSuIAscQDCnP8d.jpg", 1999},
 		{"m3", "Interstellar", "A team of explorers travel through a wormhole in space to ensure humanity's survival.", "Sci-Fi", "https://image.tmdb.org/t/p/w500/gEU2QniE6E77NI6lCU6MxlNBvIx.jpg", 2014},
 	}
 

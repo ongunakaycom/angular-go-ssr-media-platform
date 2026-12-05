@@ -172,7 +172,7 @@ All backend endpoints are prefixed with `/api/v1`.
     "description": "A thief who steals corporate secrets through dream-sharing technology.",
     "release_year": 2010,
     "genre": "Sci-Fi",
-    "poster_url": "https://image.tmdb.org/t/p/w500/qmDpIHvmpJCLWdgh9Co9eL5dV0D.jpg",
+    "poster_url": "https://image.tmdb.org/t/p/w500/8ZTVqvKDQ8emSGUEMjsS4yHAwrp.jpg",
     "created_at": "2026-12-04T16:58:33.584636116Z",
     "updated_at": "2026-12-04T16:58:33.584636116Z"
   }
