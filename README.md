@@ -4,8 +4,8 @@
 ![Deploy to Firebase Hosting](https://github.com/ongunakaycom/angular-go-ssr-media-platform/actions/workflows/firebase-hosting-merge.yml/badge.svg)
 ![Security Scan](https://github.com/ongunakaycom/angular-go-ssr-media-platform/actions/workflows/security.yml/badge.svg)
 ![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)
-![Angular 17](https://img.shields.io/badge/Angular-17-DD0031.svg?logo=angular)
-![Go](https://img.shields.io/badge/Go-1.21-00ADD8.svg?logo=go)
+![Angular 19](https://img.shields.io/badge/Angular-19-DD0031.svg?logo=angular)
+![Go](https://img.shields.io/badge/Go-1.25-00ADD8.svg?logo=go)
 ![Firebase Hosting](https://img.shields.io/badge/Firebase%20Hosting-live-FFCA28.svg?logo=firebase)
 ![Vercel](https://img.shields.io/badge/Backend-Vercel-000000.svg?logo=vercel)
 
@@ -21,7 +21,7 @@ A modern, full-stack media discovery platform combining **Angular Universal (SSR
 
 ## Project Overview
 
-**Angular Go SSR Media Platform** is a media catalog application where users can browse movies, search titles, and view detailed film pages with video playback. The frontend is a server-side rendered Angular 17 application optimized for search engine indexing, while the backend is a lightweight, stateless Go API using the Gin web framework.
+**Angular Go SSR Media Platform** is a media catalog application where users can browse movies, search titles, and view detailed film pages with video playback. The frontend is a server-side rendered Angular 19 application optimized for search engine indexing, while the backend is a lightweight, stateless Go API using the Gin web framework.
 
 ### Key Features
 
@@ -83,7 +83,7 @@ angular-go-ssr-media-platform/
 
 | Layer | Technology | Deployment |
 |-------|-----------|------------|
-| Frontend | Angular 17 + Universal SSR + Angular Material | Firebase Hosting |
+| Frontend | Angular 19 + SSR (@angular/ssr) + Angular Material | Firebase Hosting |
 | Backend | Go (Golang) + Gin framework | Vercel (serverless) |
 | Auth & Data | Firebase Auth + Firestore | Firebase |
 | CI/CD | GitHub Actions | Split pipelines |
@@ -174,7 +174,7 @@ All backend endpoints are prefixed with `/api/v1`.
     "description": "A thief who steals corporate secrets through dream-sharing technology.",
     "release_year": 2010,
     "genre": "Sci-Fi",
-    "poster_url": "",
+    "poster_url": "https://image.tmdb.org/t/p/w500/qmDpIHvmpJCLWdgh9Co9eL5dV0D.jpg",
     "created_at": "2026-12-04T16:58:33.584636116Z",
     "updated_at": "2026-12-04T16:58:33.584636116Z"
   }
