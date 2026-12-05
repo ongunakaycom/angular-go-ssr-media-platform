@@ -1,6 +1,5 @@
 # Angular Go SSR Media Platform
 
-![CI](https://github.com/ongunakaycom/angular-go-ssr-media-platform/actions/workflows/ci.yml/badge.svg)
 ![Deploy to Firebase Hosting](https://github.com/ongunakaycom/angular-go-ssr-media-platform/actions/workflows/firebase-hosting-merge.yml/badge.svg)
 ![Security Scan](https://github.com/ongunakaycom/angular-go-ssr-media-platform/actions/workflows/security.yml/badge.svg)
 ![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)
@@ -31,7 +30,7 @@ A modern, full-stack media discovery platform combining **Angular Universal (SSR
 - **Dark-mode UI** — Modern design system with indigo (`#6366f1`) and pink (`#f472b6`) accent colors
 - **Responsive layout** — Mobile-first, card-based UI built with Angular Material
 - **Split deployment** — Frontend on Firebase Hosting, backend on Vercel (independent release cycles)
-- **CI/CD** — GitHub Actions with path-filtered builds, security scanning, and Firebase preview channels
+- **CI/CD** — GitHub Actions for security scanning and Firebase deployments (Vercel builds the backend on every push)
 
 ## Monorepo Structure
 
@@ -71,7 +70,6 @@ angular-go-ssr-media-platform/
 │   ├── dependabot.yml                # npm (/frontend), gomod (/backend), GitHub Actions
 │   ├── PULL_REQUEST_TEMPLATE.md
 │   └── workflows/
-│       ├── ci.yml                    # Root CI: path-filtered frontend + backend builds
 │       ├── security.yml              # Trivy SAST, Gitleaks, npm audit, go vet/staticcheck
 │       ├── firebase-hosting-merge.yml    # frontend → Firebase Hosting live channel
 │       └── firebase-hosting-pull-request.yml  # frontend → Firebase preview channel
@@ -222,8 +220,7 @@ GitHub Actions handles build, test, security scanning, and deployment:
 
 | Workflow | Trigger | Scope |
 |----------|---------|-------|
-| `ci.yml` | push / PR to `main` | Frontend test + build, backend test + build (path-filtered) |
-| `security.yml` | push / PR + weekly | Single **Security Checks** job: Gitleaks secret detection + Trivy critical vulnerability scan (go vet and builds run in CI) |
+| `security.yml` | push / PR + weekly | Single **Security Checks** job: Gitleaks secret detection + Trivy critical vulnerability scan |
 | `firebase-hosting-merge.yml` | push to `main` | Frontend deploys to Firebase Hosting live channel |
 | `firebase-hosting-pull-request.yml` | pull_request | Frontend deploys to Firebase preview channel |
 
@@ -256,14 +253,14 @@ All security checks use free, open-source tools in a single grouped workflow:
 
 - **Gitleaks** — Secret detection across full git history
 - **Trivy** — Filesystem vulnerability scan (CRITICAL, unfixed only)
-- **go vet** — Go static analysis (runs in the CI workflow)
+- **go vet** — Go static analysis (run locally or before pushing: `cd backend && go vet ./...`)
 
 ## Architectural Decisions
 
 | Decision | Rationale | Trade-off |
 |----------|-----------|-----------|
 | Angular Universal SSR | SEO-critical media pages need server-rendered HTML | Increased build complexity and cold-start latency |
-| Monorepo (frontend + backend) | Single repo, atomic changes, shared CI | Larger clone size; requires path-filtered CI |
+| Monorepo (frontend + backend) | Single repo, atomic changes | Larger clone size |
 | Split deployment (Firebase + Vercel) | Frontend and backend teams ship independently | Two deployment surfaces to operate |
 | Firestore NoSQL | Flexible schema for media catalog; real-time listeners | Eventual consistency; no complex joins |
 | Stateless Go API | Horizontal scalability on serverless edge | Session state externalized to Firebase Auth |
