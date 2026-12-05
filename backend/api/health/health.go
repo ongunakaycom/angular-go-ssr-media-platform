@@ -4,7 +4,7 @@ import (
 	"encoding/json"
 	"net/http"
 
-	"angular-go-ssr-media-platform/backend/internal/model"
+	"angular-go-ssr-media-platform/backend/pkg/model"
 )
 
 func Handler(w http.ResponseWriter, r *http.Request) {

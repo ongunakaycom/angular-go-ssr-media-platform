@@ -4,7 +4,7 @@ import (
 	"encoding/json"
 	"net/http"
 
-	"angular-go-ssr-media-platform/backend/internal/service"
+	"angular-go-ssr-media-platform/backend/pkg/service"
 )
 
 // The API is public and read-only, so any origin is allowed: the frontend is

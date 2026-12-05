@@ -4,7 +4,7 @@ import (
 	"net/http"
 	"strconv"
 
-	"angular-go-ssr-media-platform/backend/internal/service"
+	"angular-go-ssr-media-platform/backend/pkg/service"
 
 	"github.com/gin-gonic/gin"
 )

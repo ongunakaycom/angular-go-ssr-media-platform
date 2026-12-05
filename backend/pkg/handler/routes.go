@@ -1,8 +1,8 @@
 package handler
 
 import (
-	"angular-go-ssr-media-platform/backend/internal/middleware"
-	"angular-go-ssr-media-platform/backend/internal/service"
+	"angular-go-ssr-media-platform/backend/pkg/middleware"
+	"angular-go-ssr-media-platform/backend/pkg/service"
 
 	"github.com/gin-gonic/gin"
 )

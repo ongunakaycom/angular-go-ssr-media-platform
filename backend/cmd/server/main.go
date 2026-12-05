@@ -9,8 +9,8 @@ import (
 	"syscall"
 	"time"
 
-	"angular-go-ssr-media-platform/backend/internal/handler"
-	"angular-go-ssr-media-platform/backend/internal/service"
+	"angular-go-ssr-media-platform/backend/pkg/handler"
+	"angular-go-ssr-media-platform/backend/pkg/service"
 )
 
 func main() {

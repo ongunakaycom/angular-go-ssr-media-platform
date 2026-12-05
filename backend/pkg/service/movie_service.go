@@ -4,7 +4,7 @@ import (
 	"errors"
 	"sync"
 
-	"angular-go-ssr-media-platform/backend/internal/model"
+	"angular-go-ssr-media-platform/backend/pkg/model"
 )
 
 var ErrNotFound = errors.New("movie not found")
