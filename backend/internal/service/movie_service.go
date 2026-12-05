@@ -12,13 +12,11 @@ var ErrNotFound = errors.New("movie not found")
 type MovieService struct {
 	mu     sync.RWMutex
 	movies map[string]*model.Movie
-	nextID int
 }
 
 func NewMovieService() *MovieService {
 	svc := &MovieService{
 		movies: make(map[string]*model.Movie),
-		nextID: 1,
 	}
 	svc.seed()
 	return svc
@@ -26,21 +24,21 @@ func NewMovieService() *MovieService {
 
 func (s *MovieService) seed() {
 	seedData := []struct {
+		id          string
 		title       string
 		description string
 		genre       string
+		posterURL   string
 		year        int
 	}{
-		{"Inception", "A thief who steals corporate secrets through dream-sharing technology.", "Sci-Fi", 2010},
-		{"The Matrix", "A computer hacker learns from mysterious rebels about the true nature of his reality.", "Sci-Fi", 1999},
-		{"Interstellar", "A team of explorers travel through a wormhole in space to ensure humanity's survival.", "Sci-Fi", 2014},
+		{"m1", "Inception", "A thief who steals corporate secrets through dream-sharing technology.", "Sci-Fi", "https://image.tmdb.org/t/p/w500/qmDpIHvmpJCLWdgh9Co9eL5dV0D.jpg", 2010},
+		{"m2", "The Matrix", "A computer hacker learns from mysterious rebels about the true nature of his reality.", "Sci-Fi", "https://image.tmdb.org/t/p/w500/f89U3ADr1oiB1s9GkdPOEpXJ5HN.jpg", 1999},
+		{"m3", "Interstellar", "A team of explorers travel through a wormhole in space to ensure humanity's survival.", "Sci-Fi", "https://image.tmdb.org/t/p/w500/gEU2QniE6E77NI6lCU6MxlNBvIx.jpg", 2014},
 	}
 
 	for _, d := range seedData {
-		id := "m" + string(rune('0'+s.nextID))
-		s.nextID++
-		m := model.NewMovie(id, d.title, d.description, d.genre, "", d.year)
-		s.movies[id] = m
+		m := model.NewMovie(d.id, d.title, d.description, d.genre, d.posterURL, d.year)
+		s.movies[d.id] = m
 	}
 }
 

@@ -1,0 +1,21 @@
+{
+  "version": 2,
+  "framework": null,
+  "regions": ["iad1"],
+  "env": {
+    "GO_VERSION": "1.21",
+    "ALLOWED_ORIGINS": "https://angular-go-ssr-media-platform.vercel.app,https://angular-go-ssr-media-platform-git-main-ongun-akays-projects.vercel.app,http://localhost:4200,http://localhost:4000"
+  },
+  "builds": [
+    { "src": "api/health/health.go", "use": "@vercel/go" },
+    { "src": "api/movies/movies.go", "use": "@vercel/go" },
+    { "src": "api/movies/id/id.go", "use": "@vercel/go" }
+  ],
+  "routes": [
+    { "src": "/api/v1/health", "dest": "/api/health/health.go" },
+    { "src": "/api/v1/movies/search", "dest": "/api/movies/movies.go" },
+    { "src": "/api/v1/movies", "dest": "/api/movies/movies.go" },
+    { "src": "/api/v1/movies/([^/]+)", "dest": "/api/movies/id/id.go?id=$1" },
+    { "src": "/(.*)", "status": 404 }
+  ]
+}

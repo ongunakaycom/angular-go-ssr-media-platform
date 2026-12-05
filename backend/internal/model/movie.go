@@ -14,6 +14,12 @@ type Movie struct {
 	UpdatedAt   time.Time `json:"updated_at"`
 }
 
+// HealthResponse represents a health check response.
+type HealthResponse struct {
+	Status  string `json:"status"`
+	Service string `json:"service"`
+}
+
 // NewMovie creates a Movie with timestamps set.
 func NewMovie(id, title, description, genre, posterURL string, releaseYear int) *Movie {
 	now := time.Now().UTC()
