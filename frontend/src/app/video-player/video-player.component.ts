@@ -71,6 +71,6 @@ export class VideoPlayerComponent implements OnInit {
   }
 
   goBack() {
-    this.router.navigate(['/']);
+    this.router.navigate(['/catalog']);
   }
 }

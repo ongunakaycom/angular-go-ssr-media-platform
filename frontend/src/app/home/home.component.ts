@@ -7,9 +7,11 @@ import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { Router } from '@angular/router';
 import { MovieService } from '../movie.service';
 import { Movie } from '../models/movie.model';
+import { AuthService } from '../auth.service';
 
 @Component({
     selector: 'app-home',
+    standalone: true,
     imports: [
         MatToolbarModule,
         MatButtonModule,
@@ -30,7 +32,11 @@ export class HomeComponent implements OnInit {
   isLoading = false;
   errorMessage = '';
 
-  constructor(private movieService: MovieService, private router: Router) {}
+  constructor(
+    public authService: AuthService,
+    private movieService: MovieService,
+    private router: Router
+  ) {}
 
   ngOnInit() {
     this.fetchMovies();
@@ -65,5 +71,10 @@ export class HomeComponent implements OnInit {
 
   getPosterUrl(movie: Movie): string {
     return movie.poster_url || '';
+  }
+
+  logout(): void {
+    this.authService.logout();
+    this.router.navigate(['/']);
   }
 }

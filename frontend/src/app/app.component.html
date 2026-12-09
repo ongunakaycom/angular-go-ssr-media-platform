@@ -1,1 +1,17 @@
-<router-outlet></router-outlet>
+<header class="app-shell">
+  <nav class="top-nav">
+    <a routerLink="/" class="brand">{{ title }}</a>
+    <div class="nav-actions">
+      @if (isAuthenticated()) {
+        <button mat-button (click)="logout()">Logout</button>
+      } @else {
+        <a mat-stroked-button routerLink="/login">Sign In</a>
+        <a mat-flat-button color="primary" routerLink="/register">Get Started</a>
+      }
+    </div>
+  </nav>
+</header>
+
+<main class="app-body">
+  <router-outlet></router-outlet>
+</main>

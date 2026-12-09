@@ -1,9 +1,12 @@
 <mat-toolbar class="nav-bar">
   <span class="brand">Media<span class="brand-accent">Flix</span></span>
   <span class="spacer"></span>
-  <button mat-button routerLink="">Home</button>
-  <button mat-button routerLink="/movies">Movies</button>
-  <button mat-button routerLink="/login">Login</button>
+  <button mat-button routerLink="/catalog">Home</button>
+  @if (authService.isAuthenticated()) {
+    <button mat-button (click)="logout()">Logout</button>
+  } @else {
+    <button mat-button routerLink="/login">Login</button>
+  }
 </mat-toolbar>
 
 <div *ngIf="isLoading" class="spinner-container">

@@ -5,9 +5,12 @@ import { MatInputModule } from '@angular/material/input';
 import { MatButtonModule } from '@angular/material/button';
 import { MatCardModule } from '@angular/material/card';
 import { MatFormFieldModule } from '@angular/material/form-field';
+import { Router } from '@angular/router';
+import { AuthService } from '../auth.service';
 
 @Component({
     selector: 'app-register',
+    standalone: true,
     imports: [
         CommonModule,
         ReactiveFormsModule,
@@ -22,7 +25,11 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 export class RegisterComponent {
   registerForm: FormGroup;
 
-  constructor(private fb: FormBuilder) {
+  constructor(
+    private fb: FormBuilder,
+    private authService: AuthService,
+    private router: Router
+  ) {
     this.registerForm = this.fb.group({
       name: ['', [Validators.required, Validators.minLength(2)]],
       email: ['', [Validators.required, Validators.email]],
@@ -39,8 +46,9 @@ export class RegisterComponent {
 
   onSubmit() {
     if (this.registerForm.valid) {
-      console.log('Register attempt:', this.registerForm.value);
-      // TODO: Connect to backend auth endpoint
+      // Authenticate: issue a mock bearer token and store it.
+      this.authService.login('mock-jwt-token-' + Math.random().toString(36).slice(2));
+      this.router.navigate(['/catalog']);
     }
   }
 }

@@ -20,6 +20,7 @@ func setupTestRouter() *gin.Engine {
 func TestListMovies(t *testing.T) {
 	router := setupTestRouter()
 	req := httptest.NewRequest(http.MethodGet, "/api/v1/movies", nil)
+	req.Header.Set("Authorization", "Bearer valid-token-123")
 	w := httptest.NewRecorder()
 	router.ServeHTTP(w, req)
 
@@ -36,6 +37,7 @@ func TestGetMovie(t *testing.T) {
 
 	// Existing movie
 	req := httptest.NewRequest(http.MethodGet, "/api/v1/movies/m1", nil)
+	req.Header.Set("Authorization", "Bearer valid-token-123")
 	w := httptest.NewRecorder()
 	router.ServeHTTP(w, req)
 	if w.Code != http.StatusOK {
@@ -44,6 +46,7 @@ func TestGetMovie(t *testing.T) {
 
 	// Non-existent movie
 	req = httptest.NewRequest(http.MethodGet, "/api/v1/movies/nope", nil)
+	req.Header.Set("Authorization", "Bearer valid-token-123")
 	w = httptest.NewRecorder()
 	router.ServeHTTP(w, req)
 	if w.Code != http.StatusNotFound {
@@ -54,6 +57,7 @@ func TestGetMovie(t *testing.T) {
 func TestSearchMovies(t *testing.T) {
 	router := setupTestRouter()
 	req := httptest.NewRequest(http.MethodGet, "/api/v1/movies/search?q=Matrix", nil)
+	req.Header.Set("Authorization", "Bearer valid-token-123")
 	w := httptest.NewRecorder()
 	router.ServeHTTP(w, req)
 

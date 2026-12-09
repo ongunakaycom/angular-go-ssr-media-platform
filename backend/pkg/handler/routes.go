@@ -39,13 +39,20 @@ func SetupRoutes(h *Handler) *gin.Engine {
 	// 4. Token-bucket IP rate limiting (default: 10 req/s, burst 20).
 	router.Use(middleware.RateLimit())
 
+	// Public routes (no authentication required).
 	v1 := router.Group("/api/v1")
 	{
 		v1.GET("/health", h.Health.Health)
-		v1.GET("/movies", h.Movie.ListMovies)
-		v1.GET("/movies/:id", h.Movie.GetMovie)
-		v1.GET("/movies/:id/trailer", h.Movie.GetTrailer)
-		v1.GET("/movies/search", h.Movie.SearchMovies)
+	}
+
+	// Protected routes — authentication required for all media access.
+	protected := router.Group("/api/v1")
+	protected.Use(middleware.Auth())
+	{
+		protected.GET("/movies", h.Movie.ListMovies)
+		protected.GET("/movies/:id", h.Movie.GetMovie)
+		protected.GET("/movies/:id/trailer", h.Movie.GetTrailer)
+		protected.GET("/movies/search", h.Movie.SearchMovies)
 	}
 
 	return router
