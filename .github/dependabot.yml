@@ -4,13 +4,38 @@ updates:
     directory: "/"
     schedule:
       interval: "weekly"
+    open-pull-requests-limit: 3
+    groups:
+      ci-workflows:
+        patterns:
+          - "*"
+
   - package-ecosystem: "npm"
     directory: "/frontend"
     schedule:
       interval: "weekly"
-    open-pull-requests-limit: 5
+    open-pull-requests-limit: 4
+    groups:
+      angular-updates:
+        patterns:
+          - "@angular/*"
+          - "zone.js"
+      dev-tools:
+        patterns:
+          - "karma*"
+          - "jasmine*"
+          - "@types/*"
+          - "typescript"
+      firebase-services:
+        patterns:
+          - "firebase*"
+
   - package-ecosystem: "gomod"
     directory: "/backend"
     schedule:
       interval: "weekly"
-    open-pull-requests-limit: 5
+    open-pull-requests-limit: 4
+    groups:
+      backend-deps:
+        patterns:
+          - "*"
