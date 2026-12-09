@@ -12,7 +12,17 @@ export function app(): express.Express {
   const browserDistFolder = resolve(serverDistFolder, '../browser');
   const indexHtml = join(serverDistFolder, 'index.server.html');
 
-  const commonEngine = new CommonEngine();
+  // Restrict SSR rendering to trusted hostnames (SSRF protection). Extra hosts
+  // can be supplied through NG_ALLOWED_HOSTS (comma-separated).
+  const allowedHosts = (
+    process.env['NG_ALLOWED_HOSTS'] ??
+    'localhost,127.0.0.1,angular-go-ssr-media.web.app,angular-go-ssr-media.firebaseapp.com'
+  )
+    .split(',')
+    .map((host) => host.trim())
+    .filter(Boolean);
+
+  const commonEngine = new CommonEngine({ allowedHosts });
 
   server.set('view engine', 'html');
   server.set('views', browserDistFolder);
