@@ -45,6 +45,10 @@ body {
   --accent-hover: #f0ca86;
   --accent-ink: #12101a;
 
+  /* Semantic feedback colors (WCAG AA on --surface-card) */
+  --danger-text: #ff9a9d;
+  --danger-border: #ff6b70;
+
   /* Catalog radii & motion */
   --radius-card: 0.75rem;
   --radius-poster: 0.5rem;
@@ -81,3 +85,160 @@ a { text-decoration: none; color: inherit; }
 ::-webkit-scrollbar-track { background: #0a0910; }
 ::-webkit-scrollbar-thumb { background: #2a2538; border-radius: 5px; }
 ::-webkit-scrollbar-thumb:hover { background: #3d3654; }
+
+/* ---------------------------------------------------------------------------
+   Shared auth surface (Register / Login)
+   Scoped to .auth-card so no other Material form fields are affected.
+--------------------------------------------------------------------------- */
+.auth-card mat-form-field {
+  width: 100%;
+  margin-bottom: 1.25rem;
+
+  /* Material text-field theming driven by semantic tokens */
+  --mat-form-field-container-text-color: var(--text-primary);
+  --mat-form-field-subscript-text-color: var(--text-secondary);
+  --mat-form-field-error-text-color: var(--danger-text);
+  --mat-form-field-state-layer-color: var(--accent-primary);
+
+  --mdc-outlined-text-field-container-shape: var(--radius-control);
+  --mdc-outlined-text-field-container-color: var(--surface-elevated);
+  --mdc-outlined-text-field-outline-color: var(--border-subtle);
+  --mdc-outlined-text-field-hover-outline-color: color-mix(in srgb, var(--accent-primary) 55%, var(--border-subtle));
+  --mdc-outlined-text-field-focus-outline-color: var(--border-focus);
+  --mdc-outlined-text-field-label-text-color: var(--text-secondary);
+  --mdc-outlined-text-field-hover-label-text-color: var(--text-primary);
+  --mdc-outlined-text-field-focus-label-text-color: var(--accent-primary);
+  --mdc-outlined-text-field-input-text-color: var(--text-primary);
+  --mdc-outlined-text-field-caret-color: var(--accent-primary);
+  --mdc-outlined-text-field-input-text-placeholder-color: var(--text-secondary);
+  --mdc-outlined-text-field-disabled-input-text-color: var(--text-muted);
+  --mdc-outlined-text-field-disabled-label-text-color: var(--text-muted);
+  --mdc-outlined-text-field-disabled-outline-color: var(--border-subtle);
+
+  --mdc-outlined-text-field-error-outline-color: var(--danger-border);
+  --mdc-outlined-text-field-error-hover-outline-color: var(--danger-border);
+  --mdc-outlined-text-field-error-focus-outline-color: var(--danger-border);
+  --mdc-outlined-text-field-error-label-text-color: var(--danger-text);
+  --mdc-outlined-text-field-error-hover-label-text-color: var(--danger-text);
+  --mdc-outlined-text-field-error-focus-label-text-color: var(--danger-text);
+  --mdc-outlined-text-field-error-caret-color: var(--danger-border);
+}
+
+.auth-card mat-form-field .mdc-text-field--outlined {
+  background-color: var(--surface-elevated);
+  border-radius: var(--radius-control);
+}
+
+.auth-card mat-form-field .mdc-floating-label,
+.auth-card mat-form-field .mat-mdc-floating-label {
+  color: var(--text-secondary);
+}
+
+.auth-card mat-form-field .mdc-text-field--focused .mdc-floating-label,
+.auth-card mat-form-field .mdc-text-field--focused .mat-mdc-floating-label {
+  color: var(--accent-primary);
+}
+
+.auth-card mat-form-field .mdc-text-field__input {
+  color: var(--text-primary);
+  caret-color: var(--accent-primary);
+}
+
+.auth-card mat-form-field .mdc-text-field__input::placeholder {
+  color: var(--text-secondary);
+  opacity: 1;
+}
+
+.auth-card mat-form-field .mat-mdc-form-field-error-wrapper,
+.auth-card mat-form-field .mat-mdc-form-field-error {
+  color: var(--danger-text);
+}
+
+.auth-card mat-form-field .mat-mdc-form-field-error {
+  font-weight: 500;
+  letter-spacing: 0.01em;
+}
+
+.auth-card mat-form-field .mat-mdc-form-field-icon-suffix,
+.auth-card mat-form-field .mat-icon {
+  color: var(--text-secondary);
+}
+
+.auth-card mat-form-field.mat-form-field-invalid .mdc-notched-outline__leading,
+.auth-card mat-form-field.mat-form-field-invalid .mdc-notched-outline__notch,
+.auth-card mat-form-field.mat-form-field-invalid .mdc-notched-outline__trailing {
+  border-color: var(--danger-border);
+}
+
+.auth-card mat-form-field.mat-form-field-invalid .mdc-floating-label,
+.auth-card mat-form-field.mat-form-field-invalid .mat-mdc-floating-label,
+.auth-card mat-form-field.mat-form-field-invalid .mat-mdc-form-field-icon-suffix,
+.auth-card mat-form-field.mat-form-field-invalid .mat-icon {
+  color: var(--danger-text);
+}
+
+.auth-card .auth-submit {
+  width: 100%;
+  min-height: 3rem;
+  margin-top: 0.5rem;
+  padding: 0.75rem 1rem;
+  border-radius: var(--radius-control);
+  background: var(--accent-primary);
+  color: var(--accent-ink);
+  font-weight: 700;
+  font-size: 1rem;
+  letter-spacing: 0.02em;
+  text-transform: none;
+  box-shadow: 0 0.5rem 1.25rem color-mix(in srgb, var(--accent-primary) 18%, transparent);
+  transition:
+    background-color var(--duration-fast) var(--ease-standard),
+    color var(--duration-fast) var(--ease-standard),
+    box-shadow var(--duration-fast) var(--ease-standard),
+    transform var(--duration-fast) var(--ease-standard);
+
+  --mdc-protected-button-container-color: var(--accent-primary);
+  --mdc-protected-button-label-text-color: var(--accent-ink);
+  --mdc-protected-button-hover-container-color: var(--accent-hover);
+  --mdc-protected-button-focus-container-color: var(--accent-hover);
+  --mdc-protected-button-pressed-container-color: var(--accent-hover);
+  --mdc-protected-button-disabled-container-color: var(--surface-elevated);
+  --mdc-protected-button-disabled-label-text-color: var(--text-muted);
+}
+
+.auth-card .auth-submit:hover:not(:disabled) {
+  background: var(--accent-hover);
+  color: var(--accent-ink);
+  box-shadow: 0 0.65rem 1.5rem color-mix(in srgb, var(--accent-primary) 26%, transparent);
+  transform: translateY(-1px);
+}
+
+.auth-card .auth-submit:focus-visible {
+  outline: 2px solid var(--border-focus);
+  outline-offset: 3px;
+}
+
+.auth-card .auth-submit:active:not(:disabled) {
+  background: var(--accent-primary);
+  box-shadow: 0 0.35rem 0.9rem color-mix(in srgb, var(--accent-primary) 20%, transparent);
+  transform: translateY(1px);
+}
+
+.auth-card .auth-submit:disabled {
+  background: var(--surface-elevated);
+  color: var(--text-muted);
+  border: 1px solid var(--border-subtle);
+  box-shadow: none;
+  opacity: 1;
+  cursor: not-allowed;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .auth-card .auth-submit {
+    transition: none;
+  }
+
+  .auth-card .auth-submit:hover:not(:disabled),
+  .auth-card .auth-submit:active:not(:disabled) {
+    transform: none;
+  }
+}

@@ -1,46 +1,53 @@
 <div class="register-container">
-  <mat-card class="register-card">
+  <mat-card class="register-card auth-card">
     <h2>Create Account</h2>
     <form [formGroup]="registerForm" (ngSubmit)="onSubmit()">
       <mat-form-field appearance="outline">
         <mat-label>Full Name</mat-label>
-        <input matInput formControlName="name" type="text" placeholder="John Doe">
-        @if (registerForm.get('name')?.hasError('required')) {
+        <input matInput formControlName="name" type="text" placeholder="John Doe" autocomplete="name">
+        @if (registerForm.get('name')?.touched && registerForm.get('name')?.hasError('required')) {
           <mat-error>Name is required.</mat-error>
+        }
+        @if (registerForm.get('name')?.touched && registerForm.get('name')?.hasError('minlength')) {
+          <mat-error>Name must be at least 2 characters.</mat-error>
         }
       </mat-form-field>
 
       <mat-form-field appearance="outline">
-        <mat-label>E-posta</mat-label>
-        <input matInput formControlName="email" type="email" placeholder="email@example.com">
-        @if (registerForm.get('email')?.hasError('email')) {
+        <mat-label>Email</mat-label>
+        <input matInput formControlName="email" type="email" placeholder="email@example.com" autocomplete="email">
+        @if (registerForm.get('email')?.touched && registerForm.get('email')?.hasError('email')) {
           <mat-error>Please enter a valid email.</mat-error>
         }
-        @if (registerForm.get('email')?.hasError('required')) {
+        @if (registerForm.get('email')?.touched && registerForm.get('email')?.hasError('required')) {
           <mat-error>Email is required.</mat-error>
         }
       </mat-form-field>
 
       <mat-form-field appearance="outline">
         <mat-label>Password</mat-label>
-        <input matInput formControlName="password" type="password" placeholder="••••••••">
-        @if (registerForm.get('password')?.hasError('required')) {
+        <input matInput formControlName="password" type="password" placeholder="••••••••" autocomplete="new-password">
+        @if (registerForm.get('password')?.touched && registerForm.get('password')?.hasError('required')) {
           <mat-error>Password is required.</mat-error>
         }
-        @if (registerForm.get('password')?.hasError('minlength')) {
+        @if (registerForm.get('password')?.touched && registerForm.get('password')?.hasError('minlength')) {
           <mat-error>Password must be at least 6 characters.</mat-error>
         }
       </mat-form-field>
 
       <mat-form-field appearance="outline">
         <mat-label>Confirm Password</mat-label>
-        <input matInput formControlName="confirmPassword" type="password" placeholder="••••••••">
-        @if (registerForm.hasError('mismatch') && registerForm.get('confirmPassword')?.touched) {
-          <mat-error>Passwords do not match.</mat-error>
+        <input matInput formControlName="confirmPassword" type="password" placeholder="••••••••" autocomplete="new-password">
+        @if (registerForm.get('confirmPassword')?.touched) {
+          @if (registerForm.get('confirmPassword')?.hasError('required')) {
+            <mat-error>Please confirm your password.</mat-error>
+          } @else if (registerForm.hasError('mismatch')) {
+            <mat-error>Passwords do not match.</mat-error>
+          }
         }
       </mat-form-field>
 
-      <button mat-raised-button color="primary" type="submit" [disabled]="registerForm.invalid" class="register-btn">
+      <button mat-raised-button color="primary" type="submit" [disabled]="registerForm.invalid" class="auth-submit">
         Register
       </button>
     </form>
