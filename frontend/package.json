@@ -10,19 +10,22 @@
     "serve:ssr:AngularSSR": "node dist/angular-go-ssr-platform/server/server.mjs"
   },
   "private": true,
+  "engines": {
+    "node": "^22.22.3 || ^24.15.0 || >=26.0.0"
+  },
   "dependencies": {
-    "@angular/animations": "^19.2.25",
-    "@angular/cdk": "^19.2.19",
-    "@angular/common": "^19.2.25",
-    "@angular/compiler": "^19.2.25",
-    "@angular/core": "^19.2.25",
-    "@angular/forms": "^19.2.25",
-    "@angular/material": "^19.2.19",
-    "@angular/platform-browser": "^19.2.25",
-    "@angular/platform-browser-dynamic": "^19.2.25",
-    "@angular/platform-server": "^19.2.25",
-    "@angular/router": "^19.2.25",
-    "@angular/ssr": "^19.2.27",
+    "@angular/animations": "^22.3.0",
+    "@angular/cdk": "^22.3.0",
+    "@angular/common": "^22.3.0",
+    "@angular/compiler": "^22.3.0",
+    "@angular/core": "^22.3.0",
+    "@angular/forms": "^22.3.0",
+    "@angular/material": "^22.3.0",
+    "@angular/platform-browser": "^22.3.0",
+    "@angular/platform-browser-dynamic": "^22.3.0",
+    "@angular/platform-server": "^22.3.0",
+    "@angular/router": "^22.3.0",
+    "@angular/ssr": "^22.3.1",
     "express": "^4.18.2",
     "firebase": "^13.5.1",
     "rxjs": "~7.8.0",
@@ -30,18 +33,14 @@
     "zone.js": "~0.15.1"
   },
   "devDependencies": {
-    "@angular-devkit/build-angular": "^19.2.27",
-    "@angular/cli": "^19.2.27",
-    "@angular/compiler-cli": "^19.2.25",
+    "@angular/build": "^22.3.1",
+    "@angular/cli": "^22.3.0",
+    "@angular/compiler-cli": "^22.3.0",
     "@types/express": "^4.17.17",
-    "@types/jasmine": "~5.1.4",
     "@types/node": "^26.6.11",
     "jasmine-core": "~5.9.0",
-    "karma": "~6.4.0",
-    "karma-chrome-launcher": "~3.2.0",
-    "karma-coverage": "~2.2.0",
-    "karma-jasmine": "~5.1.0",
-    "karma-jasmine-html-reporter": "~2.3.0",
-    "typescript": "~5.8.3"
+    "jsdom": "^28.1.0",
+    "typescript": "~6.0.3",
+    "vitest": "^4.1.12"
   }
 }

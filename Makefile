@@ -8,7 +8,7 @@ dev: ## Start both stacks locally with docker compose
 	docker compose up --build
 
 test: ## Run all test suites
-	cd $(FRONTEND_DIR) && npm ci && npm test -- --watch=false --browsers=ChromeHeadless
+	cd $(FRONTEND_DIR) && npm ci && npm test -- --no-watch
 	cd $(BACKEND_DIR) && go mod download && go test -race -cover ./...
 
 lint: ## Run linters for both stacks
