@@ -99,6 +99,9 @@ This repository enforces enterprise paved-road controls using open-source and na
   are regex-validated before being interpolated into API URLs.
 - **Coordinated vulnerability disclosure** — documented in [`SECURITY.md`](./SECURITY.md) with an email channel and
   GitHub Private Vulnerability Reporting.
+- **Signed commits enforced (`required_signatures`)** — every commit merged into `main` must be SSH-signed with a
+  GitHub-registered signing key; GitHub marks each commit `Verified` and the `main-enterprise-zero-bypass` branch
+  ruleset rejects unsigned commits.
 
 ---
 
