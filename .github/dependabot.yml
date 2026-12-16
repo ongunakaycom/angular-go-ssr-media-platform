@@ -20,18 +20,18 @@ updates:
         patterns:
           - "@angular/*"
           - "zone.js"
-      dev-tools:
+      test-tools:
         patterns:
-          - "karma*"
-          - "jasmine*"
+          - "vitest"
+          - "jsdom"
           - "@types/*"
           - "typescript"
       firebase-services:
         patterns:
           - "firebase*"
     # Angular majors must move as a coordinated migration (@angular/*,
-    # @angular-devkit/*, @angular/cli and TypeScript together). Keep the
-    # automated PRs limited to patch/minor updates so `npm ci` stays green.
+    # @angular/cli and TypeScript together). Keep the automated PRs limited to
+    # patch/minor updates so `npm ci` stays green; majors are tracked manually.
     ignore:
       - dependency-name: "@angular/*"
         update-types: ["version-update:semver-major"]
@@ -39,9 +39,6 @@ updates:
         update-types: ["version-update:semver-major"]
       - dependency-name: "typescript"
         update-types: ["version-update:semver-major"]
-      # Angular 19 pins zone.js ^0.15; 0.16.x only ships with a newer Angular major.
-      - dependency-name: "zone.js"
-        update-types: ["version-update:semver-major", "version-update:semver-minor"]
 
   - package-ecosystem: "gomod"
     directory: "/backend"
