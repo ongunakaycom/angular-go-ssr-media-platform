@@ -14,7 +14,6 @@ export class AppComponent {
   currentUrl = '/';
 
   constructor(public authService: AuthService, private router: Router) {
-    this.currentUrl = router.url;
     router.events.subscribe((event: Event) => {
       if (event instanceof NavigationEnd) {
         this.currentUrl = router.url;
