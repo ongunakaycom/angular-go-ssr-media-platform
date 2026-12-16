@@ -29,6 +29,16 @@ updates:
       firebase-services:
         patterns:
           - "firebase*"
+    # Angular majors must move as a coordinated migration (@angular/*,
+    # @angular-devkit/*, @angular/cli and TypeScript together). Keep the
+    # automated PRs limited to patch/minor updates so `npm ci` stays green.
+    ignore:
+      - dependency-name: "@angular/*"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "@angular-devkit/*"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "typescript"
+        update-types: ["version-update:semver-major"]
 
   - package-ecosystem: "gomod"
     directory: "/backend"

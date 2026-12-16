@@ -1,33 +1,46 @@
-# Compiled output
+# ---------------------------------------------------------------------------
+# Credentials & Service Accounts (NEVER COMMIT)
+# ---------------------------------------------------------------------------
+*firebase-adminsdk*.json
+*adminsdk*.json
+firebase-service-account*.json
+service-account*.json
+serviceAccount*.json
+*-credentials.json
+*.pem
+*.key
+
+# Environment files
+.env
+.env.*
+*.env
+!.env.example
+
+# Deployment & tooling state
+.vercel/
+.firebase/
+.firebase
+firebase-debug.log*
+*.cache
+
+# ---------------------------------------------------------------------------
+# Build & dependencies
+# ---------------------------------------------------------------------------
 /dist
 /tmp
 /out-tsc
 /bazel-out
-
-# Node
 /node_modules
-npm-debug.log
-yarn-error.log
+frontend/node_modules/
+frontend/dist/
+frontend/.angular/
+backend/bin/
+backend/tmp/
+*.exe
+*.out
+coverage.txt
 
-# IDEs and editors
-.idea/
-.project
-.classpath
-.c9/
-*.launch
-.settings/
-*.sublime-workspace
-
-# Visual Studio Code
-.vscode/*
-.vscode
-!.vscode/settings.json
-!.vscode/tasks.json
-!.vscode/launch.json
-!.vscode/extensions.json
-.history/*
-
-# Miscellaneous
+# Angular / Node tooling
 /.angular/cache
 .sass-cache/
 /connect.lock
@@ -35,30 +48,35 @@ yarn-error.log
 /libpeerconnection.log
 testem.log
 /typings
-/.firebase
+npm-debug.log
+yarn-error.log
+*.secret.ts
 
+# ---------------------------------------------------------------------------
+# IDEs and editors
+# ---------------------------------------------------------------------------
+.idea/
+.project
+.classpath
+.c9/
+*.launch
+.settings/
+*.sublime-workspace
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+.history/*
+
+# ---------------------------------------------------------------------------
 # System files
+# ---------------------------------------------------------------------------
 .DS_Store
 Thumbs.db
-GoogleFlix/.firebase/hosting.ZGlzdFxnb29nbGUtZmxpeFxicm93c2Vy.cache
-/.vscode
+
+# Legacy paths from the original single-app layout
 /GoogleFlix/.firebase
-*.cache
-.vscode/settings.json
-/.vscode
-/GoogleFlix/.firebase
-*.cache
-/GoogleFlix/.firebase
-GoogleFlix\.firebase
-GoogleFlix/.firebase/hosting.ZGlzdFxnb29nbGUtZmxpeFxicm93c2Vy.cache
+GoogleFlix/.firebase
 GoogleFlix/.env
 /GoogleFlix/environments
-*.env
-*.secret.ts
-# Firebase service account keys - never commit
-*adminsdk*.json
-firebase-service-account*.json
-serviceAccount*.json
-
-.vercel
-.env*

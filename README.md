@@ -1,274 +1,235 @@
-# Angular Go SSR Media Platform
+# Angular Universal (SSR) + Go Stateless Media Platform
 
-![Deploy to Firebase Hosting](https://github.com/ongunakaycom/angular-go-ssr-media-platform/actions/workflows/firebase-hosting-merge.yml/badge.svg)
-![Security Scan](https://github.com/ongunakaycom/angular-go-ssr-media-platform/actions/workflows/security.yml/badge.svg)
-![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)
-![Angular 19](https://img.shields.io/badge/Angular-19-DD0031.svg?logo=angular)
-![Go](https://img.shields.io/badge/Go-1.25-00ADD8.svg?logo=go)
-![Firebase Hosting](https://img.shields.io/badge/Firebase%20Hosting-live-FFCA28.svg?logo=firebase)
-![Vercel](https://img.shields.io/badge/Backend-Vercel-000000.svg?logo=vercel)
+[![Security & Quality Gate](https://github.com/ongunakaycom/angular-go-ssr-media-platform/actions/workflows/security.yml/badge.svg)](https://github.com/ongunakaycom/angular-go-ssr-media-platform/actions/workflows/security.yml)
+[![CodeQL SAST](https://github.com/ongunakaycom/angular-go-ssr-media-platform/actions/workflows/codeql.yml/badge.svg)](https://github.com/ongunakaycom/angular-go-ssr-media-platform/actions/workflows/codeql.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-indigo.svg)](./LICENSE)
+[![Go](https://img.shields.io/badge/Go-1.26-00ADD8.svg?logo=go&logoColor=white)](./backend)
+[![Angular](https://img.shields.io/badge/Angular-19_SSR-DD0031.svg?logo=angular&logoColor=white)](./frontend)
 
-A modern, full-stack media discovery platform combining **Angular Universal (SSR)** on Firebase Hosting with a stateless **Go (Golang) REST API** on Vercel. Built for SEO, low-latency delivery, and automated split-deployment CI/CD.
+A decoupled, full-stack media discovery platform pairing **Angular 19 Server-Side Rendering (`@angular/ssr`)** on
+Firebase Hosting with a **stateless Go (Gin) REST API** on Vercel Serverless. Engineered for deterministic SEO
+indexing, strict authentication gating, split-pipeline release velocity, and automated DevSecOps supply-chain
+enforcement.
 
-## Live Demo
+---
 
-| Component | URL | Status |
-|-----------|-----|--------|
-| Frontend (Firebase Hosting) | https://angular-go-ssr-media.web.app | Production |
-| Backend API (Vercel) | https://backend-wheat-ten-39.vercel.app | Production |
-| Backend Health Check | https://backend-wheat-ten-39.vercel.app/api/v1/health | Active |
+## Live Environments
 
-## Project Overview
+| Surface | Endpoint | Status |
+| :--- | :--- | :--- |
+| **Frontend Web App (Firebase SSR)** | [`https://angular-go-ssr-media.web.app`](https://angular-go-ssr-media.web.app) | Production |
+| **Backend REST API (Vercel Go)** | [`https://backend-wheat-ten-39.vercel.app`](https://backend-wheat-ten-39.vercel.app) | Production |
+| **Liveness Probe** | [`GET /api/v1/health`](https://backend-wheat-ten-39.vercel.app/api/v1/health) | Active |
+| **OpenAPI 3.0 Contract** | [`backend/api/openapi.yaml`](./backend/api/openapi.yaml) | Versioned |
 
-**Angular Go SSR Media Platform** is a media catalog application where users can browse movies, search titles, and view detailed film pages with video playback. The frontend is a server-side rendered Angular 19 application optimized for search engine indexing, while the backend is a lightweight, stateless Go API using the Gin web framework.
+---
 
-### Key Features
+## System Architecture
 
-- **Movie catalog** — Browse and search movies with SSR-rendered HTML for SEO
-- **Video player** — Dedicated movie detail page with playback placeholders
-- **Authentication** — Login and Register pages with reactive forms
-- **Dark-mode UI** — Modern design system with indigo (`#6366f1`) and pink (`#f472b6`) accent colors
-- **Responsive layout** — Mobile-first, card-based UI built with Angular Material
-- **Split deployment** — Frontend on Firebase Hosting, backend on Vercel (independent release cycles)
-- **CI/CD** — GitHub Actions for security scanning and Firebase deployments (Vercel builds the backend on every push)
-
-## Monorepo Structure
-
+```text
+  Browser / Search Crawler
+            │
+            ▼  HTTPS (SSR first paint + hydration)
+┌───────────────────────────────────────────┐
+│  Firebase Hosting + Angular 19 SSR        │
+│  • Server-rendered HTML & dynamic meta    │
+│  • Token-driven high-contrast dark UI     │
+│  • Firebase Auth identity flow            │
+└─────────────────────┬─────────────────────┘
+                      │  HTTPS + strict CORS + Bearer auth gate
+                      ▼
+┌───────────────────────────────────────────┐
+│  Vercel Edge / Serverless — Go (Gin) API  │
+│  • Stateless handlers (/api/v1/*)         │
+│  • Rate limiting, CORS & auth middleware  │
+│  • OpenAPI 3.0 contract-first design      │
+└─────────────────────┬─────────────────────┘
+                      │
+                      ▼
+┌───────────────────────────────────────────┐
+│  Firebase Auth & Cloud Firestore          │
+│  • Externalized session & identity state  │
+│  • NoSQL media catalog persistence        │
+└───────────────────────────────────────────┘
 ```
+
+### Key Architectural Trade-Offs
+
+| Decision | Engineering Rationale | Operational Trade-Off |
+| --- | --- | --- |
+| **Angular 19 SSR (`@angular/ssr`)** | Media catalog routes need crawlable server-rendered HTML and a fast First Contentful Paint. | Higher build artifact complexity and a serverless cold-start budget vs. static SPA hosting. |
+| **Split deployment (Firebase + Vercel)** | Decouples frontend UI releases from Go API scaling and deployment lifecycles. | Requires strict cross-origin (`ALLOWED_ORIGINS`) and API contract governance across two runtimes. |
+| **Stateless Go REST tier** | No in-memory session affinity, so the API scales horizontally and to zero on serverless. | Authentication verification is externalized to Firebase Auth tokens on protected routes. |
+| **Multi-stage distroless container** | Compiles static Go binaries into a shell-less runtime image to minimize the CVE surface. | No interactive shell (`sh`/`bash`) in production containers; debugging relies on structured logs. |
+| **Single monorepo governance** | Atomic cross-stack PRs, unified `CODEOWNERS`, shared `docker-compose.yml`, centralized SAST/SCA gates. | Requires path-aware CI triggers and Dependabot directory scoping. |
+| **Angular majors deliberately deferred** | Major upgrades (`@angular/*`, `@angular-devkit/*`, `@angular/cli`) must move together, so Dependabot ignores them until a migration issue is scheduled. | Security fixes that only ship in a new major are tracked and remediated through a planned migration. |
+
+---
+
+## DevSecOps & Repository Governance
+
+This repository enforces enterprise paved-road controls using open-source and native GitHub security tooling:
+
+- **Zero-bypass branch ruleset (`main`)** — direct pushes, force-pushes, and branch deletions are blocked for **all
+  actors, including repository administrators**. Every change enters through a pull request with passing status checks
+  and a linear history.
+- **Multi-layer secret prevention** — GitHub Secret Scanning with **Push Protection** at `git push` time, backed by
+  full-history **Gitleaks** scanning in CI.
+- **SAST** — GitHub **CodeQL** (`go` and `javascript-typescript` matrices with `security-and-quality` queries), `go vet`,
+  and Angular strict-mode compilation.
+- **SCA & container/filesystem hardening** — **govulncheck** (Go call-graph vulnerability detection), **Trivy**
+  (critical vulnerabilities and secrets), `npm audit`, **Dependabot**, and the **GitHub Dependency Review Action**
+  blocking vulnerable dependency additions at PR time.
+- **Least-privilege CI tokens** — every workflow declares explicit `GITHUB_TOKEN` permissions (`contents: read` by
+  default; jobs opt in only to what they need).
+- **Coordinated vulnerability disclosure** — documented in [`SECURITY.md`](./SECURITY.md) with an email channel and
+  GitHub Private Vulnerability Reporting.
+
+---
+
+## Monorepo Layout
+
+```text
 angular-go-ssr-media-platform/
-├── backend/                          # Go (Golang) REST API — deployed on Vercel
-│   ├── cmd/server/                   # Application entry point
+├── backend/                          # Stateless Go (Gin) REST API
+│   ├── api/openapi.yaml              # OpenAPI 3.0 specification
+│   ├── cmd/server/                   # HTTP server entrypoint
 │   ├── pkg/
-│   │   ├── handler/                  # HTTP handlers (Gin) + tests
-│   │   ├── model/                    # Domain models (Movie, etc.)
-│   │   ├── middleware/               # CORS, rate limiting, error handling
-│   │   └── service/                  # Business logic
-│   ├── api/openapi.yaml              # OpenAPI 3.0 contract
-│   ├── Dockerfile                    # Multi-stage distroless container build
-│   ├── go.mod / go.sum               # Go module definition
-│   └── README.md                     # Backend-specific documentation
-├── frontend/                         # Angular Universal (SSR) — deployed on Firebase Hosting
-│   ├── src/
-│   │   ├── app/
-│   │   │   ├── home/                 # Movie listing page
-│   │   │   ├── login/                # Sign-in page
-│   │   │   ├── register/             # Sign-up page
-│   │   │   ├── video-player/         # Movie detail / playback page
-│   │   │   ├── movie.service.ts      # API client layer
-│   │   │   └── models/movie.model.ts # TypeScript domain models
-│   │   ├── environments/             # dev & prod API configuration
-│   │   ├── styles.css                # Global design tokens & color scheme
-│   │   └── main.ts / server.ts       # Browser & SSR entry points
-│   ├── firebase.json                 # Firebase Hosting configuration
-│   ├── angular.json                  # Angular CLI workspace config
-│   ├── package.json / package-lock.json
-│   └── README.md                     # Frontend-specific documentation
-├── docker-compose.yml                # Local dev: backend + frontend with one command
-├── Makefile                          # make dev / test / lint / docker-build / docker-up
-├── CODEOWNERS                        # Monorepo path-based code ownership
+│   │   ├── handler/                  # Gin route handlers & unit tests
+│   │   ├── middleware/               # Auth gating, CORS, rate limiting, error recovery
+│   │   ├── model/                    # Domain structs
+│   │   └── service/                  # Catalog & search business logic
+│   └── Dockerfile                    # Multi-stage distroless image build
+├── frontend/                         # Angular 19 SSR web client
+│   ├── src/app/                      # Home, video player, login/register, API service
+│   ├── src/environments/             # Environment-specific API targets
+│   └── firebase.json                 # Firebase Hosting & SSR rewrite config
 ├── .github/
-│   ├── dependabot.yml                # npm (/frontend), gomod (/backend), GitHub Actions
-│   ├── PULL_REQUEST_TEMPLATE.md
-│   └── workflows/
-│       ├── security.yml              # Trivy SAST, Gitleaks, npm audit, go vet/staticcheck
-│       ├── firebase-hosting-merge.yml    # frontend → Firebase Hosting live channel
-│       └── firebase-hosting-pull-request.yml  # frontend → Firebase preview channel
-├── README.md
-└── LICENSE
+│   ├── workflows/                    # CodeQL, Security Gate, Firebase live & preview CD
+│   ├── dependabot.yml                # Automated npm, gomod & github-actions updates
+│   └── PULL_REQUEST_TEMPLATE.md
+├── CODEOWNERS                        # Path-based ownership routing
+├── CONTRIBUTING.md                   # Branch, review and verification workflow
+├── SECURITY.md                       # Vulnerability disclosure policy & SLAs
+├── Makefile                          # Unified developer workflow targets
+└── docker-compose.yml                # One-command full-stack local environment
 ```
 
-## Tech Stack
+---
 
-| Layer | Technology | Deployment |
-|-------|-----------|------------|
-| Frontend | Angular 19 + SSR (@angular/ssr) + Angular Material | Firebase Hosting |
-| Backend | Go (Golang) + Gin framework | Vercel (serverless) |
-| Auth & Data | Firebase Auth + Firestore | Firebase |
-| CI/CD | GitHub Actions | Split pipelines |
-| Local Dev | Docker Compose | `docker compose up` |
-
-## Getting Started
+## Quick Start
 
 ### Option 1: Docker Compose (Recommended)
 
-Start both stacks locally with a single command:
-
 ```bash
-# Clone the repository
 git clone https://github.com/ongunakaycom/angular-go-ssr-media-platform.git
 cd angular-go-ssr-media-platform
-
-# Start backend (Go) + frontend (Angular SSR)
 docker compose up --build
-
-# Backend API:  http://localhost:8080
-# Frontend SSR: http://localhost:4000
 ```
 
-### Option 2: Manual
+- **Frontend SSR:** `http://localhost:4000`
+- **Backend Go API:** `http://localhost:8080/api/v1/health`
 
-#### Backend (Go API)
+### Option 2: Local Native Tooling
 
 ```bash
+# Terminal 1 — Go API (Go 1.26+)
 cd backend
-
-# Install dependencies
 go mod download
-
-# Run the server
 go run ./cmd/server
 
-# API runs at: http://localhost:8080
-# OpenAPI spec: backend/api/openapi.yaml
-```
-
-#### Frontend (Angular SSR)
-
-```bash
+# Terminal 2 — Angular SSR (Node.js 24+)
 cd frontend
-
-# Install dependencies
-npm install
-
-# Build for production (SSR)
-npm run build
-
-# Serve SSR locally
-npm run serve:ssr
-
-# App runs at: http://localhost:4000
+npm ci
+npm run build && npm run serve:ssr:AngularSSR
 ```
 
 ### Makefile Targets
 
-| Target | Description |
-|--------|-------------|
-| `make dev` | Start both stacks locally with Docker Compose |
-| `make test` | Run frontend + backend test suites |
-| `make lint` | Run ESLint (frontend) + go vet/staticcheck (backend) |
-| `make docker-build` | Build all container images |
-| `make docker-up` | Start containers (detached) |
-| `make docker-down` | Stop and remove containers |
-| `make clean` | Remove build artifacts |
+| Command | Action |
+| --- | --- |
+| `make dev` | Build and start the full stack via Docker Compose |
+| `make test` | Execute Go race-enabled unit tests + Angular test suite |
+| `make lint` | Run ESLint (`frontend`) + `go vet` / `staticcheck` (`backend`) |
+| `make docker-build` | Build production container images |
+| `make docker-up` | Start containers detached |
+| `make docker-down` | Tear down local containers and networks |
+| `make clean` | Purge local build artifacts |
 
-## API Endpoints
+---
 
-All backend endpoints are prefixed with `/api/v1`.
+## REST API Contract (`/api/v1`)
 
-| Method | Endpoint | Description |
-|--------|----------|-------------|
-| `GET` | `/api/v1/health` | Health check — returns service status |
-| `GET` | `/api/v1/movies` | List all available movies |
-| `GET` | `/api/v1/movies/:id` | Get a single movie by ID |
-| `GET` | `/api/v1/movies/search?q=` | Search movies by query string |
+| Method | Path | Auth | Description |
+| --- | --- | --- | --- |
+| `GET` | `/api/v1/health` | Public | Service health & uptime status |
+| `GET` | `/api/v1/movies` | Protected | List catalog titles |
+| `GET` | `/api/v1/movies/:id` | Protected | Retrieve movie metadata & playback details |
+| `GET` | `/api/v1/movies/search?q=<term>` | Protected | Full-text query across movie titles & genres |
 
-### Example Response — `GET /api/v1/movies`
+Configure cross-origin access on the backend with
+`ALLOWED_ORIGINS=https://angular-go-ssr-media.web.app`.
 
-```json
-[
-  {
-    "id": "m1",
-    "title": "Inception",
-    "description": "A thief who steals corporate secrets through dream-sharing technology.",
-    "release_year": 2010,
-    "genre": "Sci-Fi",
-    "poster_url": "https://image.tmdb.org/t/p/w500/8ZTVqvKDQ8emSGUEMjsS4yHAwrp.jpg",
-    "created_at": "2026-12-04T16:58:33.584636116Z",
-    "updated_at": "2026-12-04T16:58:33.584636116Z"
-  }
-]
-```
-
-### Example Response — `GET /api/v1/health`
-
-```json
-{
-  "service": "media-api",
-  "status": "ok"
-}
-```
+---
 
 ## Environment Configuration
 
 ### Frontend — `frontend/src/environments/`
 
 | File | Purpose |
-|------|---------|
+| --- | --- |
 | `environment.ts` | Development configuration |
 | `environment.prod.ts` | Production configuration (Firebase Hosting) |
 
 ```ts
 export const environment = {
-    production: true,
-    apiUrl: 'https://backend-wheat-ten-39.vercel.app/api/v1'
+  production: true,
+  apiUrl: 'https://backend-wheat-ten-39.vercel.app/api/v1'
 };
 ```
 
 ### Backend CORS
 
-The backend allows requests from the Firebase Hosting origin:
+The backend allows requests from the Firebase Hosting origin
+(`https://angular-go-ssr-media.web.app`), configured through the `ALLOWED_ORIGINS` environment variable on Vercel.
 
-```
-https://angular-go-ssr-media.web.app
-```
+### Local secrets
 
-Configure via the `ALLOWED_ORIGINS` environment variable on Vercel.
-
-## CI/CD Pipelines
-
-GitHub Actions handles build, test, security scanning, and deployment:
-
-| Workflow | Trigger | Scope |
-|----------|---------|-------|
-| `security.yml` | push / PR + weekly | Single **Security Checks** job: Gitleaks secret detection + Trivy critical vulnerability scan |
-| `firebase-hosting-merge.yml` | push to `main` | Frontend deploys to Firebase Hosting live channel |
-| `firebase-hosting-pull-request.yml` | pull_request | Frontend deploys to Firebase preview channel |
-
-### Branch Protection
-
-`main` is protected with required status checks:
-- Security Checks (Gitleaks + Trivy)
-
-Force-pushes and deletions are blocked.
-
-## Security
-
-All security checks use free, open-source tools in a single grouped workflow:
-
-- **Gitleaks** — Secret detection across full git history
-- **Trivy** — Filesystem vulnerability scan (CRITICAL, unfixed only)
-- **go vet** — Go static analysis (run locally or before pushing: `cd backend && go vet ./...`)
-
-## Architectural Decisions
-
-| Decision | Rationale | Trade-off |
-|----------|-----------|-----------|
-| Angular Universal SSR | SEO-critical media pages need server-rendered HTML | Increased build complexity and cold-start latency |
-| Monorepo (frontend + backend) | Single repo, atomic changes | Larger clone size |
-| Split deployment (Firebase + Vercel) | Frontend and backend teams ship independently | Two deployment surfaces to operate |
-| Firestore NoSQL | Flexible schema for media catalog; real-time listeners | Eventual consistency; no complex joins |
-| Stateless Go API | Horizontal scalability on serverless edge | Session state externalized to Firebase Auth |
-| Multi-stage distroless Docker | Minimal attack surface, small image size | No shell or package manager in runtime image |
-
-## Contributing
-
-1. Fork the repository
-2. Create a feature branch: `git checkout -b feature/your-feature`
-3. Commit your changes: `git commit -m "feat: description"`
-4. Push to the branch: `git push origin feature/your-feature`
-5. Open a Pull Request
-
-Please ensure:
-- Frontend changes pass ESLint (`npx eslint . --max-warnings 0`)
-- Backend changes pass `go vet ./...` and `staticcheck ./...`
-- No secrets are committed (Gitleaks will block PRs with leaked credentials)
-
-## License
-
-MIT License — see [LICENSE](./LICENSE).
+Firebase Admin SDK keys, `.env*` files, and `.vercel/` project state are **never** committed. `.gitignore` blocks
+these patterns and GitHub Push Protection rejects them at push time. Keep the service account JSON outside the
+working tree and reference it through `GOOGLE_APPLICATION_CREDENTIALS`.
 
 ---
 
-Built by **Ongun Akay** — Senior Cloud, DevSecOps & AI Systems Engineer.  
-📧 [info@ongunakay.com](mailto:info@ongunakay.com)  
-🌐 [https://angular-go-ssr-media.web.app](https://angular-go-ssr-media.web.app)
+## Contributing Workflow
+
+Because `main` enforces a zero-bypass ruleset (including for administrators):
+
+1. Create a short-lived branch: `git switch -c feat/your-change`
+2. Run local verification: `make lint && make test`
+3. Push the branch and open a pull request: `gh pr create --fill`
+4. Wait for **Security Checks**, **Backend Go Security & Tests**, **Frontend Angular Build & Audit**, and **CodeQL**
+   to pass, then squash-merge with `gh pr merge --squash --delete-branch`.
+
+See [`CONTRIBUTING.md`](./CONTRIBUTING.md) for the full workflow.
+
+---
+
+## Security
+
+Found a security issue? Please **do not** open a public issue. Report it privately to
+[info@ongunakay.com](mailto:info@ongunakay.com) or via
+[GitHub Security Advisories](https://github.com/ongunakaycom/angular-go-ssr-media-platform/security/advisories/new).
+See [`SECURITY.md`](./SECURITY.md) for response SLAs.
+
+---
+
+## License
+
+Released under the [MIT License](./LICENSE) — Copyright (c) 2026 **Ongun Akay**.
+
+---
+
+**Ongun Akay** — Senior Cloud, DevSecOps & AI Systems Engineer
+
+[ongunakay.com](https://ongunakay.com) · [info@ongunakay.com](mailto:info@ongunakay.com)
