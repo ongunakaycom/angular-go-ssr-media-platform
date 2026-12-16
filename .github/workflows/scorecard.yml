@@ -16,10 +16,13 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:
-      security-events: write # upload SARIF to code scanning
-      id-token: write # publish_results uses OIDC
+      # Results are published to scorecard.dev (badge + viewer) and kept as a
+      # workflow artifact. We deliberately do not push Scorecard's SARIF into
+      # code scanning: those entries are posture scores, not code
+      # vulnerabilities, and would bury the CodeQL findings.
       contents: read
       actions: read
+      id-token: write # publish_results uses OIDC
     steps:
       - name: Checkout code
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
@@ -39,8 +42,3 @@ jobs:
           name: SARIF file
           path: results.sarif
           retention-days: 5
-
-      - name: Upload to code scanning
-        uses: github/codeql-action/upload-sarif@107d1bed955603d0450c957e04541fd3660ec063 # v3
-        with:
-          sarif_file: results.sarif

@@ -86,8 +86,10 @@ This repository enforces enterprise paved-road controls using open-source and na
   default; jobs opt in only to what they need).
 - **Pinned supply chain** — every GitHub Action is pinned to a full 40-character commit SHA (with a version comment),
   and `actions/checkout` runs with `persist-credentials: false`.
-- **Continuous posture scoring** — OpenSSF Scorecard runs weekly and on every push to `main`, publishing results to the
-  Security tab and to [scorecard.dev](https://scorecard.dev/viewer/?uri=github.com/ongunakaycom/angular-go-ssr-media-platform).
+- **Continuous posture scoring** — OpenSSF Scorecard runs weekly and on every push to `main`, publishing results to
+  [scorecard.dev](https://scorecard.dev/viewer/?uri=github.com/ongunakaycom/angular-go-ssr-media-platform) and keeping
+  the SARIF report as a workflow artifact. Code scanning is reserved for CodeQL, so posture scores never masquerade as
+  code vulnerabilities.
 - **Provenance & SBOM** — tagged releases build a hardened static Go binary, emit a CycloneDX SBOM, and publish a
   SLSA build provenance attestation (`gh attestation verify`) alongside the GitHub Release.
 - **Runtime hardening** — HSTS, `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy`,
