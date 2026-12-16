@@ -5,8 +5,8 @@
       @if (isAuthenticated()) {
         <button mat-button (click)="logout()">Logout</button>
       } @else {
-        <a mat-stroked-button routerLink="/login">Sign In</a>
-        <a mat-flat-button color="primary" routerLink="/register">Get Started</a>
+        <a mat-stroked-button routerLink="/login" class="nav-btn nav-btn-ghost">Sign In</a>
+        <a mat-flat-button color="primary" routerLink="/register" class="nav-btn nav-btn-primary">Get Started</a>
       }
     </div>
   </nav>
