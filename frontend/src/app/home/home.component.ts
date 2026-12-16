@@ -1,5 +1,4 @@
 import { Component, OnInit } from '@angular/core';
-import { MatToolbarModule } from '@angular/material/toolbar';
 import { MatButtonModule } from '@angular/material/button';
 import { MatCardModule } from '@angular/material/card';
 import { CommonModule } from '@angular/common';
@@ -13,7 +12,6 @@ import { AuthService } from '../auth.service';
     selector: 'app-home',
     standalone: true,
     imports: [
-        MatToolbarModule,
         MatButtonModule,
         MatCardModule,
         CommonModule,

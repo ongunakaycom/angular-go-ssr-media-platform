@@ -1,12 +1,23 @@
 <header class="app-shell">
   <nav class="top-nav">
-    <a routerLink="/" class="brand">{{ title }}</a>
+    <a routerLink="/" class="brand-link" aria-label="StreamFlow home">
+      <svg class="brand-mark" viewBox="0 0 24 24" width="20" height="20" fill="#818cf8" aria-hidden="true">
+        <path d="M12 2L3 7l9 5 9-5-9-5zm0 9.46l-4.5-2.5V5.54l4.5 2.5z"/>
+      </svg>
+      <span class="brand-name">StreamFlow</span>
+      <span class="brand-pill" aria-hidden="true">SSR · Go</span>
+    </a>
     <div class="nav-actions">
       @if (isAuthenticated()) {
-        <button mat-button (click)="logout()">Logout</button>
+        <span class="user-badge">signed in</span>
+        <button class="nav-btn nav-btn-ghost" (click)="logout()">Sign Out</button>
+      } @else if (isLoginPage()) {
+        <a class="nav-btn nav-btn-primary" routerLink="/register">Get Started</a>
+      } @else if (isRegisterPage()) {
+        <a class="nav-btn nav-btn-ghost" routerLink="/login">Sign In</a>
       } @else {
-        <a mat-stroked-button routerLink="/login" class="nav-btn nav-btn-ghost">Sign In</a>
-        <a mat-flat-button color="primary" routerLink="/register" class="nav-btn nav-btn-primary">Get Started</a>
+        <a class="nav-btn nav-btn-ghost" routerLink="/login">Sign In</a>
+        <a class="nav-btn nav-btn-primary" routerLink="/register">Get Started</a>
       }
     </div>
   </nav>

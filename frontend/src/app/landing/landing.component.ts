@@ -11,14 +11,6 @@ import { MatIconModule } from '@angular/material/icon';
   imports: [CommonModule, RouterLink, MatButtonModule, MatCardModule, MatIconModule],
   template: `
     <div class="landing-container">
-      <header class="landing-header">
-        <div class="logo">StreamFlow SSR</div>
-        <div class="nav-actions">
-          <a mat-stroked-button routerLink="/login" class="nav-btn">Sign In</a>
-          <a mat-flat-button color="primary" routerLink="/register" class="nav-btn">Get Started</a>
-        </div>
-      </header>
-
       <main class="landing-hero">
         <div class="hero-content">
           <span class="badge">Next-Gen SSR Media Platform</span>
@@ -61,29 +53,6 @@ import { MatIconModule } from '@angular/material/icon';
       display: flex;
       flex-direction: column;
       padding: 0 clamp(1rem, 5vw, 4rem);
-    }
-    .landing-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 2rem 0;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-    }
-    .logo {
-      font-size: 1.5rem;
-      font-weight: 700;
-      letter-spacing: -0.025em;
-      background: linear-gradient(135deg, #6366f1 0%, #a855f7 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-    .nav-actions {
-      display: flex;
-      gap: 1rem;
-    }
-    .nav-btn {
-      border-color: rgba(255, 255, 255, 0.15) !important;
-      color: #f3f4f6 !important;
     }
     .landing-hero {
       flex: 1;

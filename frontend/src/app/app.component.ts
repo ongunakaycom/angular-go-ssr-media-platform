@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { Router, RouterLink, RouterOutlet } from '@angular/router';
+import { Router, Event, NavigationEnd, RouterLink, RouterOutlet } from '@angular/router';
 import { AuthService } from './auth.service';
 
 @Component({
@@ -10,17 +10,28 @@ import { AuthService } from './auth.service';
     styleUrl: './app.component.css'
 })
 export class AppComponent {
-  title = 'Angular Go SSR Platform';
+  title = 'StreamFlow';
+  currentUrl = '/';
 
-  constructor(public authService: AuthService, private router: Router) {}
+  constructor(public authService: AuthService, private router: Router) {
+    this.currentUrl = router.url;
+    router.events.subscribe((event: Event) => {
+      if (event instanceof NavigationEnd) {
+        this.currentUrl = router.url;
+      }
+    });
+  }
 
   isAuthenticated(): boolean {
     return this.authService.isAuthenticated();
   }
 
-  login(): void {
-    this.authService.login();
-    this.router.navigate(['/catalog']);
+  isLoginPage(): boolean {
+    return this.currentUrl === '/login';
+  }
+
+  isRegisterPage(): boolean {
+    return this.currentUrl === '/register';
   }
 
   logout(): void {

@@ -11,16 +11,51 @@
   height: 64px;
 }
 
-.brand {
-  font-weight: 700;
-  font-size: 1.25rem;
-  color: var(--text-primary, #f3f4f6);
+.brand-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
   text-decoration: none;
-  letter-spacing: -0.02em;
+  cursor: pointer;
 }
 
-.brand:hover {
+.brand-mark {
+  display: block;
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+}
+
+.brand-name {
+  font-weight: 700;
+  font-size: 1.25rem;
+  color: #f8fafc;
+  letter-spacing: -0.02em;
+  line-height: 1;
+}
+
+.brand-name:hover {
   color: var(--accent-primary, #818cf8);
+}
+
+.brand-pill {
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: #a5b4fc;
+  background: rgba(99, 102, 241, 0.14);
+  border: 1px solid rgba(129, 140, 248, 0.28);
+  padding: 2px 8px;
+  border-radius: 999px;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.user-badge {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #a5b4fc;
+  margin-right: 8px;
+  white-space: nowrap;
 }
 
 .nav-actions {
@@ -99,12 +134,19 @@
     border-radius: 8px;
   }
 
-  .brand {
+  .brand-name {
     font-size: clamp(0.95rem, 3.5vw, 1.2rem);
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
     max-width: 140px;
+  }
+}
+
+/* Hide the architectural pill on very small (< 400px) screens. */
+@media (max-width: 400px) {
+  .brand-pill {
+    display: none;
   }
 }
 
