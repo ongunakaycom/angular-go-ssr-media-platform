@@ -39,6 +39,9 @@ updates:
         update-types: ["version-update:semver-major"]
       - dependency-name: "typescript"
         update-types: ["version-update:semver-major"]
+      # Angular 19 pins zone.js ^0.15; 0.16.x only ships with a newer Angular major.
+      - dependency-name: "zone.js"
+        update-types: ["version-update:semver-major", "version-update:semver-minor"]
 
   - package-ecosystem: "gomod"
     directory: "/backend"
