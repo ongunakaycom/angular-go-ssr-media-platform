@@ -12,7 +12,10 @@ permissions:
 jobs:
   build_and_preview:
     name: Build and preview Angular SSR on Firebase
-    if: ${{ github.event.pull_request.head.repo.full_name == github.repository }}
+    # Dependabot-triggered runs do not receive repository secrets, so the
+    # Firebase preview deploy cannot authenticate. Skip it for bot PRs;
+    # the build itself is still validated by the Security & Quality Gate.
+    if: ${{ github.event.pull_request.head.repo.full_name == github.repository && github.actor != 'dependabot[bot]' }}
     runs-on: ubuntu-latest
     defaults:
       run:
