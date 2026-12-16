@@ -100,28 +100,28 @@ a { text-decoration: none; color: inherit; }
   --mat-form-field-error-text-color: var(--danger-text);
   --mat-form-field-state-layer-color: var(--accent-primary);
 
-  --mdc-outlined-text-field-container-shape: var(--radius-control);
-  --mdc-outlined-text-field-container-color: var(--surface-elevated);
-  --mdc-outlined-text-field-outline-color: var(--border-subtle);
-  --mdc-outlined-text-field-hover-outline-color: color-mix(in srgb, var(--accent-primary) 55%, var(--border-subtle));
-  --mdc-outlined-text-field-focus-outline-color: var(--border-focus);
-  --mdc-outlined-text-field-label-text-color: var(--text-secondary);
-  --mdc-outlined-text-field-hover-label-text-color: var(--text-primary);
-  --mdc-outlined-text-field-focus-label-text-color: var(--accent-primary);
-  --mdc-outlined-text-field-input-text-color: var(--text-primary);
-  --mdc-outlined-text-field-caret-color: var(--accent-primary);
-  --mdc-outlined-text-field-input-text-placeholder-color: var(--text-secondary);
-  --mdc-outlined-text-field-disabled-input-text-color: var(--text-muted);
-  --mdc-outlined-text-field-disabled-label-text-color: var(--text-muted);
-  --mdc-outlined-text-field-disabled-outline-color: var(--border-subtle);
+  --mat-form-field-outlined-container-shape: var(--radius-control);
+  --mat-form-field-outlined-container-color: var(--surface-elevated);
+  --mat-form-field-outlined-outline-color: var(--border-subtle);
+  --mat-form-field-outlined-hover-outline-color: color-mix(in srgb, var(--accent-primary) 55%, var(--border-subtle));
+  --mat-form-field-outlined-focus-outline-color: var(--border-focus);
+  --mat-form-field-outlined-label-text-color: var(--text-secondary);
+  --mat-form-field-outlined-hover-label-text-color: var(--text-primary);
+  --mat-form-field-outlined-focus-label-text-color: var(--accent-primary);
+  --mat-form-field-outlined-input-text-color: var(--text-primary);
+  --mat-form-field-outlined-caret-color: var(--accent-primary);
+  --mat-form-field-outlined-input-text-placeholder-color: var(--text-secondary);
+  --mat-form-field-outlined-disabled-input-text-color: var(--text-muted);
+  --mat-form-field-outlined-disabled-label-text-color: var(--text-muted);
+  --mat-form-field-outlined-disabled-outline-color: var(--border-subtle);
 
-  --mdc-outlined-text-field-error-outline-color: var(--danger-border);
-  --mdc-outlined-text-field-error-hover-outline-color: var(--danger-border);
-  --mdc-outlined-text-field-error-focus-outline-color: var(--danger-border);
-  --mdc-outlined-text-field-error-label-text-color: var(--danger-text);
-  --mdc-outlined-text-field-error-hover-label-text-color: var(--danger-text);
-  --mdc-outlined-text-field-error-focus-label-text-color: var(--danger-text);
-  --mdc-outlined-text-field-error-caret-color: var(--danger-border);
+  --mat-form-field-outlined-error-outline-color: var(--danger-border);
+  --mat-form-field-outlined-error-hover-outline-color: var(--danger-border);
+  --mat-form-field-outlined-error-focus-outline-color: var(--danger-border);
+  --mat-form-field-outlined-error-label-text-color: var(--danger-text);
+  --mat-form-field-outlined-error-hover-label-text-color: var(--danger-text);
+  --mat-form-field-outlined-error-focus-label-text-color: var(--danger-text);
+  --mat-form-field-outlined-error-caret-color: var(--danger-border);
 }
 
 .auth-card mat-form-field .mdc-text-field--outlined {
@@ -196,13 +196,13 @@ a { text-decoration: none; color: inherit; }
     box-shadow var(--duration-fast) var(--ease-standard),
     transform var(--duration-fast) var(--ease-standard);
 
-  --mdc-protected-button-container-color: var(--accent-primary);
-  --mdc-protected-button-label-text-color: var(--accent-ink);
-  --mdc-protected-button-hover-container-color: var(--accent-hover);
-  --mdc-protected-button-focus-container-color: var(--accent-hover);
-  --mdc-protected-button-pressed-container-color: var(--accent-hover);
-  --mdc-protected-button-disabled-container-color: var(--surface-elevated);
-  --mdc-protected-button-disabled-label-text-color: var(--text-muted);
+  --mat-button-protected-container-color: var(--accent-primary);
+  --mat-button-protected-label-text-color: var(--accent-ink);
+  --mat-button-protected-hover-container-color: var(--accent-hover);
+  --mat-button-protected-focus-container-color: var(--accent-hover);
+  --mat-button-protected-pressed-container-color: var(--accent-hover);
+  --mat-button-protected-disabled-container-color: var(--surface-elevated);
+  --mat-button-protected-disabled-label-text-color: var(--text-muted);
 }
 
 .auth-card .auth-submit:hover:not(:disabled) {

@@ -39,7 +39,7 @@ describe('MovieService', () => {
     for (const bad of ['../admin', 'https://evil.example/x', 'a/b', '', 'm1?x=1']) {
       let errored = false;
       service.getMovie(bad).subscribe({ error: () => (errored = true) });
-      expect(errored).toBeTrue();
+      expect(errored).toBe(true);
     }
 
     httpMock.expectNone(() => true);
@@ -49,7 +49,7 @@ describe('MovieService', () => {
     let errored = false;
     service.getTrailer('../../etc/passwd').subscribe({ error: () => (errored = true) });
 
-    expect(errored).toBeTrue();
+    expect(errored).toBe(true);
     httpMock.expectNone(() => true);
   });
 

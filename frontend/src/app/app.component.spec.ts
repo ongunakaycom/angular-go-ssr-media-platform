@@ -25,7 +25,7 @@ describe('AppComponent', () => {
     fixture.detectChanges();
     const compiled = fixture.nativeElement as HTMLElement;
 
-    expect(fixture.componentInstance.isAuthenticated()).toBeFalse();
+    expect(fixture.componentInstance.isAuthenticated()).toBe(false);
     expect(compiled.textContent).toContain('Sign In');
   });
 });

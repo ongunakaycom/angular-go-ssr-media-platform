@@ -38,7 +38,7 @@ describe('VideoPlayerComponent', () => {
   });
 
   it('stays idle when no movie id is present in the route', () => {
-    expect(component.isLoading).toBeFalse();
+    expect(component.isLoading).toBe(false);
     expect(component.movie).toBeNull();
   });
 });

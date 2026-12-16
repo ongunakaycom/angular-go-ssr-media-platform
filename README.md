@@ -7,7 +7,7 @@
 [![Go](https://img.shields.io/badge/Go-1.26-00ADD8.svg?logo=go&logoColor=white)](./backend)
 [![Angular](https://img.shields.io/badge/Angular-19_SSR-DD0031.svg?logo=angular&logoColor=white)](./frontend)
 
-A decoupled, full-stack media discovery platform pairing **Angular 19 Server-Side Rendering (`@angular/ssr`)** on
+A decoupled, full-stack media discovery platform pairing **Angular 22 Server-Side Rendering (`@angular/ssr`)** on
 Firebase Hosting with a **stateless Go (Gin) REST API** on Vercel Serverless. Engineered for deterministic SEO
 indexing, strict authentication gating, split-pipeline release velocity, and automated DevSecOps supply-chain
 enforcement.
@@ -32,7 +32,7 @@ enforcement.
             │
             ▼  HTTPS (SSR first paint + hydration)
 ┌───────────────────────────────────────────┐
-│  Firebase Hosting + Angular 19 SSR        │
+│  Firebase Hosting + Angular 22 SSR        │
 │  • Server-rendered HTML & dynamic meta    │
 │  • Token-driven high-contrast dark UI     │
 │  • Firebase Auth identity flow            │
@@ -58,12 +58,13 @@ enforcement.
 
 | Decision | Engineering Rationale | Operational Trade-Off |
 | --- | --- | --- |
-| **Angular 19 SSR (`@angular/ssr`)** | Media catalog routes need crawlable server-rendered HTML and a fast First Contentful Paint. | Higher build artifact complexity and a serverless cold-start budget vs. static SPA hosting. |
+| **Angular 22 SSR (`@angular/ssr`)** | Media catalog routes need crawlable server-rendered HTML and a fast First Contentful Paint. | Higher build artifact complexity and a serverless cold-start budget vs. static SPA hosting. |
 | **Split deployment (Firebase + Vercel)** | Decouples frontend UI releases from Go API scaling and deployment lifecycles. | Requires strict cross-origin (`ALLOWED_ORIGINS`) and API contract governance across two runtimes. |
 | **Stateless Go REST tier** | No in-memory session affinity, so the API scales horizontally and to zero on serverless. | Authentication verification is externalized to Firebase Auth tokens on protected routes. |
 | **Multi-stage distroless container** | Compiles static Go binaries into a shell-less runtime image to minimize the CVE surface. | No interactive shell (`sh`/`bash`) in production containers; debugging relies on structured logs. |
 | **Single monorepo governance** | Atomic cross-stack PRs, unified `CODEOWNERS`, shared `docker-compose.yml`, centralized SAST/SCA gates. | Requires path-aware CI triggers and Dependabot directory scoping. |
-| **Angular majors deliberately deferred** | Major upgrades (`@angular/*`, `@angular-devkit/*`, `@angular/cli`) must move together, so Dependabot ignores them until a migration issue is scheduled. | Security fixes that only ship in a new major are tracked and remediated through a planned migration. |
+| **Angular majors move as one unit** | `@angular/*`, `@angular/cli` and TypeScript must upgrade together, so Dependabot ignores majors and a scheduled migration PR performs the coordinated bump. | Major upgrades are deliberate, reviewed events rather than automatic merges; the repo is currently on Angular 22 / TypeScript 6. |
+| **Vitest unit tests** | The Angular 21+ `unit-test` builder with the Vitest runner replaces the deprecated Karma stack, removing its transitive `glob`/`rimraf` advisories. | Tests run under jsdom rather than a real browser, so browser-specific behaviour needs manual verification. |
 
 ---
 
@@ -112,7 +113,7 @@ angular-go-ssr-media-platform/
 │   │   ├── model/                    # Domain structs
 │   │   └── service/                  # Catalog & search business logic
 │   └── Dockerfile                    # Multi-stage distroless image build
-├── frontend/                         # Angular 19 SSR web client
+├── frontend/                         # Angular 22 SSR web client
 │   ├── src/app/                      # Home, video player, login/register, API service
 │   ├── src/environments/             # Environment-specific API targets
 │   └── firebase.json                 # Firebase Hosting & SSR rewrite config
@@ -150,10 +151,17 @@ cd backend
 go mod download
 go run ./cmd/server
 
-# Terminal 2 — Angular SSR (Node.js 24+)
+# Terminal 2 — Angular SSR (Node.js 24.15+)
 cd frontend
 npm ci
 npm run build && npm run serve:ssr:AngularSSR
+```
+
+### Testing
+
+```bash
+cd frontend && npm test -- --no-watch   # Vitest unit suite (jsdom)
+cd backend  && go test -race ./...      # Go race-enabled unit tests
 ```
 
 ### Makefile Targets
