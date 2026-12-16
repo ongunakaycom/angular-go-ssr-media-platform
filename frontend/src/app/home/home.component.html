@@ -1,13 +1,15 @@
-<mat-toolbar class="nav-bar">
-  <span class="brand">Media<span class="brand-accent">Flix</span></span>
-  <span class="spacer"></span>
-  <button mat-button routerLink="/catalog">Home</button>
-  @if (authService.isAuthenticated()) {
-    <button mat-button (click)="logout()">Logout</button>
-  } @else {
-    <button mat-button routerLink="/login" class="nav-btn nav-btn-ghost">Login</button>
-  }
-</mat-toolbar>
+<!-- Global header lives in app.component.html only — no duplicate navbar here. -->
+
+<header class="page-hero">
+  <div class="hero-content">
+    <h1>Discover Your Next Favorite Film</h1>
+    <p>Explore a curated catalog of movies and series with instant SSR rendering and secure playback.</p>
+    <div class="hero-cta">
+      <a class="cta-primary" routerLink="/catalog">Explore Catalog</a>
+      <a class="cta-secondary" routerLink="/register">Create Free Account</a>
+    </div>
+  </div>
+</header>
 
 <div *ngIf="isLoading" class="spinner-container">
   <mat-spinner></mat-spinner>
