@@ -14,9 +14,26 @@ export interface Trailer {
   providedIn: 'root',
 })
 export class MovieService {
+  /** Movie/series identifiers are opaque slugs — never free-form paths. */
+  private static readonly SAFE_ID_PATTERN = /^[a-zA-Z0-9_-]{1,64}$/;
+  /** Upper bound on search input forwarded to the API. */
+  private static readonly MAX_QUERY_LENGTH = 120;
+
   private readonly baseUrl = `${environment.apiUrl}/movies`;
 
   constructor(private http: HttpClient) {}
+
+  /**
+   * Validates and encodes an identifier before it is interpolated into a URL.
+   * Rejects path traversal (`../`), absolute URLs and encoded separators so a
+   * compromised route parameter cannot redirect the request to another origin.
+   */
+  private static safeId(id: string): string | null {
+    if (typeof id !== 'string' || !MovieService.SAFE_ID_PATTERN.test(id)) {
+      return null;
+    }
+    return encodeURIComponent(id);
+  }
 
   listMovies(): Observable<Movie[]> {
     return this.http.get<Movie[]>(this.baseUrl).pipe(
@@ -28,7 +45,12 @@ export class MovieService {
   }
 
   getMovie(id: string): Observable<Movie> {
-    return this.http.get<Movie>(`${this.baseUrl}/${id}`).pipe(
+    const safeId = MovieService.safeId(id);
+    if (safeId === null) {
+      return throwError(() => new Error('Invalid movie identifier.'));
+    }
+
+    return this.http.get<Movie>(`${this.baseUrl}/${safeId}`).pipe(
       catchError((error) => {
         console.error('Error fetching movie:', error);
         return throwError(() => new Error('Movie not found.'));
@@ -37,7 +59,9 @@ export class MovieService {
   }
 
   searchMovies(query: string): Observable<Movie[]> {
-    const params = new HttpParams().set('q', query);
+    const term = (query ?? '').trim().slice(0, MovieService.MAX_QUERY_LENGTH);
+    const params = new HttpParams().set('q', term);
+
     return this.http.get<Movie[]>(`${this.baseUrl}/search`, { params }).pipe(
       catchError((error) => {
         console.error('Error searching movies:', error);
@@ -47,7 +71,12 @@ export class MovieService {
   }
 
   getTrailer(id: string): Observable<Trailer> {
-    return this.http.get<Trailer>(`${this.baseUrl}/${id}/trailer`).pipe(
+    const safeId = MovieService.safeId(id);
+    if (safeId === null) {
+      return throwError(() => new Error('Invalid movie identifier.'));
+    }
+
+    return this.http.get<Trailer>(`${this.baseUrl}/${safeId}/trailer`).pipe(
       catchError((error) => {
         console.error('Error fetching trailer:', error);
         return throwError(() => new Error('Trailer not available.'));
