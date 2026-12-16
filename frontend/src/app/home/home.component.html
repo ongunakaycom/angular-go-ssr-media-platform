@@ -1,6 +1,6 @@
 <!-- Global header lives in app.component.html only — no duplicate navbar here. -->
 
-<header class="page-hero">
+<section class="page-hero">
   <div class="hero-content">
     <h1>Discover Your Next Favorite Film</h1>
     <p>Explore a curated catalog of movies and series with instant SSR rendering and secure playback.</p>
@@ -9,7 +9,7 @@
       <a class="cta-secondary" routerLink="/register">Create Free Account</a>
     </div>
   </div>
-</header>
+</section>
 
 <div *ngIf="isLoading" class="spinner-container">
   <mat-spinner></mat-spinner>

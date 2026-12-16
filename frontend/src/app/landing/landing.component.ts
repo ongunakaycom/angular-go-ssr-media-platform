@@ -21,9 +21,9 @@ import { MatIconModule } from '@angular/material/icon';
           </p>
           <div class="cta-actions">
             <a mat-flat-button color="primary" routerLink="/login" class="cta-primary">
-              <mat-icon>play_arrow</mat-icon> Start Watching
+              <mat-icon>play_arrow</mat-icon> Explore Catalog
             </a>
-            <a mat-stroked-button routerLink="/register" class="cta-secondary">Create Account</a>
+            <a mat-stroked-button routerLink="/register" class="cta-secondary">Create Free Account</a>
           </div>
         </div>
 
