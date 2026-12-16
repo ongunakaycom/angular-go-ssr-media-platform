@@ -12,7 +12,7 @@ body {
 }
 
 :root {
-  /* Existing theme tokens (retained for other components) */
+  /* Existing theme tokens (retained for catalog components) */
   --bg: #0a0910;
   --bg-elevated: #141220;
   --card: #141220;
@@ -65,11 +65,36 @@ body {
   --text-card-title: clamp(1.05rem, 1.3vw, 1.25rem);
   --text-body: clamp(0.875rem, 1vw, 0.95rem);
   --text-meta: 0.75rem;
+
+  /* Auth / high-contrast dark-mode semantic tokens (WCAG AA) */
+  --bg-canvas: #0b0a10;
+  --surface-card: #151320;
+  --surface-input: #1c1929;
+  --border-subtle: rgba(255, 255, 255, 0.16);
+  --border-focus: #818cf8;
+  --text-primary: #f8fafc;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
+  --accent-primary: #6366f1;
+  --accent-hover: #4f46e5;
+  --accent-warm: #f59e0b;
+  --radius-auth: 16px;
+  --radius-btn: 10px;
 }
 
-h1, h2, h3, .font-display {
-  font-family: var(--font-display);
+/* Geometric sans-serif stack for headings, inputs, buttons — no serif fallback */
+html, body, h1, h2, h3, h4, h5, h6,
+button, input, select, textarea, [role="button"],
+.mat-mdc-form-field, .mat-mdc-text-field, .mat-mdc-button, .mat-mdc-raised-button,
+.mat-mdc-stroked-button, .mat-mdc-flat-button, .mat-mdc-fab, .mat-mdc-icon-button {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
   letter-spacing: 0.01em;
+}
+
+h1, h2, h3 {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  font-weight: 700;
+  letter-spacing: -0.02em;
 }
 
 a { text-decoration: none; color: inherit; }
@@ -241,4 +266,172 @@ a { text-decoration: none; color: inherit; }
   .auth-card .auth-submit:active:not(:disabled) {
     transform: none;
   }
+}
+
+/* ---------------------------------------------------------------------------
+   Auth form — strict single-column CSS Grid (login & register)
+   Scoped to .auth-form so catalog forms are unaffected.
+--------------------------------------------------------------------------- */
+.auth-form {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+  width: 100%;
+}
+
+.auth-card {
+  width: min(100% - 2rem, 26.5rem);
+  padding: clamp(1.75rem, 4vw, 2.5rem);
+  border-radius: var(--radius-auth);
+  border: 1px solid var(--border-subtle);
+  background: var(--surface-card);
+  color: var(--text-primary);
+  box-shadow: 0 1.25rem 2.75rem rgba(0, 0, 0, 0.45);
+
+  --mat-card-elevated-container-color: var(--surface-card);
+}
+
+.auth-card h2 {
+  margin: 0 0 1rem;
+  color: var(--text-primary);
+  text-align: center;
+  font-size: clamp(1.5rem, 3vw, 1.75rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.auth-card mat-form-field {
+  width: 100%;
+  margin-bottom: 0;
+
+  --mat-form-field-container-text-color: var(--text-primary);
+  --mat-form-field-subscript-text-color: var(--text-secondary);
+  --mat-form-field-error-text-color: #fb7185;
+
+  --mat-form-field-outlined-container-color: var(--surface-input);
+  --mat-form-field-outlined-outline-color: rgba(255, 255, 255, 0.22);
+  --mat-form-field-outlined-hover-outline-color: rgba(255, 255, 255, 0.42);
+  --mat-form-field-outlined-focus-outline-color: var(--border-focus);
+  --mat-form-field-outlined-label-text-color: var(--text-secondary);
+  --mat-form-field-outlined-hover-label-text-color: var(--text-primary);
+  --mat-form-field-outlined-focus-label-text-color: var(--border-focus);
+  --mat-form-field-outlined-input-text-color: var(--text-primary);
+  --mat-form-field-outlined-caret-color: var(--accent-primary);
+  --mat-form-field-outlined-input-text-placeholder-color: var(--text-muted);
+  --mat-form-field-outlined-disabled-input-text-color: var(--text-muted);
+  --mat-form-field-outlined-disabled-label-text-color: var(--text-muted);
+  --mat-form-field-outlined-disabled-outline-color: var(--border-subtle);
+
+  --mat-form-field-outlined-error-outline-color: #fb7185;
+  --mat-form-field-outlined-error-hover-outline-color: #fb7185;
+  --mat-form-field-outlined-error-focus-outline-color: #fb7185;
+  --mat-form-field-outlined-error-label-text-color: #fb7185;
+  --mat-form-field-outlined-error-hover-label-text-color: #fb7185;
+  --mat-form-field-outlined-error-focus-label-text-color: #fb7185;
+}
+
+.auth-card mat-form-field .mdc-text-field--outlined {
+  background-color: var(--surface-input);
+  border-radius: var(--radius-control);
+}
+
+.auth-card mat-form-field .mdc-text-field__input {
+  color: var(--text-primary);
+  caret-color: var(--accent-primary);
+}
+
+.auth-card mat-form-field .mdc-text-field__input::placeholder {
+  color: var(--text-muted);
+  opacity: 1;
+}
+
+.auth-card mat-form-field .mdc-floating-label,
+.auth-card mat-form-field .mat-mdc-floating-label {
+  color: var(--text-secondary);
+}
+
+.auth-card mat-form-field .mdc-text-field--focused .mdc-floating-label,
+.auth-card mat-form-field .mdc-text-field--focused .mat-mdc-floating-label {
+  color: var(--border-focus);
+}
+
+.auth-card .auth-submit {
+  width: 100%;
+  min-height: 48px;
+  margin-top: 0.5rem;
+  padding: 0 1rem;
+  border-radius: var(--radius-btn);
+  background: var(--accent-primary);
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 1rem;
+  letter-spacing: 0.02em;
+  text-transform: none;
+  border: 1px solid transparent;
+  box-shadow: 0 0.5rem 1.25rem color-mix(in srgb, var(--accent-primary) 18%, transparent);
+  transition:
+    background-color var(--duration-fast) var(--ease-standard),
+    color var(--duration-fast) var(--ease-standard),
+    box-shadow var(--duration-fast) var(--ease-standard),
+    transform var(--duration-fast) var(--ease-standard);
+  cursor: pointer;
+
+  --mat-button-protected-container-color: var(--accent-primary);
+  --mat-button-protected-label-text-color: #ffffff;
+  --mat-button-protected-hover-container-color: var(--accent-hover);
+  --mat-button-protected-focus-container-color: var(--accent-hover);
+  --mat-button-protected-pressed-container-color: var(--accent-hover);
+  --mat-button-protected-disabled-container-color: rgba(99, 102, 241, 0.35);
+  --mat-button-protected-disabled-label-text-color: rgba(255, 255, 255, 0.65);
+}
+
+.auth-card .auth-submit:hover:not(:disabled) {
+  background: var(--accent-hover);
+  color: #ffffff;
+  box-shadow: 0 0.65rem 1.5rem color-mix(in srgb, var(--accent-primary) 26%, transparent);
+  transform: translateY(-1px);
+}
+
+.auth-card .auth-submit:focus-visible {
+  outline: 2px solid var(--border-focus);
+  outline-offset: 3px;
+  border-radius: var(--radius-btn);
+}
+
+.auth-card .auth-submit:active:not(:disabled) {
+  background: var(--accent-primary);
+  box-shadow: 0 0.35rem 0.9rem color-mix(in srgb, var(--accent-primary) 20%, transparent);
+  transform: translateY(1px);
+}
+
+.auth-card .auth-submit:disabled {
+  background: rgba(99, 102, 241, 0.35);
+  color: rgba(255, 255, 255, 0.65);
+  border: 1px solid transparent;
+  box-shadow: none;
+  opacity: 1;
+  cursor: not-allowed;
+}
+
+.auth-card .switch-text {
+  margin: 1.5rem 0 0;
+  color: var(--text-secondary);
+  text-align: center;
+  font-size: 0.9rem;
+}
+
+.auth-card .switch-text a {
+  color: var(--accent-primary);
+  font-weight: 600;
+}
+
+.auth-card .switch-text a:hover {
+  color: var(--accent-hover);
+  text-decoration: underline;
+}
+
+.auth-card .switch-text a:focus-visible {
+  outline: 2px solid var(--border-focus);
+  outline-offset: 2px;
+  border-radius: 2px;
 }

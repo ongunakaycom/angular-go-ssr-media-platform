@@ -1,7 +1,7 @@
 <div class="register-container">
   <mat-card class="register-card auth-card">
     <h2>Create Account</h2>
-    <form [formGroup]="registerForm" (ngSubmit)="onSubmit()">
+    <form [formGroup]="registerForm" (ngSubmit)="onSubmit()" class="auth-form">
       <mat-form-field appearance="outline">
         <mat-label>Full Name</mat-label>
         <input matInput formControlName="name" type="text" placeholder="John Doe" autocomplete="name">
