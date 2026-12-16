@@ -2,6 +2,7 @@
 
 [![Security & Quality Gate](https://github.com/ongunakaycom/angular-go-ssr-media-platform/actions/workflows/security.yml/badge.svg)](https://github.com/ongunakaycom/angular-go-ssr-media-platform/actions/workflows/security.yml)
 [![CodeQL SAST](https://github.com/ongunakaycom/angular-go-ssr-media-platform/actions/workflows/codeql.yml/badge.svg)](https://github.com/ongunakaycom/angular-go-ssr-media-platform/actions/workflows/codeql.yml)
+[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/ongunakaycom/angular-go-ssr-media-platform/badge)](https://scorecard.dev/viewer/?uri=github.com/ongunakaycom/angular-go-ssr-media-platform)
 [![License: MIT](https://img.shields.io/badge/License-MIT-indigo.svg)](./LICENSE)
 [![Go](https://img.shields.io/badge/Go-1.26-00ADD8.svg?logo=go&logoColor=white)](./backend)
 [![Angular](https://img.shields.io/badge/Angular-19_SSR-DD0031.svg?logo=angular&logoColor=white)](./frontend)
@@ -82,6 +83,17 @@ This repository enforces enterprise paved-road controls using open-source and na
   blocking vulnerable dependency additions at PR time.
 - **Least-privilege CI tokens** — every workflow declares explicit `GITHUB_TOKEN` permissions (`contents: read` by
   default; jobs opt in only to what they need).
+- **Pinned supply chain** — every GitHub Action is pinned to a full 40-character commit SHA (with a version comment),
+  and `actions/checkout` runs with `persist-credentials: false`.
+- **Continuous posture scoring** — OpenSSF Scorecard runs weekly and on every push to `main`, publishing results to the
+  Security tab and to [scorecard.dev](https://scorecard.dev/viewer/?uri=github.com/ongunakaycom/angular-go-ssr-media-platform).
+- **Provenance & SBOM** — tagged releases build a hardened static Go binary, emit a CycloneDX SBOM, and publish a
+  SLSA build provenance attestation (`gh attestation verify`) alongside the GitHub Release.
+- **Runtime hardening** — HSTS, `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy`,
+  `Permissions-Policy` and a strict CSP are enforced both in `frontend/firebase.json` (hosting) and in the Go Gin
+  middleware (`backend/pkg/middleware/security_headers.go`).
+- **Input hardening** — request-derived log fields are sanitized against CWE-117 log injection, and media identifiers
+  are regex-validated before being interpolated into API URLs.
 - **Coordinated vulnerability disclosure** — documented in [`SECURITY.md`](./SECURITY.md) with an email channel and
   GitHub Private Vulnerability Reporting.
 

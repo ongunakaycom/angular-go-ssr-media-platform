@@ -20,12 +20,15 @@ func NewHandler(movieSvc *service.MovieService) *Handler {
 }
 
 // SetupRoutes configures the Gin router with all middleware and routes.
-// Middleware order matters: RequestID -> Logging -> CORS -> RateLimit -> routes.
+// Middleware order matters: SecurityHeaders -> RequestID -> Logging -> CORS -> RateLimit -> routes.
 func SetupRoutes(h *Handler) *gin.Engine {
 	router := gin.New()
 
 	// Recovery prevents panics from crashing the server.
 	router.Use(gin.Recovery())
+
+	// 0. Browser hardening headers (HSTS, nosniff, frame-deny, CSP, permissions).
+	router.Use(middleware.SecurityHeaders())
 
 	// 1. Request correlation ID (X-Request-ID) — propagated and echoed back.
 	router.Use(middleware.RequestID())
