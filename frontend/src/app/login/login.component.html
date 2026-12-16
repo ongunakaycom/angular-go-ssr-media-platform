@@ -1,33 +1,38 @@
 <div class="login-container">
-  <mat-card class="login-card auth-card">
+  <div class="login-card auth-card">
     <h2>Login</h2>
     <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" class="auth-form">
-      <mat-form-field appearance="outline">
-        <mat-label>Email</mat-label>
-        <input matInput formControlName="email" type="email" placeholder="email@example.com" autocomplete="email">
+      <div class="field-group">
+        <label class="field-label" for="loginEmail">Email <span aria-hidden="true">*</span></label>
+        <div class="input-control">
+          <input id="loginEmail" type="email" formControlName="email" placeholder="email@example.com" autocomplete="email"
+            [class.is-invalid]="loginForm.get('email')?.touched && loginForm.get('email')?.invalid" />
+        </div>
         @if (loginForm.get('email')?.touched && loginForm.get('email')?.hasError('email')) {
-          <mat-error>Please enter a valid email.</mat-error>
+          <p class="field-error" role="alert">Please enter a valid email.</p>
         }
         @if (loginForm.get('email')?.touched && loginForm.get('email')?.hasError('required')) {
-          <mat-error>Email is required.</mat-error>
+          <p class="field-error" role="alert">Email is required.</p>
         }
-      </mat-form-field>
+      </div>
 
-      <mat-form-field appearance="outline">
-        <mat-label>Password</mat-label>
-        <input matInput formControlName="password" type="password" placeholder="••••••••" autocomplete="current-password">
+      <div class="field-group">
+        <label class="field-label" for="loginPassword">Password <span aria-hidden="true">*</span></label>
+        <div class="input-control">
+          <input id="loginPassword" type="password" formControlName="password" placeholder="••••••••" autocomplete="current-password"
+            [class.is-invalid]="loginForm.get('password')?.touched && loginForm.get('password')?.invalid" />
+          <button type="button" class="password-toggle" aria-label="Toggle password visibility" (click)="togglePasswordVisibility($event)">👁️</button>
+        </div>
         @if (loginForm.get('password')?.touched && loginForm.get('password')?.hasError('required')) {
-          <mat-error>Password is required.</mat-error>
+          <p class="field-error" role="alert">Password is required.</p>
         }
         @if (loginForm.get('password')?.touched && loginForm.get('password')?.hasError('minlength')) {
-          <mat-error>Password must be at least 6 characters.</mat-error>
+          <p class="field-error" role="alert">Password must be at least 6 characters.</p>
         }
-      </mat-form-field>
+      </div>
 
-      <button mat-raised-button color="primary" type="submit" [disabled]="loginForm.invalid" class="auth-submit">
-        Login
-      </button>
+      <button type="submit" class="auth-submit" [disabled]="loginForm.invalid">Login</button>
     </form>
-    <p class="switch-text">Don't have an account? <a routerLink="/register">Register</a></p>
-  </mat-card>
+    <p class="switch-text">Don't have an account? <a routerLink="/register" class="auth-switch-link">Register</a></p>
+  </div>
 </div>

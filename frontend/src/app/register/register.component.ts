@@ -1,11 +1,7 @@
 import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ReactiveFormsModule, FormBuilder, FormGroup, Validators } from '@angular/forms';
-import { MatInputModule } from '@angular/material/input';
-import { MatButtonModule } from '@angular/material/button';
-import { MatCardModule } from '@angular/material/card';
-import { MatFormFieldModule } from '@angular/material/form-field';
-import { Router } from '@angular/router';
+import { RouterLink, Router } from '@angular/router';
 import { AuthService } from '../auth.service';
 
 @Component({
@@ -14,16 +10,14 @@ import { AuthService } from '../auth.service';
     imports: [
         CommonModule,
         ReactiveFormsModule,
-        MatInputModule,
-        MatButtonModule,
-        MatCardModule,
-        MatFormFieldModule
+        RouterLink
     ],
     templateUrl: './register.component.html',
     styleUrl: './register.component.css'
 })
 export class RegisterComponent {
   registerForm: FormGroup;
+  passwordVisible = false;
 
   constructor(
     private fb: FormBuilder,
@@ -42,6 +36,18 @@ export class RegisterComponent {
     const password = group.get('password')?.value;
     const confirmPassword = group.get('confirmPassword')?.value;
     return password === confirmPassword ? null : { mismatch: true };
+  }
+
+  togglePasswordVisibility(event: MouseEvent) {
+    event.preventDefault();
+    this.passwordVisible = !this.passwordVisible;
+    const selectors = ['registerPassword', 'registerConfirmPassword'];
+    selectors.forEach(id => {
+      const input = document.getElementById(id) as HTMLInputElement;
+      if (input) {
+        input.type = this.passwordVisible ? 'text' : 'password';
+      }
+    });
   }
 
   onSubmit() {

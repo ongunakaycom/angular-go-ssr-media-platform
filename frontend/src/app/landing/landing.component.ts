@@ -132,7 +132,7 @@ import { MatIconModule } from '@angular/material/icon';
       margin-top: 1rem;
     }
     .cta-primary {
-      background: #6366f1 !important;
+      background: #4f46e5 !important;
       color: white !important;
       font-weight: 600;
       padding: 0.75rem 1.5rem !important;

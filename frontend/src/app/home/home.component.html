@@ -5,7 +5,7 @@
   @if (authService.isAuthenticated()) {
     <button mat-button (click)="logout()">Logout</button>
   } @else {
-    <button mat-button routerLink="/login">Login</button>
+    <button mat-button routerLink="/login" class="nav-btn nav-btn-ghost">Login</button>
   }
 </mat-toolbar>
 
