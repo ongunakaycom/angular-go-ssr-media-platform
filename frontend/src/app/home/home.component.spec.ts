@@ -33,7 +33,7 @@ describe('HomeComponent', () => {
   });
 
   it('finishes loading after the catalog request resolves', () => {
-    expect(component.isLoading).toBeFalse();
+    expect(component.isLoading).toBe(false);
     expect(component.errorMessage).toBe('');
   });
 });
