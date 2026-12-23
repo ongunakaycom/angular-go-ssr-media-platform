@@ -12,6 +12,8 @@
     "serve:ssr:AngularSSR": "node dist/angular-go-ssr-platform/server/server.mjs"
   },
   "private": true,
+  "license": "MIT",
+  "author": "Ongun Akay <info@ongunakay.com> (https://ongunakay.com)",
   "engines": {
     "node": "^22.22.3 || ^24.15.0 || >=26.0.0"
   },
