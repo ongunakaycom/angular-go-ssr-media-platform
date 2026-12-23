@@ -19,7 +19,9 @@ A decoupled, full-stack media discovery platform pairing **Angular 22 Server-Sid
 | **Frontend Web App (Firebase SSR)** | [`https://angular-go-ssr-media.web.app`](https://angular-go-ssr-media.web.app) | Production |
 | **Backend REST API (Vercel Go)** | [`https://backend-wheat-ten-39.vercel.app`](https://backend-wheat-ten-39.vercel.app) | Production |
 | **Liveness Probe** | [`GET /api/v1/health`](https://backend-wheat-ten-39.vercel.app/api/v1/health) | Active |
-| **OpenAPI 3.0 Contract** | [`backend/api/openapi.yaml`](./backend/api/openapi.yaml) | Versioned |
+| **Agent Capability Manifest** | [`GET /api/v1/agent`](https://backend-wheat-ten-39.vercel.app/api/v1/agent) | Discovery |
+| **OpenAPI 3.0 Contract** | [`backend/api/openapi.yaml`](./backend/api/openapi.yaml) · [`/.well-known/openapi.yaml`](https://angular-go-ssr-media.web.app/.well-known/openapi.yaml) | Versioned |
+| **Agent Discovery Index** | [`llms.txt`](https://angular-go-ssr-media.web.app/llms.txt) · [`agent-card.json`](https://angular-go-ssr-media.web.app/.well-known/agent-card.json) | Discovery |
 
 ---
 
@@ -87,26 +89,82 @@ This repository enforces Tier-1 enterprise controls using open-source and native
 
 ---
 
+## Agent-Ready Architecture (Repo & WebMCP)
+
+Both the **repository** (for coding/DevSecOps agents such as Claude Code, Codex, Copilot, Cursor, and Antigravity)
+and the **running site** (for in-browser and HTTP AI agents) expose structured, machine-verifiable surfaces.
+
+### Repository contract (coding agents)
+
+- [`AGENTS.md`](./AGENTS.md) is the universal contract; [`frontend/AGENTS.md`](./frontend/AGENTS.md) and
+  [`backend/AGENTS.md`](./backend/AGENTS.md) add scoped rules, and [`.github/copilot-instructions.md`](./.github/copilot-instructions.md)
+  points Copilot at the same single source of truth.
+- `frontend/scripts/agent-assets.mjs` is a blocking **drift gate** (`npm run agent:check`, wired into
+  `security.yml` and all Firebase Hosting workflows). It validates YAML/OpenAPI shape, byte-identical mirror parity,
+  the agent card schema, `llms.txt` links, `robots.txt`/sitemap/security.txt presence, `firebase.json` dotfile
+  ignore rules, and the explicit `public/.well-known` entry in `angular.json`.
+- After editing `backend/api/openapi.yaml`, run `cd frontend && npm run agent:sync` to refresh the public mirror.
+
+### Browser agents: WebMCP (`navigator.modelContext`)
+
+| Layer | Implementation |
+| :--- | :--- |
+| **Imperative tools** | `frontend/src/app/web-mcp.service.ts` registers JSON-Schema-typed tools through `navigator.modelContext` (`registerTool`/`unregisterTool`, with a `provideContext` fallback). SSR-safe (`isPlatformBrowser`) and feature-detected: browsers without WebMCP degrade cleanly to normal UI. |
+| **Tools** | `navigate_platform` (always); `search_movies`, `get_movie_details`, `open_movie_player` (registered only while `AuthService.isAuthenticated$` is true, unregistered on sign-out). Arguments are re-validated at execution time with the same allowlists as the Go API; tool output never contains the bearer token. |
+| **Declarative forms** | `filter_media_catalog` on the `/catalog` search form (`toolautosubmit` — read-only), `sign_in_streamflow` and `register_streamflow` on auth forms (**no** `toolautosubmit`; a human must confirm sign-in/registration). |
+| **Policy** | `Permissions-Policy` sets `tools=(self)`; CSP stays strict (`script-src 'self'`; JSON-LD is non-executable data). |
+| **Stable DOM hooks** | `data-agent-action`, `data-agent-component`, `data-agent-state`, `data-agent-movie-id`, `aria-busy`, `aria-live`, a single `<main id="main-content">`, and a skip link. |
+
+### Machine-readable discovery
+
+| Asset | Location | Purpose |
+| :--- | :--- | :--- |
+| API capability manifest | `GET /api/v1/agent` (public JSON) | Auth model, endpoint inventory with `read-only` safety hints, rate limits, discovery links |
+| OpenAPI 3.0 contract | `/.well-known/openapi.yaml` (mirror of `backend/api/openapi.yaml`) | Schemas, security scheme, `x-agent-tool` hints for external agents |
+| A2A-style agent card | `/.well-known/agent-card.json` | Agent identity, provider, skills, input/output modes |
+| Agent discovery index | `/llms.txt` (< 80 lines) | Concise map of surfaces, auth, endpoints, pages, WebMCP tools, and agent rules |
+| Crawler / trust files | `/robots.txt`, `/sitemap.xml`, `/.well-known/security.txt` | Explicit AI-crawler allowance, public routes, security contact |
+
+### SSR metadata & deterministic rendering
+
+- JSON-LD is emitted during SSR through `JsonLdService` (escapes `<`, `>`, `&`, U+2028, U+2029): `WebSite` +
+  `SearchAction` on `/`, `CollectionPage` + `ItemList` on `/catalog` (including `?q=` deep links), and `Movie` +
+  `VideoObject` on `/video?id=<id>`.
+- Trailer keys are validated against `^[a-zA-Z0-9_-]{6,32}$` before an embed URL is trusted; invalid keys degrade to
+  "Trailer not available".
+- Discovery dotfiles are copied explicitly by `angular.json`, served from `server.ts` with `dotfiles: 'allow'`, and
+  no longer excluded by `firebase.json`'s `ignore` list.
+
+---
+
 ## Monorepo Layout
 
 ```text
 angular-go-ssr-media-platform/
+├── AGENTS.md                             # Universal coding-agent contract (repo root)
 ├── backend/                              # Stateless Go 1.26 (Gin) REST API
-│   ├── api/openapi.yaml                  # OpenAPI 3.0 specification
+│   ├── AGENTS.md                         # Scoped backend agent rules
+│   ├── api/openapi.yaml                  # OpenAPI 3.0 specification (source of truth)
+│   ├── api/                              # Vercel serverless entrypoints (health, agent, movies, id, trailer)
 │   ├── cmd/server/                       # HTTP server entrypoint
 │   ├── pkg/
-│   │   ├── handler/                      # Route handlers & unit tests
+│   │   ├── handler/                      # Route handlers, agent manifest endpoint & unit tests
 │   │   ├── middleware/                   # Auth gate, CORS, security headers, log sanitizer
-│   │   ├── model/                        # Domain models
+│   │   ├── model/                        # Domain models & agent capability manifest
 │   │   └── service/                      # Media catalog & search business logic
+│   ├── vercel.json                       # Serverless builds & route rewrites
 │   └── Dockerfile                        # Digest-pinned multi-stage distroless build
 ├── frontend/                             # Angular 22 SSR (@angular/ssr) web application
-│   ├── src/app/                          # Home, Video Player, Login, Register, MovieService
+│   ├── AGENTS.md                         # Scoped frontend / WebMCP agent rules
+│   ├── scripts/agent-assets.mjs          # OpenAPI sync + discovery asset drift gate
+│   ├── public/                           # llms.txt, robots.txt, sitemap.xml, .well-known/* discovery files
+│   ├── src/app/                          # Pages, MovieService, AuthService, WebMcpService, JsonLdService
 │   ├── src/environments/                 # Environment-specific API configuration
-│   └── firebase.json                     # Firebase Hosting, SSR rewrite & security headers
+│   └── firebase.json                     # Firebase Hosting, SSR rewrite, CSP & discovery headers
 ├── .github/
+│   ├── copilot-instructions.md           # Copilot pointer to AGENTS.md
 │   ├── workflows/
-│   │   ├── security.yml                  # Gitleaks, Dependency Review, Trivy, Go & Angular gates
+│   │   ├── security.yml                  # Gitleaks, Dependency Review, Trivy, agent drift gate, Go & Angular gates
 │   │   ├── codeql.yml                    # CodeQL SAST (Go + JavaScript/TypeScript)
 │   │   ├── scorecard.yml                 # OpenSSF Scorecard supply-chain analysis
 │   │   ├── release.yml                   # CycloneDX SBOM + SLSA build provenance release
@@ -153,8 +211,10 @@ npm run build && npm run serve:ssr:AngularSSR
 ### Verification & Testing
 
 ```bash
-cd frontend && npx ng test --watch=false   # Vitest unit test suite
-cd backend  && go test -race ./...         # Go race-detector unit test suite
+cd frontend && npm run agent:check        # Agent assets + OpenAPI drift gate
+cd frontend && npx ng test --watch=false  # Vitest unit test suite
+cd frontend && npm run build              # Angular SSR production build
+cd backend  && go test -race ./...        # Go race-detector unit test suite
 ```
 
 ### Makefile Targets
@@ -162,8 +222,10 @@ cd backend  && go test -race ./...         # Go race-detector unit test suite
 | Target | Description |
 | :--- | :--- |
 | `make dev` | Build and start both stacks via Docker Compose |
-| `make test` | Run Go unit tests and Angular Vitest suite |
-| `make lint` | Run ESLint (`frontend`) and `go vet` / `staticcheck` (`backend`) |
+| `make test` | Run the agent drift gate, Angular Vitest suite, and Go unit tests |
+| `make lint` | Run ESLint, agent drift gate, `go vet`, and `staticcheck` |
+| `make agent-check` | Verify discovery assets and that `/.well-known/openapi.yaml` matches `backend/api/openapi.yaml` |
+| `make agent-sync` | Copy `backend/api/openapi.yaml` into `frontend/public/.well-known/openapi.yaml` |
 | `make docker-build` | Build multi-stage container images |
 | `make docker-up` | Start containers in detached mode |
 | `make docker-down` | Stop and remove local containers and networks |
@@ -176,9 +238,14 @@ cd backend  && go test -race ./...         # Go race-detector unit test suite
 | Method | Endpoint | Access | Description |
 | :--- | :--- | :--- | :--- |
 | `GET` | `/api/v1/health` | Public | Liveness probe & service status |
+| `GET` | `/api/v1/agent` | Public | Machine-readable capability manifest for autonomous agents |
 | `GET` | `/api/v1/movies` | Protected | List available catalog titles |
 | `GET` | `/api/v1/movies/:id` | Protected | Retrieve movie details by validated ID |
+| `GET` | `/api/v1/movies/:id/trailer` | Protected | Retrieve the YouTube trailer descriptor for a movie |
 | `GET` | `/api/v1/movies/search?q=<term>` | Protected | Search catalog titles and genres |
+
+Full schemas, error responses, the `bearerAuth` security scheme, and `x-agent-tool` safety hints live in
+[`backend/api/openapi.yaml`](./backend/api/openapi.yaml) (public mirror at `/.well-known/openapi.yaml`).
 
 ---
 

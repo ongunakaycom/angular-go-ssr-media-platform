@@ -1,0 +1,29 @@
+# StreamFlow — robots.txt
+# Public pages are open to search and AI agents. Authenticated routes are gated
+# by application auth, not by robots rules.
+
+User-agent: *
+Allow: /
+Disallow: /api/
+
+# AI / answer-engine crawlers are explicitly welcome on public content.
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+Sitemap: https://angular-go-ssr-media.web.app/sitemap.xml
+# Agent discovery index: https://angular-go-ssr-media.web.app/llms.txt

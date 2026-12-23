@@ -1,0 +1,6 @@
+Contact: mailto:info@ongunakay.com
+Contact: https://github.com/ongunakaycom/angular-go-ssr-media-platform/security/advisories/new
+Expires: 2027-12-31T23:59:59.000Z
+Preferred-Languages: en
+Canonical: https://angular-go-ssr-media.web.app/.well-known/security.txt
+Policy: https://github.com/ongunakaycom/angular-go-ssr-media-platform/blob/main/SECURITY.md

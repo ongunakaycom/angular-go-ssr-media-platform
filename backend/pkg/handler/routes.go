@@ -10,12 +10,14 @@ import (
 type Handler struct {
 	Movie  *MovieHandler
 	Health *HealthHandler
+	Agent  *AgentHandler
 }
 
 func NewHandler(movieSvc *service.MovieService) *Handler {
 	return &Handler{
 		Movie:  NewMovieHandler(movieSvc),
 		Health: NewHealthHandler(),
+		Agent:  NewAgentHandler(),
 	}
 }
 
@@ -46,6 +48,7 @@ func SetupRoutes(h *Handler) *gin.Engine {
 	v1 := router.Group("/api/v1")
 	{
 		v1.GET("/health", h.Health.Health)
+		v1.GET("/agent", h.Agent.Manifest)
 	}
 
 	// Protected routes — authentication required for all media access.

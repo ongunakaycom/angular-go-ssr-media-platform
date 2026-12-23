@@ -5,40 +5,80 @@
     <h1>Discover Your Next Favorite Film</h1>
     <p>Explore a curated catalog of movies and series with instant SSR rendering and secure playback.</p>
     <div class="hero-cta">
-      <a class="cta-primary" routerLink="/catalog">Explore Catalog</a>
-      <a class="cta-secondary" routerLink="/register">Create Free Account</a>
+      <a class="cta-primary" routerLink="/catalog" data-agent-action="catalog-reset">Explore Catalog</a>
+      <a class="cta-secondary" routerLink="/register" data-agent-action="catalog-register-cta">Create Free Account</a>
     </div>
   </div>
 </section>
 
-<div *ngIf="isLoading" class="spinner-container">
-  <mat-spinner></mat-spinner>
+<form
+  class="catalog-search"
+  role="search"
+  (ngSubmit)="onSearch()"
+  toolname="filter_media_catalog"
+  tooldescription="Filter and search movies in the StreamFlow catalog by title or genre"
+  toolautosubmit
+  data-agent-action="catalog-search-form">
+  <label class="catalog-search-label" for="catalog-search">Search movies</label>
+  <div class="catalog-search-controls">
+    <input
+      id="catalog-search"
+      name="q"
+      type="search"
+      class="catalog-search-input"
+      [(ngModel)]="searchTerm"
+      maxlength="120"
+      autocomplete="off"
+      placeholder="Search by title or genre (e.g. Sci-Fi)"
+      toolparamdescription="Movie title or genre keyword"
+      aria-label="Search movies by title or genre" />
+    <button type="submit" class="catalog-search-submit" data-agent-action="catalog-search-submit">Search</button>
+    @if (activeQuery || searchTerm) {
+      <button type="button" class="catalog-search-clear" (click)="clearSearch()" data-agent-action="catalog-search-clear">Clear</button>
+    }
+  </div>
+</form>
+
+<div class="spinner-container" *ngIf="isLoading" role="status" aria-live="polite" [attr.aria-busy]="isLoading" data-agent-state="loading">
+  <mat-spinner diameter="44" aria-label="Loading catalog"></mat-spinner>
+  <span class="visually-hidden">Loading catalog…</span>
 </div>
 
-<div *ngIf="!isLoading && errorMessage" class="error">
+<div class="error" *ngIf="!isLoading && errorMessage" role="alert" aria-live="assertive" data-agent-state="error">
   {{ errorMessage }}
 </div>
 
-<div *ngIf="!isLoading && !errorMessage" class="content-wrapper">
+<div class="content-wrapper" *ngIf="!isLoading && !errorMessage" [attr.aria-busy]="isLoading" data-agent-state="ready">
   <div class="content-section" *ngFor="let section of sections">
     <h2 class="section-title">{{ section.title }}</h2>
     <div class="catalog-grid" *ngIf="section.items.length > 0; else emptyState">
-      <div class="movie-card" *ngFor="let item of section.items" [attr.aria-label]="item.title">
+      <article
+        class="movie-card"
+        *ngFor="let item of section.items"
+        [attr.data-agent-movie-id]="item.id"
+        [attr.aria-label]="item.title"
+        data-agent-component="movie-card">
         <div class="movie-poster-frame">
-          <img *ngIf="getPosterUrl(item)" [src]="getPosterUrl(item)" [alt]="item.title + ' poster'">
-          <div *ngIf="!getPosterUrl(item)" class="poster-fallback"></div>
+          <img *ngIf="getPosterUrl(item)" [src]="getPosterUrl(item)" [alt]="item.title + ' poster'" loading="lazy">
+          <div *ngIf="!getPosterUrl(item)" class="poster-fallback" aria-hidden="true"></div>
         </div>
         <h3 class="movie-title">{{ item.title }}</h3>
         <p class="movie-description">{{ item.description }}</p>
         <div class="movie-meta-row">
           <span class="movie-meta">{{ item.genre }} • {{ item.release_year }}</span>
-          <button class="watch-btn" (click)="onWatch(item)">Watch</button>
+          <button
+            type="button"
+            class="watch-btn"
+            (click)="onWatch(item)"
+            [attr.aria-label]="'Watch ' + item.title"
+            [attr.data-agent-movie-id]="item.id"
+            data-agent-action="watch-movie">Watch</button>
         </div>
-      </div>
+      </article>
     </div>
     <ng-template #emptyState>
-      <div class="catalog-empty">
-        <p>No titles available.</p>
+      <div class="catalog-empty" role="status" aria-live="polite">
+        <p>{{ activeQuery ? 'No titles match your search.' : 'No titles available.' }}</p>
       </div>
     </ng-template>
   </div>

@@ -1,11 +1,18 @@
 <div class="register-container">
   <div class="register-card auth-card">
     <h2>Create Account</h2>
-    <form [formGroup]="registerForm" (ngSubmit)="onSubmit()" class="auth-form">
+    <form
+      [formGroup]="registerForm"
+      (ngSubmit)="onSubmit()"
+      class="auth-form"
+      toolname="register_streamflow"
+      tooldescription="Create a StreamFlow account with full name, email, password, and password confirmation. Submission always requires explicit user confirmation."
+      data-agent-action="auth-register-form">
       <div class="field-group">
         <label class="field-label" for="registerFullName">Full Name <span aria-hidden="true">*</span></label>
         <div class="input-control">
           <input id="registerFullName" type="text" formControlName="name" placeholder="John Doe" autocomplete="name"
+            toolparamdescription="Account holder full name"
             [class.is-invalid]="registerForm.get('name')?.touched && registerForm.get('name')?.invalid" />
         </div>
         @if (registerForm.get('name')?.touched && registerForm.get('name')?.hasError('required')) {
@@ -20,6 +27,7 @@
         <label class="field-label" for="registerEmail">Email <span aria-hidden="true">*</span></label>
         <div class="input-control">
           <input id="registerEmail" type="email" formControlName="email" placeholder="email@example.com" autocomplete="email"
+            toolparamdescription="Account email address"
             [class.is-invalid]="registerForm.get('email')?.touched && registerForm.get('email')?.invalid" />
         </div>
         @if (registerForm.get('email')?.touched && registerForm.get('email')?.hasError('email')) {
@@ -34,8 +42,9 @@
         <label class="field-label" for="registerPassword">Password <span aria-hidden="true">*</span></label>
         <div class="input-control">
           <input id="registerPassword" type="password" formControlName="password" placeholder="••••••••" autocomplete="new-password"
+            toolparamdescription="New account password, at least 6 characters"
             [class.is-invalid]="registerForm.get('password')?.touched && registerForm.get('password')?.invalid" />
-          <button type="button" class="password-toggle" aria-label="Toggle password visibility" (click)="togglePasswordVisibility($event)">👁️</button>
+          <button type="button" class="password-toggle" aria-label="Toggle password visibility" data-agent-action="auth-register-toggle-password" (click)="togglePasswordVisibility($event)">👁️</button>
         </div>
         @if (registerForm.get('password')?.touched && registerForm.get('password')?.hasError('required')) {
           <p class="field-error" role="alert">Password is required.</p>
@@ -49,8 +58,9 @@
         <label class="field-label" for="registerConfirmPassword">Confirm Password <span aria-hidden="true">*</span></label>
         <div class="input-control">
           <input id="registerConfirmPassword" type="password" formControlName="confirmPassword" placeholder="••••••••" autocomplete="new-password"
+            toolparamdescription="Repeat the chosen password exactly"
             [class.is-invalid]="registerForm.get('confirmPassword')?.touched && registerForm.get('confirmPassword')?.invalid" />
-          <button type="button" class="password-toggle" aria-label="Toggle password visibility" (click)="togglePasswordVisibility($event)">👁️</button>
+          <button type="button" class="password-toggle" aria-label="Toggle password visibility" data-agent-action="auth-register-toggle-password" (click)="togglePasswordVisibility($event)">👁️</button>
         </div>
         @if (registerForm.get('confirmPassword')?.touched) {
           @if (registerForm.get('confirmPassword')?.hasError('required')) {
@@ -61,7 +71,7 @@
         }
       </div>
 
-      <button type="submit" class="auth-submit" [disabled]="registerForm.invalid">Register</button>
+      <button type="submit" class="auth-submit" data-agent-action="auth-register-submit" [disabled]="registerForm.invalid">Register</button>
     </form>
     <p class="switch-text">Already have an account? <a routerLink="/login" class="auth-switch-link">Login</a></p>
   </div>

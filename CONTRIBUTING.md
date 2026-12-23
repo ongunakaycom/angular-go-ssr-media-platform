@@ -16,8 +16,10 @@ everyone, including repository administrators. All changes land through a pull r
 3. Verify locally:
    ```bash
    cd backend  && go vet ./... && go test -race ./...
-   cd frontend && npm ci && npm run build
+   cd frontend && npm ci && npm run agent:check && npx ng test --watch=false && npm run build
    ```
+   If you changed `backend/api/openapi.yaml`, regenerate the public mirror first: `cd frontend && npm run agent:sync`.
+   Coding agents should follow [`AGENTS.md`](./AGENTS.md) and the scoped `frontend/AGENTS.md` / `backend/AGENTS.md` rules.
 4. Push and open a pull request:
    ```bash
    git push -u origin feat/short-description
