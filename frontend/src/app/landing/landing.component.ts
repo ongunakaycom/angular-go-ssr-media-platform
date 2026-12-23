@@ -1,9 +1,13 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { Meta, Title } from '@angular/platform-browser';
 import { RouterLink } from '@angular/router';
 import { MatButtonModule } from '@angular/material/button';
 import { MatCardModule } from '@angular/material/card';
 import { MatIconModule } from '@angular/material/icon';
+import { JsonLdService } from '../json-ld.service';
+
+const SITE_URL = 'https://angular-go-ssr-media.web.app';
 
 @Component({
   selector: 'app-landing',
@@ -11,37 +15,37 @@ import { MatIconModule } from '@angular/material/icon';
   imports: [CommonModule, RouterLink, MatButtonModule, MatCardModule, MatIconModule],
   template: `
     <div class="landing-container">
-      <main class="landing-hero">
+      <section class="landing-hero" aria-labelledby="landing-title">
         <div class="hero-content">
           <span class="badge">Next-Gen SSR Media Platform</span>
-          <h1>Cinematic Experiences, Delivered Instantly</h1>
+          <h1 id="landing-title">Cinematic Experiences, Delivered Instantly</h1>
           <p>
             Explore high-performance Angular SSR streaming powered by a robust Go backend and TMDB integration. 
             Sign in to access your exclusive movie catalog, trailers, and secure playback.
           </p>
           <div class="cta-actions">
-            <a mat-flat-button color="primary" routerLink="/login" class="cta-primary">
-              <mat-icon>play_arrow</mat-icon> Explore Catalog
+            <a mat-flat-button color="primary" routerLink="/login" class="cta-primary" data-agent-action="landing-login-cta">
+              <mat-icon aria-hidden="true">play_arrow</mat-icon> Explore Catalog
             </a>
-            <a mat-stroked-button routerLink="/register" class="cta-secondary">Create Free Account</a>
+            <a mat-stroked-button routerLink="/register" class="cta-secondary" data-agent-action="landing-register-cta">Create Free Account</a>
           </div>
         </div>
 
         <div class="hero-grid-preview">
           <div class="preview-card">
             <div class="card-glow"></div>
-            <mat-icon class="preview-icon">movie</mat-icon>
+            <mat-icon class="preview-icon" aria-hidden="true">movie</mat-icon>
             <h3>Curated Catalog</h3>
             <p>Trending and featured titles with lightning-fast SSR rendering.</p>
           </div>
           <div class="preview-card">
             <div class="card-glow"></div>
-            <mat-icon class="preview-icon">bolt</mat-icon>
+            <mat-icon class="preview-icon" aria-hidden="true">bolt</mat-icon>
             <h3>Go Microservices</h3>
             <p>Blazing fast REST API with secure token authentication and rate limiting.</p>
           </div>
         </div>
-      </main>
+      </section>
     </div>
   `,
   styles: [`
@@ -151,4 +155,39 @@ import { MatIconModule } from '@angular/material/icon';
     }
   `]
 })
-export class LandingComponent {}
+export class LandingComponent {
+  private readonly jsonLd = inject(JsonLdService);
+  private readonly title = inject(Title);
+  private readonly meta = inject(Meta);
+
+  constructor() {
+    this.title.setTitle('StreamFlow — Angular 22 SSR & Go Media Platform');
+    this.meta.updateTag({
+      name: 'description',
+      content:
+        'StreamFlow is a server-rendered media discovery platform: browse a curated movie catalog, watch trailers, and explore via AI agents.',
+    });
+    // Rendered during SSR so HTTP agents and crawlers can parse the site entity
+    // and its catalog search action from the first HTML response.
+    this.jsonLd.set('website', {
+      '@context': 'https://schema.org',
+      '@type': 'WebSite',
+      name: 'StreamFlow',
+      url: `${SITE_URL}/`,
+      description: 'Server-rendered media discovery platform with a curated movie catalog and trailers.',
+      potentialAction: {
+        '@type': 'SearchAction',
+        target: {
+          '@type': 'EntryPoint',
+          urlTemplate: `${SITE_URL}/catalog?q={search_term_string}`,
+        },
+        'query-input': 'required name=search_term_string',
+      },
+      publisher: {
+        '@type': 'Organization',
+        name: 'Ongun Akay',
+        url: 'https://ongunakay.com',
+      },
+    });
+  }
+}

@@ -29,6 +29,15 @@ export function app(): express.Express {
 
   // Example Express Rest API endpoints
   // server.get('/api/**', (req, res) => { });
+  // Agent discovery dotfiles (/.well-known/*) are skipped by the default
+  // dotfiles policy, so serve that directory explicitly before the catch-all.
+  server.use(
+    '/.well-known',
+    express.static(join(browserDistFolder, '.well-known'), {
+      dotfiles: 'allow',
+      maxAge: '1h'
+    })
+  );
   // Serve static files from /browser
   server.get('*.*', express.static(browserDistFolder, {
     maxAge: '1y'

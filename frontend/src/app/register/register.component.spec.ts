@@ -21,4 +21,13 @@ describe('RegisterComponent', () => {
   it('should create', () => {
     expect(component).toBeTruthy();
   });
+
+  it('exposes a declarative WebMCP registration tool that never auto-submits', () => {
+    const form = fixture.nativeElement.querySelector('form') as HTMLFormElement;
+    expect(form.getAttribute('toolname')).toBe('register_streamflow');
+    expect(form.getAttribute('tooldescription')).toBeTruthy();
+    expect(form.hasAttribute('toolautosubmit')).toBe(false);
+    expect(form.querySelector('#registerEmail')?.getAttribute('toolparamdescription')).toBeTruthy();
+    expect(form.querySelector('#registerPassword')?.getAttribute('toolparamdescription')).toBeTruthy();
+  });
 });

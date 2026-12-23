@@ -1,4 +1,4 @@
-.PHONY: dev test lint docker-build docker-up docker-down clean
+.PHONY: dev test lint agent-sync agent-check docker-build docker-up docker-down clean
 
 # Directories
 FRONTEND_DIR := frontend
@@ -8,12 +8,18 @@ dev: ## Start both stacks locally with docker compose
 	docker compose up --build
 
 test: ## Run all test suites
-	cd $(FRONTEND_DIR) && npm ci && npm test -- --no-watch
+	cd $(FRONTEND_DIR) && npm ci && npm run agent:check && npx ng test --watch=false
 	cd $(BACKEND_DIR) && go mod download && go test -race -cover ./...
 
 lint: ## Run linters for both stacks
-	cd $(FRONTEND_DIR) && npm ci && npx eslint . --max-warnings 0
+	cd $(FRONTEND_DIR) && npm ci && npx eslint . --max-warnings 0 && npm run agent:check
 	cd $(BACKEND_DIR) && go mod download && go vet ./... && staticcheck ./...
+
+agent-check: ## Verify agent discovery assets and OpenAPI mirror (no drift)
+	cd $(FRONTEND_DIR) && npm run agent:check
+
+agent-sync: ## Mirror backend/api/openapi.yaml into frontend/public/.well-known
+	cd $(FRONTEND_DIR) && npm run agent:sync
 
 docker-build: ## Build all container images
 	docker compose build

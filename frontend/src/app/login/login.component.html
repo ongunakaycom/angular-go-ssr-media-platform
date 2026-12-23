@@ -1,11 +1,18 @@
 <div class="login-container">
   <div class="login-card auth-card">
     <h2>Login</h2>
-    <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" class="auth-form">
+    <form
+      [formGroup]="loginForm"
+      (ngSubmit)="onSubmit()"
+      class="auth-form"
+      toolname="sign_in_streamflow"
+      tooldescription="Sign in to StreamFlow with email and password. Submission always requires explicit user confirmation."
+      data-agent-action="auth-login-form">
       <div class="field-group">
         <label class="field-label" for="loginEmail">Email <span aria-hidden="true">*</span></label>
         <div class="input-control">
           <input id="loginEmail" type="email" formControlName="email" placeholder="email@example.com" autocomplete="email"
+            toolparamdescription="Account email address"
             [class.is-invalid]="loginForm.get('email')?.touched && loginForm.get('email')?.invalid" />
         </div>
         @if (loginForm.get('email')?.touched && loginForm.get('email')?.hasError('email')) {
@@ -20,8 +27,9 @@
         <label class="field-label" for="loginPassword">Password <span aria-hidden="true">*</span></label>
         <div class="input-control">
           <input id="loginPassword" type="password" formControlName="password" placeholder="••••••••" autocomplete="current-password"
+            toolparamdescription="Account password"
             [class.is-invalid]="loginForm.get('password')?.touched && loginForm.get('password')?.invalid" />
-          <button type="button" class="password-toggle" aria-label="Toggle password visibility" (click)="togglePasswordVisibility($event)">👁️</button>
+          <button type="button" class="password-toggle" aria-label="Toggle password visibility" data-agent-action="auth-login-toggle-password" (click)="togglePasswordVisibility($event)">👁️</button>
         </div>
         @if (loginForm.get('password')?.touched && loginForm.get('password')?.hasError('required')) {
           <p class="field-error" role="alert">Password is required.</p>
@@ -31,7 +39,7 @@
         }
       </div>
 
-      <button type="submit" class="auth-submit" [disabled]="loginForm.invalid">Login</button>
+      <button type="submit" class="auth-submit" data-agent-action="auth-login-submit" [disabled]="loginForm.invalid">Login</button>
     </form>
     <p class="switch-text">Don't have an account? <a routerLink="/register" class="auth-switch-link">Register</a></p>
   </div>

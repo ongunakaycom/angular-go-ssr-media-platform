@@ -1,24 +1,26 @@
-<div class="player-container" *ngIf="!isLoading && !error">
-  <button mat-button (click)="goBack()" class="back-btn">
-    <mat-icon>arrow_back</mat-icon> Back
+<div class="player-container" *ngIf="!isLoading && !error" [attr.aria-busy]="isLoading" data-agent-component="video-player">
+  <button type="button" mat-button (click)="goBack()" class="back-btn" data-agent-action="player-back">
+    <mat-icon aria-hidden="true">arrow_back</mat-icon> Back
   </button>
 
-  <div *ngIf="movie" class="player-content">
+  <article *ngIf="movie" class="player-content" [attr.data-agent-movie-id]="movie.id">
     <div class="video-wrapper">
       <iframe
         *ngIf="trailerUrl"
         [src]="trailerUrl"
         class="trailer-frame"
-        title="Movie trailer"
+        [title]="movie.title + ' official trailer'"
+        data-agent-action="trailer-frame"
         allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+        referrerpolicy="strict-origin-when-cross-origin"
         allowfullscreen>
       </iframe>
-      <div class="video-placeholder" *ngIf="!trailerUrl && !trailerUnavailable">
-        <mat-icon>play_circle</mat-icon>
+      <div class="video-placeholder" *ngIf="!trailerUrl && !trailerUnavailable" role="status" aria-live="polite">
+        <mat-icon aria-hidden="true">play_circle</mat-icon>
         <div>Video Player</div>
       </div>
-      <div class="video-placeholder" *ngIf="trailerUnavailable">
-        <mat-icon>movie</mat-icon>
+      <div class="video-placeholder" *ngIf="trailerUnavailable" role="status" aria-live="polite" data-agent-state="trailer-unavailable">
+        <mat-icon aria-hidden="true">movie</mat-icon>
         <div>Trailer not available</div>
       </div>
     </div>
@@ -29,16 +31,17 @@
         <p>{{ movie.description }}</p>
         <div class="meta">
           <span>{{ movie.genre }}</span>
-          <span>•</span>
+          <span aria-hidden="true">•</span>
           <span>{{ movie.release_year }}</span>
         </div>
       </mat-card-content>
     </mat-card>
-  </div>
+  </article>
 </div>
 
-<div *ngIf="isLoading" class="loading">
-  <mat-spinner diameter="40"></mat-spinner>
+<div *ngIf="isLoading" class="loading" role="status" aria-live="polite" [attr.aria-busy]="isLoading" data-agent-state="loading">
+  <mat-spinner diameter="40" aria-label="Loading movie"></mat-spinner>
+  <span class="visually-hidden">Loading movie…</span>
 </div>
 
-<div *ngIf="error" class="error">{{ error }}</div>
+<div *ngIf="error" class="error" role="alert" aria-live="assertive" data-agent-state="error">{{ error }}</div>

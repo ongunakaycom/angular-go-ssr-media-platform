@@ -15,8 +15,9 @@ Briefly describe the changes in this PR.
 - [ ] Infrastructure / CI (`.github/`, root config)
 
 ## Testing
-- [ ] Frontend: `npm run build:ssr` passes
-- [ ] Backend: `go test -race -cover ./...` passes
+- [ ] Frontend: `npm ci && npm run agent:check && npx ng test --watch=false && npm run build` passes
+- [ ] Backend: `go vet ./... && go test -race ./...` passes
+- [ ] OpenAPI mirror regenerated (`cd frontend && npm run agent:sync`) when API contracts changed
 - [ ] Docker: `docker compose up` starts both services
 - [ ] Manual verification performed
 

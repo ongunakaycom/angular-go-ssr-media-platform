@@ -1,0 +1,50 @@
+{
+  "name": "StreamFlow Media Platform Agent",
+  "description": "Browser and HTTP agent entrypoint for StreamFlow, an Angular 22 SSR media catalog backed by a stateless read-only Go (Gin) API. Browser agents can use WebMCP tools in supported Chromium browsers; HTTP agents should use the OpenAPI contract and the public capability manifest.",
+  "url": "https://angular-go-ssr-media.web.app",
+  "version": "1.0.0",
+  "protocolVersion": "0.3.0",
+  "preferredTransport": "HTTP+JSON",
+  "provider": {
+    "organization": "Ongun Akay",
+    "url": "https://ongunakay.com"
+  },
+  "documentationUrl": "https://angular-go-ssr-media.web.app/llms.txt",
+  "iconUrl": "https://angular-go-ssr-media.web.app/favicon.ico",
+  "capabilities": {
+    "streaming": false,
+    "pushNotifications": false,
+    "stateTransitionHistory": false
+  },
+  "defaultInputModes": ["text/plain", "application/json"],
+  "defaultOutputModes": ["text/plain", "application/json"],
+  "skills": [
+    {
+      "id": "search-media-catalog",
+      "name": "Search media catalog",
+      "description": "Search the StreamFlow movie catalog by title or genre. Requires an authenticated user session (Bearer token for API calls, or an active sign-in for the WebMCP search_movies tool).",
+      "tags": ["movies", "search", "catalog", "read-only"],
+      "examples": ["Search for sci-fi movies", "Find The Matrix"],
+      "inputModes": ["text/plain", "application/json"],
+      "outputModes": ["application/json"]
+    },
+    {
+      "id": "get-movie-details",
+      "name": "Get movie details",
+      "description": "Retrieve title, description, genre, release year, poster and trailer metadata for one movie by its validated identifier (^[a-zA-Z0-9_-]{1,64}$). Read-only.",
+      "tags": ["movies", "details", "read-only"],
+      "examples": ["Get details for movie m1", "Show the trailer for m2"],
+      "inputModes": ["application/json"],
+      "outputModes": ["application/json"]
+    },
+    {
+      "id": "navigate-platform",
+      "name": "Navigate StreamFlow",
+      "description": "Open public or authenticated StreamFlow pages: /, /catalog, /login, /register, or /video?id=<movieId>. Authentication and registration forms never auto-submit; a human must confirm.",
+      "tags": ["navigation", "browser", "webmcp"],
+      "examples": ["Open the catalog", "Go to the login page"],
+      "inputModes": ["application/json"],
+      "outputModes": ["text/plain"]
+    }
+  ]
+}

@@ -7,6 +7,8 @@
     "build": "ng build",
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
+    "agent:sync": "node scripts/agent-assets.mjs sync",
+    "agent:check": "node scripts/agent-assets.mjs check",
     "serve:ssr:AngularSSR": "node dist/angular-go-ssr-platform/server/server.mjs"
   },
   "private": true,
@@ -41,6 +43,7 @@
     "jasmine-core": "~5.9.0",
     "jsdom": "^31.3.0",
     "typescript": "~6.0.3",
-    "vitest": "^5.1.2"
+    "vitest": "^5.1.2",
+    "yaml": "^2.9.1"
   }
 }

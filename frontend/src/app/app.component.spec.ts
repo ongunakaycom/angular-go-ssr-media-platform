@@ -1,6 +1,7 @@
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { AppComponent } from './app.component';
+import { of } from 'rxjs';
 import { AuthService } from './auth.service';
 
 describe('AppComponent', () => {
@@ -77,7 +78,7 @@ describe('AppComponent', () => {
         provideRouter([]),
         {
           provide: AuthService,
-          useValue: { isAuthenticated: () => true, logout: () => {} }
+          useValue: { isAuthenticated: () => true, isAuthenticated$: of(true), logout: () => {} }
         }
       ]
     }).compileComponents();

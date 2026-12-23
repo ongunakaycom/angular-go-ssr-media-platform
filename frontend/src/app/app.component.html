@@ -1,6 +1,8 @@
+<a class="skip-link" href="#main-content">Skip to main content</a>
+
 <header class="app-shell">
-  <nav class="top-nav">
-    <a routerLink="/" class="brand-link" aria-label="StreamFlow home">
+  <nav class="top-nav" aria-label="Primary navigation">
+    <a routerLink="/" class="brand-link" aria-label="StreamFlow home" data-agent-action="nav-home">
       <svg class="brand-mark" viewBox="0 0 24 24" width="20" height="20" fill="#818cf8" aria-hidden="true">
         <path d="M12 2L3 7l9 5 9-5-9-5zm0 9.46l-4.5-2.5V5.54l4.5 2.5z"/>
       </svg>
@@ -10,19 +12,19 @@
     <div class="nav-actions">
       @if (isAuthenticated()) {
         <span class="user-badge">signed in</span>
-        <button class="nav-btn nav-btn-ghost" (click)="logout()">Sign Out</button>
+        <button type="button" class="nav-btn nav-btn-ghost" (click)="logout()" data-agent-action="auth-logout">Sign Out</button>
       } @else if (isLoginPage()) {
-        <a class="nav-btn nav-btn-primary" routerLink="/register">Get Started</a>
+        <a class="nav-btn nav-btn-primary" routerLink="/register" data-agent-action="nav-register">Get Started</a>
       } @else if (isRegisterPage()) {
-        <a class="nav-btn nav-btn-ghost" routerLink="/login">Sign In</a>
+        <a class="nav-btn nav-btn-ghost" routerLink="/login" data-agent-action="nav-login">Sign In</a>
       } @else {
-        <a class="nav-btn nav-btn-ghost" routerLink="/login">Sign In</a>
-        <a class="nav-btn nav-btn-primary" routerLink="/register">Get Started</a>
+        <a class="nav-btn nav-btn-ghost" routerLink="/login" data-agent-action="nav-login">Sign In</a>
+        <a class="nav-btn nav-btn-primary" routerLink="/register" data-agent-action="nav-register">Get Started</a>
       }
     </div>
   </nav>
 </header>
 
-<main class="app-body">
+<main id="main-content" class="app-body" tabindex="-1">
   <router-outlet></router-outlet>
 </main>
