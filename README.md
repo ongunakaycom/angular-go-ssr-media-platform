@@ -76,7 +76,7 @@ This repository enforces Tier-1 enterprise controls using open-source and native
 - **Cryptographic Commit Signing (`required_signatures`)** — Every commit entering `main` must carry a verified SSH/GPG cryptographic signature (`Verified`).
 - **Immutable Release Tags** — A dedicated tag ruleset blocks deletion, force-updates, or retargeting of `v*` release tags.
 - **Multi-Layer Secret Prevention** — GitHub Secret Scanning with **Push Protection** at `git push` time, reinforced by full-history **Gitleaks** scanning in CI.
-- **Semantic SAST** — GitHub **CodeQL** (`go` and `javascript-typescript` matrices using `security-and-quality` suites), `go vet`, and Angular strict-mode compilation.
+- **Semantic SAST** — GitHub **CodeQL** (`4.39.7`, SHA-pinned; `go` and `javascript-typescript` matrices using `security-and-quality` suites), `go vet`, and Angular strict-mode compilation.
 - **Zero-Vulnerability SCA & Container Hardening** — **govulncheck** (Go call-graph CVE analysis), **Trivy** (`HIGH` and `CRITICAL` vulnerability, secret, and misconfiguration gate), `npm audit --audit-level=high`, **Dependabot**, and **GitHub Dependency Review Action** on every PR.
 - **Immutable CI Supply Chain** — Every third-party GitHub Action is pinned to a full 40-character commit SHA, `actions/checkout` enforces `persist-credentials: false`, and workflows run with least-privilege `GITHUB_TOKEN` scopes (`contents: read` default).
 - **SLSA Build Provenance & CycloneDX SBOM** — Tagged releases compile a stripped static Go binary, emit a CycloneDX SBOM (`sbom.cdx.json`), and attach an OIDC-backed SLSA provenance attestation verifiable via GitHub CLI:
@@ -86,6 +86,18 @@ This repository enforces Tier-1 enterprise controls using open-source and native
   ```
 - **Continuous Posture Scoring** — **OpenSSF Scorecard** evaluates repository supply-chain hygiene weekly and on every `main` push, publishing public attestations to [scorecard.dev](https://scorecard.dev/viewer/?uri=github.com/ongunakaycom/angular-go-ssr-media-platform).
 - **Runtime & Input Hardening** — Strict `Content-Security-Policy`, `Strict-Transport-Security`, `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy`, and `Permissions-Policy` headers are enforced on both Firebase Hosting and Go Gin (`security_headers.go`). User-controlled log inputs are sanitized against CWE-117 log injection, and route identifiers enforce strict regex allowlists.
+
+### Current Dependency Baseline
+
+Dependency updates arrive as grouped, reviewed Dependabot PRs and are re-verified by the full gate before merge.
+
+| Layer | Pinned baseline | Update policy |
+| :--- | :--- | :--- |
+| **Angular framework** | `@angular/*` `22.3.4` | Patch/minor updates grouped in the `angular-updates` Dependabot PR; majors coordinated atomically with CLI, build, SSR, and TypeScript. |
+| **Angular CLI / toolchain** | `@angular/cli`, `@angular/build`, `@angular/ssr` `22.3.2` · TypeScript `6.0.3` · Vitest `5.1.2` | Same grouped `angular-updates` PR. |
+| **Firebase / RxJS / YAML** | `firebase` `13.5.1` · `rxjs` `7.8.x` · `yaml` `2.9.1` (dev, offline discovery gate only) | Grouped npm Dependabot PR; zero high advisories required. |
+| **CodeQL Action** | `github/codeql-action/{init,autobuild,analyze}` `4.39.7` pinned by full commit SHA | Grouped `ci-workflows` Dependabot PR; every Action remains SHA-pinned. |
+| **Go API** | Go `1.26` · `gin-gonic/gin` `1.12.0` · `golang.org/x/time` `0.16.0` | Grouped `backend-deps` Dependabot PR; `go mod tidy` must stay clean. |
 
 ---
 
