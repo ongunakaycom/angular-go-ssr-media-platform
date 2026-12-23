@@ -1,11 +1,11 @@
 import { Component, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { Meta, Title } from '@angular/platform-browser';
 import { RouterLink } from '@angular/router';
 import { MatButtonModule } from '@angular/material/button';
 import { MatCardModule } from '@angular/material/card';
 import { MatIconModule } from '@angular/material/icon';
 import { JsonLdService } from '../json-ld.service';
+import { SeoService } from '../seo.service';
 
 const SITE_URL = 'https://angular-go-ssr-media.web.app';
 
@@ -157,15 +157,15 @@ const SITE_URL = 'https://angular-go-ssr-media.web.app';
 })
 export class LandingComponent {
   private readonly jsonLd = inject(JsonLdService);
-  private readonly title = inject(Title);
-  private readonly meta = inject(Meta);
+  private readonly seo = inject(SeoService);
 
   constructor() {
-    this.title.setTitle('StreamFlow — Angular 22 SSR & Go Media Platform');
-    this.meta.updateTag({
-      name: 'description',
-      content:
+    this.seo.setPage({
+      title: 'StreamFlow — Angular 22 SSR & Go Media Platform',
+      description:
         'StreamFlow is a server-rendered media discovery platform: browse a curated movie catalog, watch trailers, and explore via AI agents.',
+      path: '/',
+      type: 'website',
     });
     // Rendered during SSR so HTTP agents and crawlers can parse the site entity
     // and its catalog search action from the first HTML response.
@@ -184,6 +184,20 @@ export class LandingComponent {
         'query-input': 'required name=search_term_string',
       },
       publisher: {
+        '@type': 'Organization',
+        name: 'Ongun Akay',
+        url: 'https://ongunakay.com',
+      },
+    });
+    // GEO: advertise the read-only HTTP API contract to generative engines.
+    this.jsonLd.set('api', {
+      '@context': 'https://schema.org',
+      '@type': 'WebAPI',
+      name: 'StreamFlow Media API',
+      description: 'Stateless, read-only REST API for the StreamFlow movie catalog.',
+      documentation: `${SITE_URL}/.well-known/openapi.yaml`,
+      url: 'https://backend-wheat-ten-39.vercel.app/api/v1/agent',
+      provider: {
         '@type': 'Organization',
         name: 'Ongun Akay',
         url: 'https://ongunakay.com',

@@ -1,8 +1,9 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ReactiveFormsModule, FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { RouterLink, Router } from '@angular/router';
 import { AuthService } from '../auth.service';
+import { SeoService } from '../seo.service';
 
 @Component({
     selector: 'app-register',
@@ -19,11 +20,19 @@ export class RegisterComponent {
   registerForm: FormGroup;
   passwordVisible = false;
 
+  private readonly seo = inject(SeoService);
+
   constructor(
     private fb: FormBuilder,
     private authService: AuthService,
     private router: Router
   ) {
+    this.seo.setPage({
+      title: 'Create Account — StreamFlow',
+      description: 'Create a free StreamFlow account to access the curated movie catalog.',
+      path: '/register',
+      type: 'website',
+    });
     this.registerForm = this.fb.group({
       name: ['', [Validators.required, Validators.minLength(2)]],
       email: ['', [Validators.required, Validators.email]],

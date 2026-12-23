@@ -29,6 +29,7 @@ describe('HomeComponent', () => {
 
   afterEach(() => {
     document.getElementById('json-ld-catalog')?.remove();
+    document.getElementById('canonical-link')?.remove();
     httpMock.verify();
   });
 
@@ -70,6 +71,14 @@ describe('HomeComponent', () => {
     const data = JSON.parse(jsonLd?.textContent ?? '{}');
     expect(data['@type']).toBe('CollectionPage');
     expect(data.mainEntity.itemListElement[0].item.name).toBe('Inception');
+
+    expect(document.getElementById('canonical-link')?.getAttribute('href')).toBe(
+      `${'https://angular-go-ssr-media.web.app'}/catalog?q=Sci-Fi`,
+    );
+    expect(document.title).toContain('Sci-Fi');
+    expect(
+      document.head.querySelector('meta[property="og:url"]')?.getAttribute('content'),
+    ).toContain('/catalog?q=Sci-Fi');
   });
 
   it('clears the search and reloads the default catalog', () => {

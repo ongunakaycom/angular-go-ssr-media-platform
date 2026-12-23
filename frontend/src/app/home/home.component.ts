@@ -4,12 +4,12 @@ import { MatCardModule } from '@angular/material/card';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
-import { Meta, Title } from '@angular/platform-browser';
 import { ActivatedRoute, Router } from '@angular/router';
 import { MovieService } from '../movie.service';
 import { Movie } from '../models/movie.model';
 import { AuthService } from '../auth.service';
 import { JsonLdService } from '../json-ld.service';
+import { SeoService } from '../seo.service';
 
 const SITE_URL = 'https://angular-go-ssr-media.web.app';
 const MAX_QUERY_LENGTH = 120;
@@ -42,8 +42,7 @@ export class HomeComponent implements OnInit {
   activeQuery = '';
 
   private readonly jsonLd = inject(JsonLdService);
-  private readonly title = inject(Title);
-  private readonly meta = inject(Meta);
+  private readonly seo = inject(SeoService);
 
   constructor(
     public authService: AuthService,
@@ -53,16 +52,11 @@ export class HomeComponent implements OnInit {
   ) {}
 
   ngOnInit() {
-    this.title.setTitle('Movie Catalog — StreamFlow');
-    this.meta.updateTag({
-      name: 'description',
-      content: 'Browse featured and trending movies in the StreamFlow catalog and watch trailers.'
-    });
-
     // Deep link support: /catalog?q=<term> (also the JSON-LD SearchAction target).
     const initialQuery = (this.route.snapshot.queryParamMap.get('q') ?? '')
       .trim()
       .slice(0, MAX_QUERY_LENGTH);
+    this.applySeo(initialQuery);
     if (initialQuery) {
       this.searchTerm = initialQuery;
       this.runSearch(initialQuery);
@@ -71,10 +65,31 @@ export class HomeComponent implements OnInit {
     }
   }
 
+  /** Keeps title, canonical, Open Graph and Twitter tags in sync with the query. */
+  private applySeo(query: string): void {
+    this.seo.setPage(
+      query
+        ? {
+            title: `Search "${query}" — StreamFlow Catalog`,
+            description: `Search results for "${query}" in the StreamFlow movie catalog.`,
+            path: `/catalog?q=${encodeURIComponent(query)}`,
+            type: 'website',
+          }
+        : {
+            title: 'Movie Catalog — StreamFlow',
+            description:
+              'Browse featured and trending movies in the StreamFlow catalog and watch trailers.',
+            path: '/catalog',
+            type: 'website',
+          }
+    );
+  }
+
   fetchMovies() {
     this.isLoading = true;
     this.errorMessage = '';
     this.activeQuery = '';
+    this.applySeo('');
 
     this.movieService.listMovies().subscribe({
       next: (movies: Movie[]) => {
@@ -112,6 +127,7 @@ export class HomeComponent implements OnInit {
   private runSearch(term: string): void {
     this.isLoading = true;
     this.errorMessage = '';
+    this.applySeo(term);
 
     this.movieService.searchMovies(term).subscribe({
       next: (movies: Movie[]) => {

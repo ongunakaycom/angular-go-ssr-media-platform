@@ -140,8 +140,14 @@ and the **running site** (for in-browser and HTTP AI agents) expose structured, 
 ### SSR metadata & deterministic rendering
 
 - JSON-LD is emitted during SSR through `JsonLdService` (escapes `<`, `>`, `&`, U+2028, U+2029): `WebSite` +
-  `SearchAction` on `/`, `CollectionPage` + `ItemList` on `/catalog` (including `?q=` deep links), and `Movie` +
-  `VideoObject` on `/video?id=<id>`.
+  `SearchAction` and `WebAPI` on `/`, `CollectionPage` + `ItemList` on `/catalog` (including `?q=` deep links), and
+  `Movie` + `VideoObject` on `/video?id=<id>`.
+- Per-route SEO metadata via `SeoService`: title, description, `robots` (`index, follow, max-image-preview:large,
+  max-snippet:-1, max-video-preview:-1`), `googlebot`/`bingbot`, canonical URL, Open Graph (`og:site_name`,
+  `og:locale`, `og:type`, `og:title`, `og:description`, `og:url`, optional `og:image`), and Twitter cards.
+- `src/index.html` ships baseline GEO / agent-discovery tags: `meta name="agent-discovery"`, `<link rel="alternate">`
+  to `/llms.txt` and `/.well-known/agent-card.json`, `<link rel="service-desc">` to `/.well-known/openapi.yaml`,
+  and `<link rel="security-policy">` to `/.well-known/security.txt`.
 - Trailer keys are validated against `^[a-zA-Z0-9_-]{6,32}$` before an embed URL is trusted; invalid keys degrade to
   "Trailer not available".
 - Discovery dotfiles are copied explicitly by `angular.json`, served from `server.ts` with `dotfiles: 'allow'`, and
@@ -170,7 +176,7 @@ angular-go-ssr-media-platform/
 │   ├── AGENTS.md                         # Scoped frontend / WebMCP agent rules
 │   ├── scripts/agent-assets.mjs          # OpenAPI sync + discovery asset drift gate
 │   ├── public/                           # llms.txt, robots.txt, sitemap.xml, .well-known/* discovery files
-│   ├── src/app/                          # Pages, MovieService, AuthService, WebMcpService, JsonLdService
+│   ├── src/app/                          # Pages, MovieService, AuthService, WebMcpService, JsonLdService, SeoService
 │   ├── src/environments/                 # Environment-specific API configuration
 │   └── firebase.json                     # Firebase Hosting, SSR rewrite, CSP & discovery headers
 ├── .github/

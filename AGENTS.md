@@ -31,7 +31,7 @@ Read this before changing anything. Scoped rules live in [`frontend/AGENTS.md`](
 - **Agent surfaces** (keep in sync when changing routes, tools, or API contracts)
   - WebMCP: `WebMcpService` tools `navigate_platform`, `search_movies`, `get_movie_details`, `open_movie_player`;
     declarative form tools `filter_media_catalog`, `sign_in_streamflow`, `register_streamflow`.
-  - SSR JSON-LD block ids: `json-ld-website`, `json-ld-catalog`, `json-ld-movie`, `json-ld-video`.
+  - SSR JSON-LD block ids: `json-ld-website`, `json-ld-api`, `json-ld-catalog`, `json-ld-movie`, `json-ld-video`.
   - Static discovery: `frontend/public/llms.txt`, `frontend/public/.well-known/{openapi.yaml,agent-card.json,security.txt}`,
     `robots.txt`, `sitemap.xml`.
 
@@ -97,6 +97,8 @@ Notes:
    - Sanitize all user-controlled values before logging (CWE-117 mitigation); validate `:id` parameters and any
      external identifiers (e.g. YouTube trailer keys) against strict regex allowlists before use.
    - JSON-LD must only be written through `JsonLdService`, which escapes `<`, `>`, `&`, U+2028, U+2029.
+   - Per-route SEO/Open Graph/Twitter/canonical metadata must go through `SeoService`; keep baseline GEO
+     discovery `<link>` tags (`llms.txt`, `agent-card.json`, `openapi.yaml`) in `frontend/src/index.html`.
 6. **Secret hygiene** — Never commit `.env*`, `*firebase-adminsdk*.json`, `*-credentials.json`, tokens, or private
    keys. Use `GOOGLE_APPLICATION_CREDENTIALS` pointing outside the repository. Do not print secrets in logs or tests.
 7. **Coordinated Angular upgrades** — Never bump individual `@angular/*`, `@angular/cli`, or `typescript` majors in

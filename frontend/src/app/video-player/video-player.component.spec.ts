@@ -104,6 +104,7 @@ describe('VideoPlayerComponent with a movie id', () => {
     fixture.destroy();
     document.getElementById('json-ld-movie')?.remove();
     document.getElementById('json-ld-video')?.remove();
+    document.getElementById('canonical-link')?.remove();
   });
 
   it('publishes Movie JSON-LD with deterministic metadata', () => {
@@ -113,6 +114,22 @@ describe('VideoPlayerComponent with a movie id', () => {
     expect(data['@type']).toBe('Movie');
     expect(data.name).toBe('Inception');
     expect(data.datePublished).toBe('2010-01-01');
+  });
+
+  it('publishes movie-level SEO, Open Graph and canonical metadata', () => {
+    expect(document.title).toBe('Inception — StreamFlow');
+    expect(document.getElementById('canonical-link')?.getAttribute('href')).toBe(
+      'https://angular-go-ssr-media.web.app/video?id=m1',
+    );
+    expect(
+      document.head.querySelector('meta[property="og:type"]')?.getAttribute('content'),
+    ).toBe('video.movie');
+    expect(
+      document.head.querySelector('meta[property="og:image"]')?.getAttribute('content'),
+    ).toBe(movie.poster_url);
+    expect(
+      document.head.querySelector('meta[name="twitter:card"]')?.getAttribute('content'),
+    ).toBe('summary_large_image');
   });
 
   it('refuses to embed a trailer whose YouTube key fails validation', () => {

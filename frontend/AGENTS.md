@@ -59,10 +59,21 @@ Scoped rules for the frontend. The root [`../AGENTS.md`](../AGENTS.md) contract 
 
 - Always write through `JsonLdService` (`src/app/json-ld.service.ts`) — it escapes script-breaking characters.
   Never inject raw HTML or bypass sanitization for structured data.
-- Block ids: `json-ld-website` (Landing `WebSite` + `SearchAction` → `/catalog?q=`), `json-ld-catalog` (Home
-  `CollectionPage` + `ItemList`), `json-ld-movie` (VideoPlayer `Movie`), `json-ld-video` (VideoPlayer `VideoObject`).
+- Block ids: `json-ld-website` (Landing `WebSite` + `SearchAction` → `/catalog?q=`), `json-ld-api` (Landing
+  `WebAPI` → `/api/v1/agent` + OpenAPI), `json-ld-catalog` (Home `CollectionPage` + `ItemList`), `json-ld-movie`
+  (VideoPlayer `Movie`), `json-ld-video` (VideoPlayer `VideoObject`).
 - VideoPlayer removes `movie`/`video` blocks on destroy and only embeds trailer keys matching
   `^[a-zA-Z0-9_-]{6,32}$`.
+
+### SEO / Open Graph / GEO metadata
+
+- Every routed page sets title, description, robots, canonical, Open Graph (`og:*`) and Twitter card tags through
+  `SeoService` (`src/app/seo.service.ts`); during SSR these render into the first HTML response.
+- `src/index.html` carries baseline SEO + GEO discovery tags: `meta name="agent-discovery"` plus
+  `<link rel="alternate">` to `/llms.txt` and `/.well-known/agent-card.json`, and
+  `<link rel="service-desc">` to `/.well-known/openapi.yaml` (also `security-policy` → `security.txt`).
+  `npm run agent:check` fails if these baseline tags are removed. Keep `scripts/agent-assets.mjs` in sync when
+  adding discovery links.
 
 ### Stable DOM hooks for browser agents
 
@@ -102,6 +113,6 @@ npm run build
 npm run agent:sync      # only after backend/api/openapi.yaml changes
 ```
 
-Spec files to keep green: `web-mcp.service.spec.ts`, `json-ld.service.spec.ts`, `landing.component.spec.ts`,
-`home.component.spec.ts`, `video-player.component.spec.ts`, `login.component.spec.ts`,
-`register.component.spec.ts`, `app.component.spec.ts`, `movie.service.spec.ts`.
+Spec files to keep green: `web-mcp.service.spec.ts`, `json-ld.service.spec.ts`, `seo.service.spec.ts`,
+`landing.component.spec.ts`, `home.component.spec.ts`, `video-player.component.spec.ts`,
+`login.component.spec.ts`, `register.component.spec.ts`, `app.component.spec.ts`, `movie.service.spec.ts`.

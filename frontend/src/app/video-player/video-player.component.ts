@@ -1,7 +1,7 @@
 import { Component, DestroyRef, OnInit, inject } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
-import { DomSanitizer, Meta, SafeResourceUrl, Title } from '@angular/platform-browser';
+import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 import { MatCardModule } from '@angular/material/card';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
@@ -9,6 +9,7 @@ import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { MovieService } from '../movie.service';
 import { Movie } from '../models/movie.model';
 import { JsonLdService } from '../json-ld.service';
+import { SeoService } from '../seo.service';
 
 const SITE_URL = 'https://angular-go-ssr-media.web.app';
 /** YouTube video IDs are opaque 6-32 character base64url tokens. */
@@ -34,8 +35,7 @@ export class VideoPlayerComponent implements OnInit {
   error = '';
 
   private readonly jsonLd = inject(JsonLdService);
-  private readonly title = inject(Title);
-  private readonly meta = inject(Meta);
+  private readonly seo = inject(SeoService);
   private readonly destroyRef = inject(DestroyRef);
 
   constructor(
@@ -71,6 +71,12 @@ export class VideoPlayerComponent implements OnInit {
       error: () => {
         this.error = 'Movie not found.';
         this.isLoading = false;
+        this.seo.setPage({
+          title: 'Movie not found — StreamFlow',
+          description: 'The requested movie is not available in the StreamFlow catalog.',
+          path: `/video?id=${encodeURIComponent(id)}`,
+          type: 'video.movie',
+        });
       }
     });
   }
@@ -103,10 +109,12 @@ export class VideoPlayerComponent implements OnInit {
 
   /** Deterministic metadata for SSR and social/agent parsers. */
   private publishMovieMetadata(movie: Movie): void {
-    this.title.setTitle(`${movie.title} — StreamFlow`);
-    this.meta.updateTag({
-      name: 'description',
-      content: movie.description || `Watch ${movie.title} on StreamFlow.`
+    this.seo.setPage({
+      title: `${movie.title} — StreamFlow`,
+      description: movie.description || `Watch ${movie.title} on StreamFlow.`,
+      path: `/video?id=${encodeURIComponent(movie.id)}`,
+      type: 'video.movie',
+      image: movie.poster_url || null,
     });
     this.jsonLd.set('movie', {
       '@context': 'https://schema.org',

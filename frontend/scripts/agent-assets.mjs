@@ -25,6 +25,7 @@ const SECURITY_TXT = resolve(WELL_KNOWN_DIR, 'security.txt');
 const LLMS_TXT = resolve(PUBLIC_DIR, 'llms.txt');
 const ROBOTS_TXT = resolve(PUBLIC_DIR, 'robots.txt');
 const SITEMAP_XML = resolve(PUBLIC_DIR, 'sitemap.xml');
+const INDEX_HTML = resolve(frontendDir, 'src/index.html');
 
 const REQUIRED_PATHS = [
   '/health',
@@ -176,6 +177,27 @@ function check() {
   );
   if (!copiesWellKnown) {
     fail('angular.json build.options.assets must include an entry with input "public/.well-known"');
+  }
+
+  // 8. index.html must ship baseline SEO, Open Graph, Twitter and GEO discovery tags.
+  if (!existsSync(INDEX_HTML)) {
+    fail('frontend/src/index.html is missing');
+  } else {
+    const html = readFileSync(INDEX_HTML, 'utf8');
+    for (const needle of [
+      'name="description"',
+      'name="robots"',
+      'rel="canonical"',
+      'property="og:title"',
+      'property="og:description"',
+      'name="twitter:card"',
+      'rel="alternate" type="text/plain" href="/llms.txt"',
+      'rel="alternate" type="application/json" href="/.well-known/agent-card.json"',
+      'rel="service-desc" type="application/yaml" href="/.well-known/openapi.yaml"',
+      'name="agent-discovery"',
+    ]) {
+      if (!html.includes(needle)) fail(`index.html must include ${needle}`);
+    }
   }
 
   if (failures.length) reportAndExit();
